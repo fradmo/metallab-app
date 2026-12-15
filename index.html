@@ -16,6 +16,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 .processCard .available{color:#075e76;font-weight:700;margin-top:4px}
 #casting>nav{margin:12px 0}
 #castingHome{color:#075e76;font-weight:700}
+#casting figcaption{padding:6px 10px;text-align:center;font-size:14px;font-weight:700;color:#173e50}
 @media(max-width:760px){.processGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 <section id="catalog" aria-labelledby="catalogTitle">
@@ -34,13 +35,13 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 </section>
 <div id="casting" hidden>
 <a href="#" id="castingHome">← Processos</a>
-<nav><button id=cc>Contínuo</button><button id=ing>Convencional</button></nav>
+<nav aria-label="Modo de lingotamento"><button id=cc>Contínuo</button><button id=ing>Convencional</button></nav>
 <style>
 [hidden]{display:none!important}canvas{display:block;width:100%;max-height:560px;object-fit:contain}#caster figure{display:grid;align-content:center}#caster section{padding:22px}#caster nav{gap:4px}#caster nav button{font-size:14px;padding:10px}#caster p{margin:6px 0 13px;font-size:14px}#caster strong{font-size:21px}#caster hr{margin:12px 0}#caster .controls button{font-size:14px;padding:12px}#toggle{background:#075e76;color:white}#range{height:26px}#slice{height:26px;background:repeating-linear-gradient(135deg,#496478 0 5px,#668599 5px 7px);border-radius:5px;display:flex;justify-content:center;margin:9px 0}#liquid{background:#ffbb52}#alert{background:#fff3df;padding:10px;color:#884205;border-radius:8px}details{margin:14px 0;font-size:15px}summary{cursor:pointer;font-weight:650}#caster output{font-variant-numeric:tabular-nums;font-weight:700;color:#075e76}#caster .row{gap:4px}#caster footer{grid-column:1/-1;padding:0 22px 12px}
 @media(max-width:720px){#caster figure{padding:0}canvas{max-height:380px}#caster section{padding:14px}#caster footer{padding:0 14px}}
 </style>
 <main id=caster>
-<figure><canvas id=view width=920 height=1080 aria-label="Corte longitudinal do veio. O núcleo líquido se estreita entre paredes sólidas até a ponta do poço."></canvas></figure>
+<figure><figcaption>Lingotamento contínuo · veio em movimento</figcaption><canvas id=view width=920 height=1080 aria-label="Corte longitudinal do veio. O núcleo líquido se estreita entre paredes sólidas até a ponta do poço."></canvas></figure>
 <section>
 <nav><button id=industrial>Industrial</button><button id=experimental>Experimental didático</button></nav>
 <div class=row><label for=range>VELOCIDADE DE EXTRAÇÃO</label><output id=rate></output></div>
@@ -64,7 +65,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <p>Molde útil de 1 m e seção de 100 mm. Para velocidade constante, tempo em minutos = distância em metros ÷ velocidade em m/min. Em transição, somamos os deslocamentos em cada velocidade para descobrir a idade de cada seção. Casca por face = 18 × √idade em minutos, limitada a 50 mm. O poço termina quando as frentes se encontram, após 7,72 min neste exemplo.</p>
 <p>O coeficiente de 18 mm/√min é ilustrativo e constante até o fim do poço. O modelo ignora variações de refrigeração, composição, convecção e zona pastosa. O desenho amplia a largura e exagera os movimentos do líquido. A água é esquemática. Sem calibração industrial.</p>
 <p>Reiniciar estabelece regime permanente na velocidade selecionada e zera o relógio. A troca de faixa conserva o histórico e ajusta a velocidade ao limite mais próximo quando necessário.</p></details></footer></main>
-<main><figure><svg viewBox="0 0 420 395" role=img aria-label="Corte longitudinal do molde e seção do metal">
+<main><figure><figcaption>Lingotamento convencional · lingoteira fixa</figcaption><svg viewBox="0 0 420 395" role=img aria-label="Lingoteira de fundo fechado com topo isolado e seção transversal do lingote">
 <defs><linearGradient id=heat x2="1" y2="0"><stop stop-color="#e57823"/><stop offset=".5" stop-color="#ffc75a"/><stop offset="1" stop-color="#e57823"/></linearGradient>
 <pattern id=solid width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#496478"/><path d="M0 8L8 0" stroke="#7992a3" stroke-width="1.3"/></pattern></defs>
 <g id=machine></g><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><path id=metal></path>
@@ -72,7 +73,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <text x="210" y="333" text-anchor="middle" id=cut></text>
 <rect x="80" y="345" width="260" height="30" rx="3" fill="url(#solid)"/><rect id=core y="345" height="30" fill="url(#heat)"/>
 </svg><div style="text-align:center;font-size:14px"><b style="color:#496478">▧</b> Sólido　<b style="color:#d66a08">■</b> Líquido　<b style="color:#075e76">┄</b> Corte</div></figure>
-<section><small id=tag></small><h2 id=title2></h2><p id=desc></p>
+<section><h2 id=title2></h2><p id=desc></p>
 <div class=row><div><small id=left></small><br><strong id=val></strong></div><div><small id=right></small><br><strong id=thick></strong></div></div><hr>
 <div id=setting><div class=row><label for=speed>VELOCIDADE DE EXTRAÇÃO</label><b id=vout></b></div><input id=speed type=range min=1.2 max=1.6 step=.1 value=1.4></div>
 <div class=row><label for=timeline>PROGRESSO</label><b id=pct></b></div><input type=range id=timeline min=0 max=1000 value=0>
@@ -99,7 +100,6 @@ function draw(){
  $('val').textContent=cont?fmt(60*p/v)+' s':fmt(100*p,0)+'%'
  $('thick').textContent=cont?fmt(50*r*a)+' mm':fmt(100*r,0)+'%'
  $('vout').textContent=fmt(v)+' m/min';$('timeline').value=p*1000;$('pct').textContent=fmt(p*100,0)+'%'
- $('tag').textContent=cont?'01   /   SEÇÃO EM MOVIMENTO':'02   /   LINGOTE EM REPOUSO'
  $('title2').textContent=cont?(p===1?'A saída ainda tem líquido':'Acompanhe uma seção'):(p===1?'Fim da solidificação':'Das paredes para o centro')
  $('desc').textContent=cont?'A linha tracejada acompanha o metal. O perfil do molde permanece estável. O corte abaixo mostra a casca engrossando durante a descida.':'O molde retira calor pelas paredes e pelo fundo. Observe o líquido entre as duas frentes sólidas no corte superior.'
  $('play').textContent=run?'Pausar':p===1?'Rever':'Reproduzir'
