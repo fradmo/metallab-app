@@ -23,19 +23,55 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <h1 id="catalogTitle">Processamento de metais</h1>
 <p>Escolha um processo para explorar.</p>
 <div class="processGrid">
-<a href="#lingotamento" class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="casting"></canvas><div><h2>Lingotamento</h2><p>Contínuo e convencional.</p><p class="available">Abrir simulação →</p></div></a>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="foundry"></canvas><div><h2>Fundição</h2><p>Vazamento e solidificação em molde.</p></div></article>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="forming"></canvas><div><h2>Conformação mecânica</h2><p>Extrusão, trefilação, laminação e forjamento.</p></div></article>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="machining"></canvas><div><h2>Usinagem</h2><p>Remoção de material por corte.</p></div></article>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="welding"></canvas><div><h2>Soldagem</h2><p>União de metais pela formação de uma junta.</p></div></article>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="powder"></canvas><div><h2>Metalurgia do pó</h2><p>Compactação e sinterização de pós metálicos.</p></div></article>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="additive"></canvas><div><h2>Manufatura aditiva</h2><p>Construção da peça camada por camada.</p></div></article>
-<article class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="heat"></canvas><div><h2>Tratamentos térmicos</h2><p>Ciclos térmicos para ajustar a microestrutura.</p></div></article>
+<a href="#lingotamento" class="processCard"><canvas width="400" height="210" aria-hidden="true" data-process="casting"></canvas><div><h2>Lingotamento</h2><p>Convencional e contínuo.</p><p class="available">Abrir simulação →</p></div></a>
+<a class="processCard" href="#foundry"><canvas width="400" height="210" aria-hidden="true" data-process="foundry"></canvas><div><h2>Fundição</h2><p>Vazamento e solidificação em molde.</p></div></a>
+<a class="processCard" href="#forming"><canvas width="400" height="210" aria-hidden="true" data-process="forming"></canvas><div><h2>Conformação mecânica</h2><p>Extrusão, trefilação, laminação e forjamento.</p></div></a>
+<a class="processCard" href="#machining"><canvas width="400" height="210" aria-hidden="true" data-process="machining"></canvas><div><h2>Usinagem</h2><p>Remoção de material por corte.</p></div></a>
+<a class="processCard" href="#welding"><canvas width="400" height="210" aria-hidden="true" data-process="welding"></canvas><div><h2>Soldagem</h2><p>União de metais pela formação de uma junta.</p></div></a>
+<a class="processCard" href="#powder"><canvas width="400" height="210" aria-hidden="true" data-process="powder"></canvas><div><h2>Metalurgia do pó</h2><p>Compactação e sinterização de pós metálicos.</p></div></a>
+<a class="processCard" href="#additive"><canvas width="400" height="210" aria-hidden="true" data-process="additive"></canvas><div><h2>Manufatura aditiva</h2><p>Construção da peça camada por camada.</p></div></a>
+<a class="processCard" href="#heat"><canvas width="400" height="210" aria-hidden="true" data-process="heat"></canvas><div><h2>Tratamentos térmicos</h2><p>Ciclos térmicos para ajustar a microestrutura.</p></div></a>
 </div>
+</section>
+<style>
+#processLab{padding:0}
+#processLab .back{font-weight:700;color:#075e76}
+#processLab h1{margin:12px 0 4px}
+#processLab .labGrid{grid-template-columns:1.3fr 1fr}
+.labGrid figure{align-content:center}
+.labGrid figcaption{text-align:center;font-weight:700;color:#173e50;padding:4px 8px}
+#labParams label,.labProgress,#labVariantLabel{display:block;margin-top:10px}
+#labParams input,.labProgress input{display:block}
+#labParams output,.labProgress output{float:right;color:#075e76}
+#labVariant{display:block;width:100%;padding:8px;color:#153c52;background:#edf3f6;border:1px solid #d4e1e7;border-radius:6px;font:inherit}
+#labMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#labMetrics div{padding:8px;background:#eff4f6;border-radius:8px}
+#labMetrics strong{display:block;font-size:18px}
+.labNotes{padding:0}
+</style>
+<section id="processLab" hidden aria-labelledby="labTitle">
+<a class="back" href="#">← Processos</a>
+<h1 id="labTitle"></h1>
+<p id="labIntro"></p>
+<main class="labGrid">
+<figure><canvas id="labCanvas" width="840" height="520" role="img"></canvas><figcaption id="labStage"></figcaption></figure>
+<section aria-label="Parâmetros e resultados">
+<label id="labVariantLabel" hidden>Processo <select id="labVariant"></select></label>
+<div id="labParams"></div>
+<div class="controls"><button id="labPlay">Reproduzir</button><button id="labStep">Passo</button><button id="labReset">Reiniciar</button></div>
+<label class="labProgress">Progresso <output id="labProgressValue">0%</output><input id="labProgress" type="range" min="0" max="100" value="0"></label>
+<div id="labMetrics"></div>
+</section>
+</main>
+<section class="labNotes" aria-label="Roteiro de estudo">
+<details open><summary>O que observar</summary><p id="labObserve"></p></details>
+<details><summary>Teste na simulação</summary><p id="labExercise"></p></details>
+<details><summary>Hipóteses e limites</summary><p id="labLimits"></p><p><a href="https://nptel.ac.in/courses/112103273?tab=lessons">Referência de processos de fabricação · NPTEL</a></p></details>
+</section>
 </section>
 <div id="casting" hidden>
 <a href="#" id="castingHome">← Processos</a>
-<nav aria-label="Modo de lingotamento"><button id=cc>Contínuo</button><button id=ing>Convencional</button></nav>
+<nav aria-label="Modo de lingotamento"><button id=ing>Convencional</button><button id=cc>Contínuo</button></nav>
 <style>
 [hidden]{display:none!important}canvas{display:block;width:100%;max-height:560px;object-fit:contain}#caster figure{display:grid;align-content:center}#caster section{padding:22px}#caster nav{gap:4px}#caster nav button{font-size:14px;padding:10px}#caster p{margin:6px 0 13px;font-size:14px}#caster strong{font-size:21px}#caster hr{margin:12px 0}#caster .controls button{font-size:14px;padding:12px}#toggle{background:#075e76;color:white}#range{height:26px}#slice{height:26px;background:repeating-linear-gradient(135deg,#496478 0 5px,#668599 5px 7px);border-radius:5px;display:flex;justify-content:center;margin:9px 0}#liquid{background:#ffbb52}#alert{background:#fff3df;padding:10px;color:#884205;border-radius:8px}details{margin:14px 0;font-size:15px}summary{cursor:pointer;font-weight:650}#caster output{font-variant-numeric:tabular-nums;font-weight:700;color:#075e76}#caster .row{gap:4px}#caster footer{grid-column:1/-1;padding:0 22px 12px}
 @media(max-width:720px){#caster figure{padding:0}canvas{max-height:380px}#caster section{padding:14px}#caster footer{padding:0 14px}}
@@ -195,7 +231,7 @@ const old=document.querySelector('#casting main:not(#caster)'),note=$('note')
 function show(c){visible=c;old.hidden=note.hidden=c;$('caster').hidden=!c;run=false;play(false);if(!c)mode(false);$('cc').setAttribute('aria-pressed',c);$('ing').setAttribute('aria-pressed',!c)}
 $('cc').onclick=()=>show(true);$('ing').onclick=()=>show(false)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)})
-resetFlow();select(false);show(true);requestAnimationFrame(tick)
+resetFlow();select(false);show(false);requestAnimationFrame(tick)
 })()
 </script>
 <section id="estudo" aria-labelledby="estudo-titulo">
@@ -311,7 +347,8 @@ resetFlow();select(false);show(true);requestAnimationFrame(tick)
   const back = document.getElementById('castingHome');
   function showPage(focus) {
     const showCasting = location.hash === '#lingotamento';
-    catalog.hidden = showCasting;
+    const labLink = catalog.querySelector('a[href="' + CSS.escape(location.hash) + '"]');
+    catalog.hidden = showCasting || (labLink !== null && location.hash !== "#lingotamento");
     casting.hidden = !showCasting;
     if (!showCasting) {
       for (const id of ['toggle', 'play']) {
@@ -320,7 +357,7 @@ resetFlow();select(false);show(true);requestAnimationFrame(tick)
       }
     }
     if (focus) {
-      (showCasting ? back : catalog.querySelector('a')).focus({preventScroll:true});
+      if (showCasting || !catalog.hidden) (showCasting ? back : catalog.querySelector('a')).focus({preventScroll:true});
       window.scrollTo(0, 0);
     }
   }
@@ -329,4 +366,5 @@ resetFlow();select(false);show(true);requestAnimationFrame(tick)
 })();
 </script>
 
+<script src="processos.js"></script>
 </html>
