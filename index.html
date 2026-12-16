@@ -110,8 +110,9 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <p>Reiniciar estabelece regime permanente na velocidade selecionada e zera o relógio. A troca de faixa conserva o histórico e ajusta a velocidade ao limite mais próximo quando necessário.</p></details></footer></main>
 <main><figure><figcaption>Lingotamento convencional · lingoteira fixa</figcaption><svg viewBox="0 0 420 395" role=img aria-label="Lingoteira de fundo fechado com topo isolado e seção transversal do lingote">
 <defs><linearGradient id=heat x2="1" y2="0"><stop stop-color="#e57823"/><stop offset=".5" stop-color="#ffc75a"/><stop offset="1" stop-color="#e57823"/></linearGradient>
-<pattern id=solid width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#496478"/><path d="M0 8L8 0" stroke="#7992a3" stroke-width="1.3"/></pattern></defs>
-<g id=machine></g><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><path id=metal></path><g id=ingDefectFrames aria-hidden="true"></g>
+<pattern id=solid width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#496478"/><path d="M0 8L8 0" stroke="#7992a3" stroke-width="1.3"/></pattern><mask id="ingTopMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="123" y="50" width="174" height="236"><rect x="123" y="50" width="174" height="236" fill="white"/><g id="ingTopCut"></g></mask>
+<mask id="ingSolidMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="123" y="50" width="174" height="236"><rect x="123" y="50" width="174" height="236" fill="white"/><g id="ingSolidCut"></g></mask></defs>
+<g id=machine></g><g mask="url(#ingTopMask)"><g mask="url(#ingSolidMask)"><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><g id=ingDefectFrames aria-hidden="true" fill="#b4cdd8" fill-opacity=".44"></g></g><path id=metal></path></g>
 <g id=follow><path d="M102 0H318" stroke="#102f43" stroke-width="2" stroke-dasharray="5 3"/><circle cx="102" r="5" fill="#083c57"/><circle cx="318" r="5" fill="#083c57"/></g>
 <text x="210" y="333" text-anchor="middle" id=cut></text>
 <rect x="80" y="345" width="260" height="30" rx="3" fill="url(#solid)"/><rect id=core y="345" height="30" fill="url(#heat)"/>
@@ -210,6 +211,7 @@ function drawFlow(){
  const steel='#476478',navy='#173e50',blue='#0786b1',hot='#ffad37'
  label('CORTE LONGITUDINAL',14,21,navy,13)
  label('↓ '+fmt(speed)+' m/min',326,21,'#007486',16)
+ function drawMetal(){
  rect(170,58,120,443,steel)
  for(let y=58+(pos*18)%13;y<500;y+=13)for(let x of [171,278])line(x,y,x+10,y-3,'#a5c2cd',2)
  g.save();g.beginPath()
@@ -217,6 +219,9 @@ function drawFlow(){
  g.closePath();let fill=g.createLinearGradient(170,0,290,0);fill.addColorStop(0,'#e36b22');fill.addColorStop(.5,'#ffcb5e');fill.addColorStop(1,'#e36b22');g.fillStyle=fill;g.fill();g.clip()
  for(let j=0;j<65;j++){let y=(pos*55+j*31)%425;dot(230+44*Math.sin(j*53+y*.038),58+y,1.9,'#fff0a9')}
  g.restore()
+ }
+ if(window.castingDefectFrames)window.castingDefectFrames.continuous(g,{time,depth:d,project:Y,speed},drawMetal)
+ else drawMetal()
  rect(214,29,32,44,navy);rect(222,29,16,45,hot)
  for(let j=0;j<4;j++)rect(224,30+(j*11+pos*65)%42,12,4,'#ffdf87')
  for(let side of [-1,1]){
@@ -233,7 +238,6 @@ function drawFlow(){
  label('Água',329,Y(1)+56,blue);line(311,Y(1)+36,326,Y(1)+51,blue)
  for(let j=tick;j<=span;j+=tick){let y=Y(j);label(j+' m',29,y+5);line(75,y,135,y,'#a1b7c2')}
  let py=Y(d),ly=Math.max(180,py);line(230,py,318,py,navy,1.6);line(318,py,324,ly,navy);dot(230,py,4,navy);label('Fim do poço',327,ly-6);label(fmt(d,2)+' m',327,ly+14)
- window.castingDefectFrames?.continuous(g,{time,depth:d,project:Y,speed})
  if(z<span){g.setLineDash([5,4]);line(145,Y(z),315,Y(z),'#123244',2);g.setLineDash([])}
  rect(40,520,14,12,steel);label('Sólido',61,531);rect(147,520,14,12,hot);label('Líquido',168,531);label('Eixo em m · largura ampliada',265,531,steel,12)
 }
@@ -267,7 +271,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 </style>
 <section id="castingDefects" aria-labelledby="castingDefectTitle">
 <h2 id="castingDefectTitle">Defeitos de lingotamento</h2>
-<p>Compare o corte de referência com um exemplo esquemático. Para ver o defeito evoluir, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Os gatilhos e os tempos dos quadros são ilustrativos. A seção de comparação abaixo mostra a aparência final.</p>
+<p>Compare o corte de referência com um exemplo esquemático. Para ver o defeito evoluir, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Vazios e trincas interrompem o material no corte. A segregação muda o tom do sólido. Os gatilhos e os tempos dos quadros são ilustrativos. A seção de comparação abaixo mostra a aparência final.</p>
 <label for="castingDefect">Defeito</label>
 <select id="castingDefect"></select>
 <div class="defectComparison">

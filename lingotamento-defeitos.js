@@ -73,7 +73,6 @@
     {id:'internal', on:([,support], speed)=>support===2||(support===1&&speed>1.6), at:[7,13,19]},
     {id:'center', on:([,support,flow])=>flow===2||(flow===1&&support>=1), at:[10,16,22]}
   ];
-  const paints = id => ['bands','center'].includes(id) ? ['#f3ca70','#704b19'] : [dark,'#ffcf7a'];
   const names = new Map(Object.values(defects).flat().map(defect=>[defect.id,defect.name]));
   function frames(rules, entries, elapsed, speed) {
     const levels = entries.map(node=>Number(node.value));
@@ -90,7 +89,7 @@
   }
 
   let ingKey = '', clock = 0, clockOrigin = 0;
-  const ingLayer = input('ingDefectFrames');
+  const ingLayers = {pipe:input('ingTopCut'), pores:input('ingSolidCut'), bands:input('ingDefectFrames')};
   const ns = 'http://www.w3.org/2000/svg';
   const statusIng = input('ingDefectStatus'), statusCc = input('ccDefectStatus');
   const ingTransforms = {
@@ -107,47 +106,55 @@
       const key = current.map(({id,index})=>id+index).join('/');
       if (key === ingKey) return;
       ingKey = key;
-      ingLayer.replaceChildren(...current.map(({id,index})=>{
+      for (const layer of Object.values(ingLayers)) layer.replaceChildren();
+      for (const {id,index} of current) {
         const shape = document.createElementNS(ns,'path');
-        const [fill,stroke] = paints(id);
         shape.setAttribute('d',solidificationFrames[id][index]);
         shape.setAttribute('transform',ingTransforms[id]);
-        shape.setAttribute('fill',fill);
-        shape.setAttribute('stroke',stroke);
-        shape.setAttribute('stroke-width','1.5');
-        return shape;
-      }));
+        if (id !== 'bands') shape.setAttribute('fill','black');
+        ingLayers[id].append(shape);
+      }
     },
-    continuous(ctx, {time,depth,project,speed}) {
+    continuous(ctx, {time,depth,project,speed}, drawMetal) {
       if (time < clock) clockOrigin = 0;
       clock = time;
       const active = frames(ccRules,ccControls,time-clockOrigin,speed);
       updateStatus(statusCc,active);
-      for (const {id,index} of visible(active)) {
-        const [fill,stroke] = paints(id);
-        ctx.save();
+      const outline = new Path2D();
+      outline.rect(170,58,120,443);
+      const activeFrames = visible(active);
+      const profile = new Path2D(outline);
+      let enrichment;
+      for (const {id,index} of activeFrames) {
+        const shape = new Path2D(solidificationFrames[id][index]);
+        let transform;
         if (id === 'surface') {
-          ctx.translate(170,project(1)+5);
-          ctx.scale(1.15,.72);
-          ctx.translate(-98,-40);
+          transform = new DOMMatrix().translate(170,project(1)+5).scale(.85,.72).translate(-98,-40);
         } else if (id === 'internal') {
-          ctx.translate(268,project(Math.max(1.25,depth*.55)));
-          ctx.scale(.96,.75);
-          ctx.translate(-179,-61);
+          transform = new DOMMatrix().translate(268,project(Math.max(1.25,depth*.55))).scale(.78,.75).translate(-179,-61);
         } else {
-          const y = project(depth)+7;
-          ctx.translate(230,y);
-          ctx.scale(1.08,Math.min(.74,(494-y)/100));
-          ctx.translate(-151,-37);
+          const y = project(depth)+4;
+          transform = new DOMMatrix().translate(230,y).scale(1.08,Math.min(.74,(494-y)/100)).translate(-151,-37);
+          enrichment = new Path2D();
+          enrichment.addPath(shape,transform);
+          continue;
         }
-        const path = new Path2D(solidificationFrames[id][index]);
-        ctx.fillStyle = fill;
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = 2;
-        ctx.fill(path);
-        ctx.stroke(path);
-        ctx.restore();
+        profile.addPath(shape,transform);
       }
+      ctx.save();
+      ctx.clip(outline);
+      ctx.clip(profile,'evenodd');
+      drawMetal();
+      if (enrichment) {
+        const tint = ctx.createLinearGradient(221,0,239,0);
+        tint.addColorStop(0,'rgba(180,205,216,0)');
+        tint.addColorStop(.5,'rgba(180,205,216,.62)');
+        tint.addColorStop(1,'rgba(180,205,216,0)');
+        ctx.fillStyle = tint;
+        ctx.fill(enrichment);
+      }
+      ctx.restore();
+
     }
   };
   const refresh = () => document.dispatchEvent(new Event('casting-conditions-changed'));
@@ -175,17 +182,19 @@
     }
     const isContinuous = mode === 'continuous';
     const body = isContinuous ? 'M98 22H202V144H98Z' : 'M89 31H211L193 144H107Z';
-    path(body,steel,dark);
+    const outline = new Path2D(body);
+    const profile = new Path2D(outline);
+    const enrichment = defect && ['bands','center'].includes(defect.id);
+    if (defect && !enrichment) profile.addPath(new Path2D(marks[defect.id]));
     ctx.save();
-    ctx.clip(new Path2D(body));
+    ctx.clip(outline);
+    ctx.clip(profile,'evenodd');
+    path(body,steel,dark);
     for (let x = -40; x < 210; x += 11) path('M'+x+' 145l120 -125',null,hatch,1);
     ctx.restore();
     if (isContinuous) path('M223 43v65m-5-7 5 7 5-7',null,blue);
 
-    if (defect) {
-      const isComposition = defect.id === 'bands' || defect.id === 'center';
-      path(marks[defect.id],isComposition ? '#e9b450' : dark,isComposition ? '#704b19' : '#ffcf7a',1.5);
-    }
+    if (enrichment) path(marks[defect.id],'rgba(180,205,216,.52)');
     ctx.fillStyle = dark;
     ctx.font = '600 12px system-ui';
     ctx.textAlign = 'center';
