@@ -66,7 +66,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <section class="labNotes" aria-label="Roteiro de estudo">
 <details open><summary>O que observar</summary><p id="labObserve"></p></details>
 <details><summary>Teste na simulação</summary><p id="labExercise"></p></details>
-<details><summary>Hipóteses e limites</summary><p id="labLimits"></p><p><a href="https://nptel.ac.in/courses/112103273?tab=lessons">Referência de processos de fabricação · NPTEL</a></p></details>
+<details><summary>Hipóteses e limites</summary><p id="labLimits"></p><p id="labReference" hidden></p><p><a href="https://nptel.ac.in/courses/112103273?tab=lessons">Referência de processos de fabricação · NPTEL</a></p></details>
 </section>
 </section>
 <div id="casting" hidden>
@@ -256,7 +256,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 <summary>Referências e hipóteses</summary>
 <ul>
 <li>Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, seção sobre solidificação de lingotes e lingotamento contínuo, fig. 4.42.</li>
-<li><i>ASM Handbook</i>, vol. 15, <i>Casting</i>, seções sobre solidificação e lingotamento contínuo.</li>
+<li>ASM International, <i>Casting</i>, vol. 15 (1988). “Continuous Casting of Steel” aborda refrigeração do molde e extração do veio. “Solidification of Single-Phase Alloys”, de R. Trivedi e W. Kurz, aborda o crescimento da frente de solidificação.</li>
 <li>Kurz, Fisher e Rappaz, <i>Fundamentals of Solidification</i>, partição de soluto e transição colunar–equiaxial.</li>
 <li>Callister e Rethwisch, <i>Ciência e Engenharia de Materiais</i>, nucleação heterogênea e transformações de fase.</li>
 <li>Dantzig e Rappaz, <i>Solidification</i>, caps. 12–14. Porosidade, trincamento a quente e macrossegregação. Esses capítulos ajudam a interpretar defeitos que ficam fora da simulação.</li>

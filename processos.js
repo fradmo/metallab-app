@@ -189,6 +189,7 @@
       params:[parameter('Volume da cavidade','cm³',100,700,25,350),parameter('Vazão média','cm³/s',25,175,5,75),parameter('Intensidade de resfriamento','nível',1,4,1,2)],
       observe:'A vazão altera o tempo calculado de enchimento. As setas e a faixa sólida representam a retirada de calor de forma esquemática.',
       exercise:'Dobre a vazão com o volume fixo. Compare o tempo de enchimento e depois varie apenas o resfriamento.',
+      reference:'ASM International, Casting, vol. 15 (1988). Gating Systems e Gating and Risering abordam canais e alimentadores. Casting Defects descreve defeitos de fundição.',
       limits:'O tempo de enchimento é volume dividido pela vazão média. A distribuição do metal e o avanço da solidificação são esquemáticos. O modelo não calcula turbulência, porosidade ou rechupe.', draw:foundry
     },
     forming: {
@@ -289,6 +290,8 @@
     el('labObserve').textContent = mode.observe;
     el('labExercise').textContent = mode.exercise;
     el('labLimits').textContent = mode.limits;
+    el('labReference').textContent = mode.reference ?? '';
+    el('labReference').hidden = !mode.reference;
     canvas.setAttribute('aria-label','Esquema de '+mode.title.toLocaleLowerCase('pt-BR'));
     el('labVariantLabel').hidden = !mode.variants;
     variant.replaceChildren(...(mode.variants ?? []).map(name=>new Option(name,name)));
