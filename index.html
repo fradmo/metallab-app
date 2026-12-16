@@ -87,6 +87,13 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <div class=controls><button id=toggle>Pausar</button><button id=advance>Passo +5 s</button><button id=restart>Reiniciar</button></div>
 <p id=clock></p><hr>
 <div class=row><small>SAÍDA DO MOLDE · 1 m</small><output id=stateText></output></div>
+<details class="castingConditions" open>
+<summary>Condições para gerar defeitos</summary>
+<label>Uniformidade do resfriamento<select id="ccCooling"><option value="0">Uniforme</option><option value="1">Irregular</option><option value="2">Muito irregular</option></select></label>
+<label>Apoio do veio pelos rolos<select id="ccSupport"><option value="0">Adequado</option><option value="1">Irregular</option><option value="2">Insuficiente</option></select></label>
+<label>Transporte de líquido para o eixo<select id="ccFlow"><option value="0">Baixo</option><option value="1">Moderado</option><option value="2">Intenso</option></select></label>
+<p>Resfriamento irregular, menor apoio dos rolos e transporte para o eixo ativam exemplos distintos. Acima de 1,6 m/min, os níveis intermediários de irregularidade térmica ou de apoio também ativam seus exemplos neste exercício. Alterar uma condição ou a velocidade reinicia os quadros ilustrativos.</p><p id="ccDefectStatus" class="defectStatus" role="status"></p>
+</details>
 <div id=slice><span id=liquid></span></div>
 <div class=row><div><small>CASCA POR FACE</small><br><strong id=wall></strong></div><div><small>RESIDÊNCIA</small><br><strong id=age></strong></div></div>
 <p id=prediction></p><hr>
@@ -104,7 +111,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <main><figure><figcaption>Lingotamento convencional · lingoteira fixa</figcaption><svg viewBox="0 0 420 395" role=img aria-label="Lingoteira de fundo fechado com topo isolado e seção transversal do lingote">
 <defs><linearGradient id=heat x2="1" y2="0"><stop stop-color="#e57823"/><stop offset=".5" stop-color="#ffc75a"/><stop offset="1" stop-color="#e57823"/></linearGradient>
 <pattern id=solid width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#496478"/><path d="M0 8L8 0" stroke="#7992a3" stroke-width="1.3"/></pattern></defs>
-<g id=machine></g><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><path id=metal></path>
+<g id=machine></g><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><path id=metal></path><g id=ingDefectFrames aria-hidden="true"></g>
 <g id=follow><path d="M102 0H318" stroke="#102f43" stroke-width="2" stroke-dasharray="5 3"/><circle cx="102" r="5" fill="#083c57"/><circle cx="318" r="5" fill="#083c57"/></g>
 <text x="210" y="333" text-anchor="middle" id=cut></text>
 <rect x="80" y="345" width="260" height="30" rx="3" fill="url(#solid)"/><rect id=core y="345" height="30" fill="url(#heat)"/>
@@ -113,6 +120,13 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <div class=row><div><small id=left></small><br><strong id=val></strong></div><div><small id=right></small><br><strong id=thick></strong></div></div><hr>
 <div id=setting><div class=row><label for=speed>VELOCIDADE DE EXTRAÇÃO</label><b id=vout></b></div><input id=speed type=range min=1.2 max=1.6 step=.1 value=1.4></div>
 <div class=row><label for=timeline>PROGRESSO</label><b id=pct></b></div><input type=range id=timeline min=0 max=1000 value=0>
+<details class="castingConditions" open>
+<summary>Condições para gerar defeitos</summary>
+<label>Alimentação do topo<select id="ingFeeding"><option value="0">Adequada</option><option value="1">Limitada</option><option value="2">Insuficiente</option></select></label>
+<label>Alimentação entre dendritas<select id="ingInterdendritic"><option value="0">Facilitada</option><option value="1">Restrita</option><option value="2">Muito restrita</option></select></label>
+<label>Transporte de líquido enriquecido<select id="ingFlow"><option value="0">Baixo</option><option value="1">Moderado</option><option value="2">Intenso</option></select></label>
+<p>Alimentação insuficiente favorece rechupe. Restrição entre dendritas favorece microporosidade. Transporte intenso favorece macrossegregação.</p><p id="ingDefectStatus" class="defectStatus" role="status"></p>
+</details>
 <div class=controls><button id=play></button><button id=step>Passo</button><button id=reset>Reiniciar</button></div></section></main>
 <footer id=note></footer>
 <script>
@@ -139,6 +153,7 @@ function draw(){
  $('title2').textContent=cont?(p===1?'A saída ainda tem líquido':'Acompanhe uma seção'):(p===1?'Fim da solidificação':'Das paredes para o centro')
  $('desc').textContent=cont?'A linha tracejada acompanha o metal. O perfil do molde permanece estável. O corte abaixo mostra a casca engrossando durante a descida.':'O molde retira calor pelas paredes e pelo fundo. Observe o líquido entre as duas frentes sólidas no corte superior.'
  $('play').textContent=run?'Pausar':p===1?'Rever':'Reproduzir'
+ window.castingDefectFrames?.conventional(p)
 }
 function start(t){target=t;run=true;last=performance.now();draw()}
 function loop(now){if(run){let dt=Math.max(0,Math.min(60,now-last))/1000;last=now;p=Math.min(target,p+dt*(cont?v/15:1/5));if(p>=target)run=false;draw()}requestAnimationFrame(loop)}
@@ -218,6 +233,7 @@ function drawFlow(){
  label('Água',329,Y(1)+56,blue);line(311,Y(1)+36,326,Y(1)+51,blue)
  for(let j=tick;j<=span;j+=tick){let y=Y(j);label(j+' m',29,y+5);line(75,y,135,y,'#a1b7c2')}
  let py=Y(d),ly=Math.max(180,py);line(230,py,318,py,navy,1.6);line(318,py,324,ly,navy);dot(230,py,4,navy);label('Fim do poço',327,ly-6);label(fmt(d,2)+' m',327,ly+14)
+ window.castingDefectFrames?.continuous(g,{time,depth:d,project:Y,speed})
  if(z<span){g.setLineDash([5,4]);line(145,Y(z),315,Y(z),'#123244',2);g.setLineDash([])}
  rect(40,520,14,12,steel);label('Sólido',61,531);rect(147,520,14,12,hot);label('Líquido',168,531);label('Eixo em m · largura ampliada',265,531,steel,12)
 }
@@ -233,10 +249,15 @@ const old=document.querySelector('#casting main:not(#caster)'),note=$('note')
 function show(c){visible=c;old.hidden=note.hidden=c;$('caster').hidden=!c;run=false;play(false);if(!c)mode(false);$('cc').setAttribute('aria-pressed',c);$('ing').setAttribute('aria-pressed',!c)}
 $('cc').onclick=()=>show(true);$('ing').onclick=()=>show(false)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)})
+document.addEventListener('casting-conditions-changed',()=>{draw();drawFlow()})
 resetFlow();select(false);show(false);requestAnimationFrame(tick)
 })()
 </script>
 <style>
+.castingConditions{margin:12px 0}
+.castingConditions label{display:block;margin:8px 0;letter-spacing:normal}
+.castingConditions select{display:block;width:100%;margin-top:3px;padding:6px;border:1px solid #a5c2cd;border-radius:6px;background:white;color:#153c52;font:inherit}
+.castingConditions .defectStatus{margin:6px 0 0;color:#173e50}
 #castingDefects{padding:16px 0}
 #castingDefects select{display:block;max-width:100%;margin:4px 0 12px;padding:8px;color:#153c52;background:white;border:1px solid #a5c2cd;border-radius:6px;font:inherit}
 .defectComparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -246,7 +267,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 </style>
 <section id="castingDefects" aria-labelledby="castingDefectTitle">
 <h2 id="castingDefectTitle">Defeitos de lingotamento</h2>
-<p>Compare o corte de referência com um exemplo esquemático. A seleção é independente dos controles da simulação.</p>
+<p>Compare o corte de referência com um exemplo esquemático. Para ver o defeito evoluir, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Os gatilhos e os tempos dos quadros são ilustrativos. A seção de comparação abaixo mostra a aparência final.</p>
 <label for="castingDefect">Defeito</label>
 <select id="castingDefect"></select>
 <div class="defectComparison">

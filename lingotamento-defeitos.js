@@ -42,6 +42,123 @@
   let mode = 'conventional';
   const selection = {conventional:0, continuous:0};
 
+  const marks = {
+    pipe:'M123 31H178L165 51L158 59L151 83L143 74L139 56Z',
+    pores:'M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z M142 111l6-4 4 4-4 7z M159 119l4-3 4 3-2 5z',
+    bands:'M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L164 78L152 100L157 103L171 85L191 72Z M146 108L152 103L157 108L153 131H148Z',
+    surface:'M98 40l9 11-2 15 5 15-6 15 4 20-10 11v-21l3-10-3-10z',
+    internal:'M179 61l-4 21-13 12-2 18-5-23 14-13z',
+    center:'M148 37l6 10-2 15 5 22-6 18 3 24-5 11-4-20 1-15-4-15 4-26z'
+  };
+  const input = id => document.getElementById(id);
+  const controls = ids => ids.map(input);
+  const ingControls = controls(['ingFeeding','ingInterdendritic','ingFlow']);
+  const ccControls = controls(['ccCooling','ccSupport','ccFlow']);
+  const solidificationFrames = {
+    pipe: ['M142 31H158L153 38L148 40Z','M133 31H167L157 45L151 62L144 51Z',marks.pipe],
+    pores: ['M146 61l5-5 7 3-2 7-7 3z','M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z',marks.pores],
+    bands: ['M111 60L125 68L123 73L112 68Z','M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L174 74L171 80L191 72Z',marks.bands],
+    surface: ['M98 40l7 11-7 13z','M98 40l9 11-2 15 5 15-6 15-6-10z',marks.surface],
+    internal: ['M179 61l-4 13-4 3 2-12z','M179 61l-4 21-13 12 5-14z',marks.internal],
+    center: ['M148 37l6 10-2 15-6 2z','M148 37l6 10-2 15 5 22-6 18-7-15 2-26z',marks.center]
+  };
+
+  const ingRules = [
+    {id:'pipe', on:([feeding])=>feeding===2, at:[.71,.85,.97]},
+    {id:'pores', on:([feeding,dendrites])=>dendrites===2||(dendrites===1&&feeding>=1), at:[.68,.83,.96]},
+    {id:'bands', on:([,,flow])=>flow===2, at:[.45,.63,.87]}
+  ];
+  const ccRules = [
+    {id:'surface', on:([cooling], speed)=>cooling===2||(cooling===1&&speed>1.6), at:[4,8,12]},
+    {id:'internal', on:([,support], speed)=>support===2||(support===1&&speed>1.6), at:[7,13,19]},
+    {id:'center', on:([,support,flow])=>flow===2||(flow===1&&support>=1), at:[10,16,22]}
+  ];
+  const paints = id => ['bands','center'].includes(id) ? ['#f3ca70','#704b19'] : [dark,'#ffcf7a'];
+  const names = new Map(Object.values(defects).flat().map(defect=>[defect.id,defect.name]));
+  function frames(rules, entries, elapsed, speed) {
+    const levels = entries.map(node=>Number(node.value));
+    return rules.filter(rule=>rule.on(levels,speed)).map(rule=>({
+      id:rule.id,
+      index:rule.at.findLastIndex(time=>elapsed>=time)
+    }));
+  }
+  function updateStatus(element, active) {
+    const messages = ['início','evolução','quadro final'];
+    const text = active.length ? active.map(({id,index})=>names.get(id)+' · '+(messages[index] ?? 'aguardando etapa')).join(' | ') :
+      'Nenhum gatilho didático ativo.';
+    if (element.textContent !== text) element.textContent = text;
+  }
+
+  let ingKey = '', clock = 0, clockOrigin = 0;
+  const ingLayer = input('ingDefectFrames');
+  const ns = 'http://www.w3.org/2000/svg';
+  const statusIng = input('ingDefectStatus'), statusCc = input('ccDefectStatus');
+  const ingTransforms = {
+    pipe:'translate(210 50) scale(1.15 1.45) translate(-150 -31)',
+    pores:'translate(210 148) scale(1.3 1.25) translate(-150 -61)',
+    bands:'translate(210 128) scale(1.6 1.45) translate(-150 -60)'
+  };
+  const visible = active=>active.filter(frame=>frame.index>=0);
+  window.castingDefectFrames = {
+    conventional(progress) {
+      const active = frames(ingRules,ingControls,progress);
+      updateStatus(statusIng,active);
+      const current = visible(active);
+      const key = current.map(({id,index})=>id+index).join('/');
+      if (key === ingKey) return;
+      ingKey = key;
+      ingLayer.replaceChildren(...current.map(({id,index})=>{
+        const shape = document.createElementNS(ns,'path');
+        const [fill,stroke] = paints(id);
+        shape.setAttribute('d',solidificationFrames[id][index]);
+        shape.setAttribute('transform',ingTransforms[id]);
+        shape.setAttribute('fill',fill);
+        shape.setAttribute('stroke',stroke);
+        shape.setAttribute('stroke-width','1.5');
+        return shape;
+      }));
+    },
+    continuous(ctx, {time,depth,project,speed}) {
+      if (time < clock) clockOrigin = 0;
+      clock = time;
+      const active = frames(ccRules,ccControls,time-clockOrigin,speed);
+      updateStatus(statusCc,active);
+      for (const {id,index} of visible(active)) {
+        const [fill,stroke] = paints(id);
+        ctx.save();
+        if (id === 'surface') {
+          ctx.translate(170,project(1)+5);
+          ctx.scale(1.15,.72);
+          ctx.translate(-98,-40);
+        } else if (id === 'internal') {
+          ctx.translate(268,project(Math.max(1.25,depth*.55)));
+          ctx.scale(.96,.75);
+          ctx.translate(-179,-61);
+        } else {
+          const y = project(depth)+7;
+          ctx.translate(230,y);
+          ctx.scale(1.08,Math.min(.74,(494-y)/100));
+          ctx.translate(-151,-37);
+        }
+        const path = new Path2D(solidificationFrames[id][index]);
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.fill(path);
+        ctx.stroke(path);
+        ctx.restore();
+      }
+    }
+  };
+  const refresh = () => document.dispatchEvent(new Event('casting-conditions-changed'));
+  for (const control of ingControls) control.addEventListener('change',refresh);
+  const startContinuousFrames = () => { clockOrigin = clock; refresh(); };
+  for (const control of ccControls) control.addEventListener('change',startContinuousFrames);
+  input('range').addEventListener('input',startContinuousFrames);
+  input('experimental').addEventListener('click',startContinuousFrames);
+  input('industrial').addEventListener('click',startContinuousFrames);
+  refresh();
+
   function draw(canvas, defect) {
     const ctx = canvas.getContext('2d');
     ctx.setTransform(2,0,0,2,0,0);
@@ -64,14 +181,7 @@
     for (let x = -40; x < 210; x += 11) path('M'+x+' 145l120 -125',null,hatch,1);
     ctx.restore();
     if (isContinuous) path('M223 43v65m-5-7 5 7 5-7',null,blue);
-    const marks = {
-      pipe:'M123 31H178L165 51L158 59L151 83L143 74L139 56Z',
-      pores:'M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z M142 111l6-4 4 4-4 7z M159 119l4-3 4 3-2 5z',
-      bands:'M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L164 78L152 100L157 103L171 85L191 72Z M146 108L152 103L157 108L153 131H148Z',
-      surface:'M98 40l9 11-2 15 5 15-6 15 4 20-10 11v-21l3-10-3-10z',
-      internal:'M179 61l-4 21-13 12-2 18-5-23 14-13z',
-      center:'M148 37l6 10-2 15 5 22-6 18 3 24-5 11-4-20 1-15-4-15 4-26z'
-    };
+
     if (defect) {
       const isComposition = defect.id === 'bands' || defect.id === 'center';
       path(marks[defect.id],isComposition ? '#e9b450' : dark,isComposition ? '#704b19' : '#ffcf7a',1.5);
