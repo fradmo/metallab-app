@@ -122,7 +122,7 @@ function mode(c){
  cont=c; $('cc').setAttribute('aria-pressed',c);$('ing').setAttribute('aria-pressed',!c);$('setting').hidden=!c
  $('machine').innerHTML=[0,1].map(i=>'<g transform="translate('+(420*i)+' 0) scale('+(1-2*i)+' 1)"><rect x="93" y="35" width="30" height="251" rx="3" fill="'+(c?'#a86542':'#354957')+'"/>'+(c?'<path d="M107 270V53m-6 8 6-9 6 9" fill="none" stroke="#92e6ff" stroke-width="6"/>':'')+ [98,170,242].map(y=>'<path d="M85 '+y+'h-40l9 -7m-9 7 9 7" fill="none" stroke="#0284c7" stroke-width="3"/>').join('')+'</g>').join('')+
  (c?'<path d="M193 0V89H227V0" fill="#354957"/><path d="M202 0V79H218V0" fill="#ffb949"/><text x="210" y="306" text-anchor="middle">Saída do molde ↓</text>':'<rect x="93" y="286" width="234" height="15" fill="#354957"/><rect x="123" y="35" width="174" height="15" fill="#b5c6cd"/><text x="210" y="25" text-anchor="middle">Topo isolado</text>')
- $('note').textContent=(c?'Exemplo calculado em regime permanente. Molde útil de 1 m, seção de 100 mm e K ilustrativo de 18 mm/√min. Tempo acelerado 4×. Mudar a velocidade inicia outro cenário.':'Esquema após o enchimento, com topo isolado e tempo normalizado. A frente inferior é ilustrativa. Contração e alimentação não foram simuladas.')+' As setas azuis indicam a saída de calor. Geometria fora de escala. Sem calibração industrial.'
+ $('note').textContent=(c?'Exemplo calculado em regime permanente. Molde útil de 1 m, seção de 100 mm e K ilustrativo de 18 mm/√min. Tempo acelerado 4×. Mudar a velocidade inicia outro cenário.':'Esquema após o enchimento, com topo isolado e tempo normalizado. A animação completa dura cerca de 5 s na tela. A frente inferior é ilustrativa. Contração e alimentação não foram simuladas.')+' As setas azuis indicam a saída de calor. Geometria fora de escala. Sem calibração industrial.'
  $('left').textContent=c?'RESIDÊNCIA':'TEMPO RELATIVO';$('right').textContent=c?'CASCA POR FACE':'AVANÇO LATERAL'
  reset()
 }
@@ -141,7 +141,7 @@ function draw(){
  $('play').textContent=run?'Pausar':p===1?'Rever':'Reproduzir'
 }
 function start(t){target=t;run=true;last=performance.now();draw()}
-function loop(now){if(run){let dt=Math.max(0,Math.min(60,now-last))/1000;last=now;p=Math.min(target,p+dt*(cont?v/15:1/12));if(p>=target)run=false;draw()}requestAnimationFrame(loop)}
+function loop(now){if(run){let dt=Math.max(0,Math.min(60,now-last))/1000;last=now;p=Math.min(target,p+dt*(cont?v/15:1/5));if(p>=target)run=false;draw()}requestAnimationFrame(loop)}
 $('cc').onclick=()=>mode(true);$('ing').onclick=()=>mode(false);$('reset').onclick=reset
 $('play').onclick=()=>{if(run){run=false;draw()}else{if(p===1)p=0;start(1)}}
 $('step').onclick=()=>{if(p<1)start((Math.floor(p*4)+1)/4)}
@@ -150,7 +150,7 @@ $('speed').oninput=e=>{v=+e.target.value;reset()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;draw()}})
 mode(false);requestAnimationFrame(loop)
 ;(()=>{
-const ctx=$('view').getContext('2d'),g=ctx,T=60*(50/18)**2,Y=z=>58+18*z
+const ctx=$('view').getContext('2d'),g=ctx,T=60*(50/18)**2
 g.scale(2,2)
 let speed=1.4,exp=false,time=0,pos=0,hist=[],on=false,until=Infinity,stamp=0,visible=true
 const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t}
@@ -183,6 +183,8 @@ function label(s,x,y,c='#25465b',size=14){g.fillStyle=c;g.font='600 '+size+'px s
 function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}
 function drawFlow(){
  let a=age(1),d=depth(),w=18*Math.sqrt(a/60),h=hist.at(-1),z=pos-h.x
+ const reach=Math.max(d,speed*T/60),tick=reach<=5?1:reach<=10?2:reach<=15?3:5
+ const span=tick*Math.ceil((reach+0.5)/tick),Y=distance=>58+420*distance/span
  put('wall',fmt(w)+' mm');put('age',fmt(a)+' s');put('pool',fmt(d,2)+' m')
  put('stateText',hist.length>1&&z<1?'Em transição':'Estável')
  put('prediction','Em regime a '+fmt(speed)+' m/min → '+fmt(18/Math.sqrt(speed))+' mm por face em '+fmt(60/speed)+' s.')
@@ -204,20 +206,20 @@ function drawFlow(){
  for(let j=0;j<4;j++)rect(224,30+(j*11+pos*65)%42,12,4,'#ffdf87')
  for(let side of [-1,1]){
  let x=230+side*71
- rect(x-10,49,20,27,'#b56b41');rect(x-3,51,6,22,'#8fdef5')
+ rect(x-10,49,20,Y(1)-49,'#b56b41');rect(x-3,51,6,Y(1)-53,'#8fdef5')
  for(let j=0;j<10;j++){
- let y=102+j*42,angle=-side*pos*18/13
+ let y=Y(1)+18+j*(470-Y(1))/10,angle=-side*pos*18/13
  dot(x,y,13,navy);dot(x,y,10,'#9bb4c0');dot(x,y,4,steel)
  line(x,y,x+10*Math.cos(angle),y+10*Math.sin(angle),'white',2)
  if(j<7){for(let k=-1;k<=1;k++){g.setLineDash([4,3]);g.lineDashOffset=-time*2;line(x+side*10,y+19,x-side*11,y+21+5*k,blue,1.8);g.setLineDash([])}}
  }}
  label('Molde · 1 m',12,69);line(110,64,147,64,steel)
- label('Rolos',329,107);line(316,102,325,102,steel)
- label('Água',329,143,blue);line(311,124,326,138,blue)
- for(let j=5;j<=20;j+=5){let y=Y(j);label(j+' m',29,y+5);line(75,y,135,y,'#a1b7c2')}
+ label('Rolos',329,Y(1)+22);line(316,Y(1)+18,325,Y(1)+18,steel)
+ label('Água',329,Y(1)+56,blue);line(311,Y(1)+36,326,Y(1)+51,blue)
+ for(let j=tick;j<=span;j+=tick){let y=Y(j);label(j+' m',29,y+5);line(75,y,135,y,'#a1b7c2')}
  let py=Y(d),ly=Math.max(180,py);line(230,py,318,py,navy,1.6);line(318,py,324,ly,navy);dot(230,py,4,navy);label('Fim do poço',327,ly-6);label(fmt(d,2)+' m',327,ly+14)
- if(z<24){g.setLineDash([5,4]);line(145,Y(z),315,Y(z),'#123244',2);g.setLineDash([])}
- rect(40,520,14,12,steel);label('Sólido',61,531);rect(147,520,14,12,hot);label('Líquido',168,531);label('Esquema sem escala',290,531,steel,13)
+ if(z<span){g.setLineDash([5,4]);line(145,Y(z),315,Y(z),'#123244',2);g.setLineDash([])}
+ rect(40,520,14,12,steel);label('Sólido',61,531);rect(147,520,14,12,hot);label('Líquido',168,531);label('Eixo em m · largura ampliada',265,531,steel,12)
 }
 function tick(now){
  if(on&&visible){let dt=Math.min(.1,Math.max(0,now-stamp)/1000)*8;stamp=now;dt=Math.min(dt,until-time);time+=dt;pos+=dt*speed/60
@@ -234,6 +236,27 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)
 resetFlow();select(false);show(false);requestAnimationFrame(tick)
 })()
 </script>
+<style>
+#castingDefects{padding:16px 0}
+#castingDefects select{display:block;max-width:100%;margin:4px 0 12px;padding:8px;color:#153c52;background:white;border:1px solid #a5c2cd;border-radius:6px;font:inherit}
+.defectComparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.defectComparison figure{padding:4px;border:1px solid #d4e1e7;border-radius:12px}
+.defectSources{font-size:14px}
+@media(max-width:520px){.defectComparison{grid-template-columns:1fr}}
+</style>
+<section id="castingDefects" aria-labelledby="castingDefectTitle">
+<h2 id="castingDefectTitle">Defeitos de lingotamento</h2>
+<p>Compare o corte de referência com um exemplo esquemático. A seleção é independente dos controles da simulação.</p>
+<label for="castingDefect">Defeito</label>
+<select id="castingDefect"></select>
+<div class="defectComparison">
+  <figure><canvas id="defectReference" width="600" height="340" role="img" aria-label="Corte esquemático da peça de referência"></canvas><figcaption>Corte de referência</figcaption></figure>
+  <figure><canvas id="defectExample" width="600" height="340" role="img"></canvas><figcaption id="defectCaption"></figcaption></figure>
+</div>
+<p id="defectRecognition"></p>
+<p id="defectConditions"></p>
+<p class="defectSources">Leitura complementar em <a href="#lingotamento" id="defectStudyLink">Referências e hipóteses</a>.</p>
+</section>
 <section id="estudo" aria-labelledby="estudo-titulo">
 <h2 id="estudo-titulo">Solidificação do lingote e do veio</h2>
 <details>
@@ -253,7 +276,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 <p>A simulação representa a geometria macroscópica. Microestrutura, transporte de soluto, contração e tensões ficam fora do cálculo exibido.</p>
 </details>
 <details>
-<summary>Referências e hipóteses</summary>
+<summary id="castingReferences">Referências e hipóteses</summary>
 <ul>
 <li>Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, seção sobre solidificação de lingotes e lingotamento contínuo, fig. 4.42.</li>
 <li>ASM International, <i>Casting</i>, vol. 15 (1988). “Continuous Casting of Steel” aborda refrigeração do molde e extração do veio. “Solidification of Single-Phase Alloys”, de R. Trivedi e W. Kurz, aborda o crescimento da frente de solidificação.</li>
@@ -367,4 +390,5 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 </script>
 
 <script src="processos.js"></script>
+<script src="lingotamento-defeitos.js"></script>
 </html>
