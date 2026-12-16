@@ -264,20 +264,17 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 .castingConditions .defectStatus{margin:6px 0 0;color:#173e50}
 #castingDefects{padding:16px 0}
 #castingDefects select{display:block;max-width:100%;margin:4px 0 12px;padding:8px;color:#153c52;background:white;border:1px solid #a5c2cd;border-radius:6px;font:inherit}
-.defectComparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.defectComparison figure{padding:4px;border:1px solid #d4e1e7;border-radius:12px}
+.defectPlate{max-width:560px;padding:0;overflow:hidden;border:1px solid #d4e1e7;border-radius:12px}
+.defectPlate img{display:block;width:100%;height:auto;background:#343638}
+.defectPlate figcaption{padding:8px 10px}
 .defectSources{font-size:14px}
-@media(max-width:520px){.defectComparison{grid-template-columns:1fr}}
 </style>
 <section id="castingDefects" aria-labelledby="castingDefectTitle">
 <h2 id="castingDefectTitle">Defeitos de lingotamento</h2>
-<p>Compare o corte de referência com um exemplo esquemático. Para ver o defeito evoluir, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Vazios e trincas interrompem o material no corte. A segregação muda o tom do sólido. Os gatilhos e os tempos dos quadros são ilustrativos. Os exemplos abaixo recriam a aparência de amostras metálicas, com a mesma vista para a referência e para o defeito.</p>
+<p>Para ver o defeito evoluir no corte esquemático, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Vazios e trincas interrompem o material no corte. A segregação muda o tom do sólido. Os gatilhos e os tempos dos quadros são ilustrativos. As imagens abaixo são reconstruções ilustrativas de amostras metálicas, apresentadas sem escala.</p>
 <label for="castingDefect">Defeito</label>
 <select id="castingDefect"></select>
-<div class="defectComparison">
-  <figure><canvas id="defectReference" width="600" height="340" role="img" aria-label="Corte esquemático da peça de referência"></canvas><figcaption>Corte de referência</figcaption></figure>
-  <figure><canvas id="defectExample" width="600" height="340" role="img"></canvas><figcaption id="defectCaption"></figcaption></figure>
-</div>
+<figure class="defectPlate"><img id="defectExample" src="defeitos/rechupe.jpg" width="698" height="732" alt="Corte longitudinal com rechupe primário"><figcaption id="defectCaption"></figcaption></figure>
 <p id="defectRecognition"></p>
 <p id="defectConditions"></p>
 <p class="defectSources">Leitura complementar em <a href="#lingotamento" id="defectStudyLink">Referências e hipóteses</a>.</p>

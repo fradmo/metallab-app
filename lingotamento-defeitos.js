@@ -165,113 +165,14 @@
   input('industrial').addEventListener('click',startContinuousFrames);
   refresh();
 
-  function draw(canvas, reference) {
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(2,0,0,2,0,0);
-    const photograph = new Path2D('M0 0H300V150H0Z');
-    const shapes = {
-      pipe:'M50 19Q54 9 75 8L225 8Q246 9 250 19L262 150H38Z',
-      center:'M13 16H287V133H13Z'
-    };
-    const defect = defects[mode][selection[mode]].id;
-    const outline = shapes[defect] ? new Path2D(shapes[defect]) : photograph;
-    const profile = new Path2D(outline);
-    const matrix = {
-      pipe:new DOMMatrix().translate(150,8).scale(1.9,2.1).translate(-150,-31),
-      pores:new DOMMatrix().translate(150,70).scale(3.1,2.1).translate(-150,-90),
-      bands:new DOMMatrix().translate(150,75).scale(3.1,1.8).translate(-150,-90),
-      surface:new DOMMatrix().translate(144,10).scale(.44,1.55).translate(-101,-40),
-      internal:new DOMMatrix().translate(151,26).scale(1.65,1.8).translate(-177,-61),
-      center:new DOMMatrix().translate(15,74).rotate(-90).scale(.62,2.7).translate(-150,-37)
-    }[defect];
-    const enrichment = ['bands','center'].includes(defect);
-    const detail = new Path2D();
-    detail.addPath(new Path2D(marks[defect]),matrix);
-    if (!reference && !enrichment) profile.addPath(detail);
-
-    const background = ctx.createLinearGradient(0,0,0,150);
-    background.addColorStop(0,'#343638');
-    background.addColorStop(1,'#151718');
-    ctx.fillStyle = background;
-    ctx.fillRect(0,0,300,170);
-    ctx.save();
-    ctx.clip(outline);
-    ctx.clip(profile,'evenodd');
-    const metal = ctx.createLinearGradient(0,0,300,140);
-    metal.addColorStop(0,'#656663');
-    metal.addColorStop(.46,'#a6a39b');
-    metal.addColorStop(1,'#797a76');
-    ctx.fillStyle = metal;
-    ctx.fillRect(0,0,300,150);
-
-    let seed = 338;
-    const random = () => {
-      seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    for (let i=0;i<2400;i++) {
-      const x=random()*300, y=random()*150, light=random();
-      ctx.fillStyle = light>.5 ? 'rgba(225,222,213,.17)' : 'rgba(22,23,23,.18)';
-      ctx.fillRect(x,y,1+random()*2,random()+.4);
-    }
-    ctx.lineCap = 'round';
-    if (defect === 'surface') {
-      for (let y=5;y<150;y+=4+random()*4) {
-        ctx.beginPath();ctx.moveTo(0,y);
-        ctx.bezierCurveTo(90,y+5,210,y-6,300,y+random()*4);
-        ctx.lineWidth=.4+random();
-        ctx.strokeStyle='rgba(234,230,218,.32)';
-        ctx.stroke();
-      }
-    } else {
-      for (let i=0;i<300;i++) {
-        const x=random()*300, y=random()*150, reach=5+random()*31;
-        const towardCenter = y<74 ? 1 : -1;
-        const dx=defect==='center' ? (random()-.5)*9 : (x<150?1:-1)*reach*.8;
-        const dy=defect==='center' ? towardCenter*reach : reach*.65;
-        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);
-        ctx.strokeStyle=i%2 ? 'rgba(229,224,215,.21)' : 'rgba(42,42,39,.18)';
-        ctx.lineWidth=.6+random()*2;
-        ctx.stroke();
-        if (defect==='pores') {
-          for (let j=1;j<=3;j++) {
-            const sx=x+dx*j/4, sy=y+dy*j/4;
-            ctx.beginPath();ctx.moveTo(sx-dy*.25,sy+dx*.25);
-            ctx.lineTo(sx,sy);ctx.lineTo(sx+dy*.3,sy-dx*.3);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-    if (!reference && enrichment) {
-      ctx.save();ctx.clip(detail);
-      ctx.fillStyle='rgba(35,32,30,.32)';ctx.fillRect(0,0,300,150);
-      for(let i=0;i<750;i++){
-        const x=random()*300,y=random()*150;
-        ctx.fillStyle=i%2?'rgba(22,21,19,.35)':'rgba(225,221,214,.24)';
-        ctx.fillRect(x,y,1+random()*3,1+random());
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-
-    if (!reference && defect === 'pipe') {
-      ctx.save();ctx.clip(detail);
-      ctx.fillStyle='#282825';ctx.fillRect(0,0,300,148);
-      for(let i=0;i<1600;i++){
-        const x=95+random()*110,y=random()*127;
-        ctx.fillStyle=i%2?'rgba(189,175,151,.23)':'rgba(0,0,0,.28)';
-        ctx.fillRect(x,y,1+random()*3,1+random()*2);
-      }
-      ctx.restore();
-    }
-    ctx.fillStyle = '#e6e3db';
-    ctx.font = '600 11px system-ui';
-    ctx.textAlign = 'center';
-    const views = {pipe:'Corte longitudinal do lingote',pores:'Vista ampliada entre dendritas',bands:'Corte longitudinal atacado',surface:'Face do veio · vista superficial',internal:'Corte do veio · vista ampliada',center:'Placa · corte transversal'};
-    ctx.fillText(views[defect],150,163);
-  }
-
+  const photos = {
+    pipe: ['rechupe',698,732,'Corte longitudinal do lingote'],
+    pores: ['microporosidade',731,732,'Vista ampliada entre dendritas'],
+    bands: ['macrossegregacao',706,732,'Corte longitudinal do lingote'],
+    surface: ['trinca-superficial',718,724,'Face do veio'],
+    internal: ['trinca-interna',718,724,'Corte do veio'],
+    center: ['segregacao-central',719,724,'Corte transversal da placa']
+  };
 
   function render() {
     const defect = defects[mode][selection[mode]];
@@ -279,9 +180,11 @@
     document.getElementById('defectCaption').textContent = defect.name;
     document.getElementById('defectRecognition').textContent = 'Como reconhecer. '+defect.recognition;
     document.getElementById('defectConditions').textContent = 'Condições que favorecem. '+defect.conditions;
-    example.setAttribute('aria-label',defect.name+'. '+defect.recognition);
-    draw(document.getElementById('defectReference'),true);
-    draw(example,false);
+    const [file, width, height, view] = photos[defect.id];
+    example.alt = view + '. ' + defect.recognition;
+    example.width = width;
+    example.height = height;
+    example.src = 'defeitos/' + file + '.jpg';
   }
   function changeMode(next) {
     mode = next;
