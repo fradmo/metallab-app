@@ -2,7 +2,6 @@
   const select = document.getElementById('castingDefect');
   const conventional = document.getElementById('ing');
   const continuous = document.getElementById('cc');
-  const steel = '#476478', dark = '#173e50', hatch = '#7896a6', blue = '#0786b1';
   const defects = {
     conventional: [
       {
@@ -43,12 +42,12 @@
   const selection = {conventional:0, continuous:0};
 
   const marks = {
-    pipe:'M123 31H178L165 51L158 59L151 83L143 74L139 56Z',
+    pipe:'M122 31H178L175 35L169 37L171 40L164 43L165 47L158 52L160 55L155 57L154 65L152 66L152 75L149 82L148 71L144 66L145 61L140 59L141 55L136 49L137 46L131 43L132 39L126 36Z',
     pores:'M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z M142 111l6-4 4 4-4 7z M159 119l4-3 4 3-2 5z',
     bands:'M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L164 78L152 100L157 103L171 85L191 72Z M146 108L152 103L157 108L153 131H148Z',
-    surface:'M98 40l9 11-2 15 5 15-6 15 4 20-10 11v-21l3-10-3-10z',
-    internal:'M179 61l-4 21-13 12-2 18-5-23 14-13z',
-    center:'M148 37l6 10-2 15 5 22-6 18 3 24-5 11-4-20 1-15-4-15 4-26z'
+    surface:'M98 40l2 9 1 5-1 7 2 6-.4 9 1.4 8-1 7 2 5-.8 11 1 14-1.8-13 .3-11-2-5 .6-7-1.6-9 .5-8-2-6 .6-7z',
+    internal:'M181 61l-6 12-3 5-7 6-5 11 4-12 7-7 3-5z M169 96l-5 8-6 4-4 7 3-8 5-4z M183 86l-3 6-5 4 4-5z',
+    center:'M148 37l4 6 1 9-4 4-3-7z M149 58l5 5-1 8-6 5-3-8z M150 77l5 9-2 10-5 2-4-10z M148 101l4-3 3 11-3 5-5-5z M145 115l6-2 4 9-2 8-4 7-4-10z'
   };
   const input = id => document.getElementById(id);
   const controls = ids => ids.map(input);
@@ -58,8 +57,8 @@
     pipe: ['M142 31H158L153 38L148 40Z','M133 31H167L157 45L151 62L144 51Z',marks.pipe],
     pores: ['M146 61l5-5 7 3-2 7-7 3z','M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z',marks.pores],
     bands: ['M111 60L125 68L123 73L112 68Z','M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L174 74L171 80L191 72Z',marks.bands],
-    surface: ['M98 40l7 11-7 13z','M98 40l9 11-2 15 5 15-6 15-6-10z',marks.surface],
-    internal: ['M179 61l-4 13-4 3 2-12z','M179 61l-4 21-13 12 5-14z',marks.internal],
+    surface: ['M98 40l2 9 1 5-1 7-1-6z','M98 40l2 9 1 5-1 7 2 6-.4 9 1.4 8-2-7 .5-9-2-6 .6-7z',marks.surface],
+    internal: ['M181 61l-6 12-3 5 2-7z','M181 61l-6 12-3 5-7 6-5 11 4-12 7-7 3-5z',marks.internal],
     center: ['M148 37l6 10-2 15-6 2z','M148 37l6 10-2 15 5 22-6 18-7-15 2-26z',marks.center]
   };
 
@@ -147,9 +146,9 @@
       drawMetal();
       if (enrichment) {
         const tint = ctx.createLinearGradient(221,0,239,0);
-        tint.addColorStop(0,'rgba(180,205,216,0)');
-        tint.addColorStop(.5,'rgba(180,205,216,.62)');
-        tint.addColorStop(1,'rgba(180,205,216,0)');
+        tint.addColorStop(0,'rgba(36,39,38,0)');
+        tint.addColorStop(.5,'rgba(36,39,38,.62)');
+        tint.addColorStop(1,'rgba(36,39,38,0)');
         ctx.fillStyle = tint;
         ctx.fill(enrichment);
       }
@@ -166,40 +165,113 @@
   input('industrial').addEventListener('click',startContinuousFrames);
   refresh();
 
-  function draw(canvas, defect) {
+  function draw(canvas, reference) {
     const ctx = canvas.getContext('2d');
     ctx.setTransform(2,0,0,2,0,0);
-    ctx.clearRect(0,0,300,170);
-    function path(data, fill, stroke, width = 2) {
-      const shape = new Path2D(data);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(shape); }
-      if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = width;
-        ctx.lineJoin = 'round';
-        ctx.stroke(shape);
-      }
-    }
-    const isContinuous = mode === 'continuous';
-    const body = isContinuous ? 'M98 22H202V144H98Z' : 'M89 31H211L193 144H107Z';
-    const outline = new Path2D(body);
+    const photograph = new Path2D('M0 0H300V150H0Z');
+    const shapes = {
+      pipe:'M50 19Q54 9 75 8L225 8Q246 9 250 19L262 150H38Z',
+      center:'M13 16H287V133H13Z'
+    };
+    const defect = defects[mode][selection[mode]].id;
+    const outline = shapes[defect] ? new Path2D(shapes[defect]) : photograph;
     const profile = new Path2D(outline);
-    const enrichment = defect && ['bands','center'].includes(defect.id);
-    if (defect && !enrichment) profile.addPath(new Path2D(marks[defect.id]));
+    const matrix = {
+      pipe:new DOMMatrix().translate(150,8).scale(1.9,2.1).translate(-150,-31),
+      pores:new DOMMatrix().translate(150,70).scale(3.1,2.1).translate(-150,-90),
+      bands:new DOMMatrix().translate(150,75).scale(3.1,1.8).translate(-150,-90),
+      surface:new DOMMatrix().translate(144,10).scale(.44,1.55).translate(-101,-40),
+      internal:new DOMMatrix().translate(151,26).scale(1.65,1.8).translate(-177,-61),
+      center:new DOMMatrix().translate(15,74).rotate(-90).scale(.62,2.7).translate(-150,-37)
+    }[defect];
+    const enrichment = ['bands','center'].includes(defect);
+    const detail = new Path2D();
+    detail.addPath(new Path2D(marks[defect]),matrix);
+    if (!reference && !enrichment) profile.addPath(detail);
+
+    const background = ctx.createLinearGradient(0,0,0,150);
+    background.addColorStop(0,'#343638');
+    background.addColorStop(1,'#151718');
+    ctx.fillStyle = background;
+    ctx.fillRect(0,0,300,170);
     ctx.save();
     ctx.clip(outline);
     ctx.clip(profile,'evenodd');
-    path(body,steel,dark);
-    for (let x = -40; x < 210; x += 11) path('M'+x+' 145l120 -125',null,hatch,1);
-    ctx.restore();
-    if (isContinuous) path('M223 43v65m-5-7 5 7 5-7',null,blue);
+    const metal = ctx.createLinearGradient(0,0,300,140);
+    metal.addColorStop(0,'#656663');
+    metal.addColorStop(.46,'#a6a39b');
+    metal.addColorStop(1,'#797a76');
+    ctx.fillStyle = metal;
+    ctx.fillRect(0,0,300,150);
 
-    if (enrichment) path(marks[defect.id],'rgba(180,205,216,.52)');
-    ctx.fillStyle = dark;
-    ctx.font = '600 12px system-ui';
+    let seed = 338;
+    const random = () => {
+      seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i=0;i<2400;i++) {
+      const x=random()*300, y=random()*150, light=random();
+      ctx.fillStyle = light>.5 ? 'rgba(225,222,213,.17)' : 'rgba(22,23,23,.18)';
+      ctx.fillRect(x,y,1+random()*2,random()+.4);
+    }
+    ctx.lineCap = 'round';
+    if (defect === 'surface') {
+      for (let y=5;y<150;y+=4+random()*4) {
+        ctx.beginPath();ctx.moveTo(0,y);
+        ctx.bezierCurveTo(90,y+5,210,y-6,300,y+random()*4);
+        ctx.lineWidth=.4+random();
+        ctx.strokeStyle='rgba(234,230,218,.32)';
+        ctx.stroke();
+      }
+    } else {
+      for (let i=0;i<300;i++) {
+        const x=random()*300, y=random()*150, reach=5+random()*31;
+        const towardCenter = y<74 ? 1 : -1;
+        const dx=defect==='center' ? (random()-.5)*9 : (x<150?1:-1)*reach*.8;
+        const dy=defect==='center' ? towardCenter*reach : reach*.65;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);
+        ctx.strokeStyle=i%2 ? 'rgba(229,224,215,.21)' : 'rgba(42,42,39,.18)';
+        ctx.lineWidth=.6+random()*2;
+        ctx.stroke();
+        if (defect==='pores') {
+          for (let j=1;j<=3;j++) {
+            const sx=x+dx*j/4, sy=y+dy*j/4;
+            ctx.beginPath();ctx.moveTo(sx-dy*.25,sy+dx*.25);
+            ctx.lineTo(sx,sy);ctx.lineTo(sx+dy*.3,sy-dx*.3);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    if (!reference && enrichment) {
+      ctx.save();ctx.clip(detail);
+      ctx.fillStyle='rgba(35,32,30,.32)';ctx.fillRect(0,0,300,150);
+      for(let i=0;i<750;i++){
+        const x=random()*300,y=random()*150;
+        ctx.fillStyle=i%2?'rgba(22,21,19,.35)':'rgba(225,221,214,.24)';
+        ctx.fillRect(x,y,1+random()*3,1+random());
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+
+    if (!reference && defect === 'pipe') {
+      ctx.save();ctx.clip(detail);
+      ctx.fillStyle='#282825';ctx.fillRect(0,0,300,148);
+      for(let i=0;i<1600;i++){
+        const x=95+random()*110,y=random()*127;
+        ctx.fillStyle=i%2?'rgba(189,175,151,.23)':'rgba(0,0,0,.28)';
+        ctx.fillRect(x,y,1+random()*3,1+random()*2);
+      }
+      ctx.restore();
+    }
+    ctx.fillStyle = '#e6e3db';
+    ctx.font = '600 11px system-ui';
     ctx.textAlign = 'center';
-    ctx.fillText(isContinuous ? 'Corte longitudinal do veio' : 'Corte longitudinal do lingote',150,163);
+    const views = {pipe:'Corte longitudinal do lingote',pores:'Vista ampliada entre dendritas',bands:'Corte longitudinal atacado',surface:'Face do veio · vista superficial',internal:'Corte do veio · vista ampliada',center:'Placa · corte transversal'};
+    ctx.fillText(views[defect],150,163);
   }
+
 
   function render() {
     const defect = defects[mode][selection[mode]];
@@ -208,8 +280,8 @@
     document.getElementById('defectRecognition').textContent = 'Como reconhecer. '+defect.recognition;
     document.getElementById('defectConditions').textContent = 'Condições que favorecem. '+defect.conditions;
     example.setAttribute('aria-label',defect.name+'. '+defect.recognition);
-    draw(document.getElementById('defectReference'));
-    draw(example,defect);
+    draw(document.getElementById('defectReference'),true);
+    draw(example,false);
   }
   function changeMode(next) {
     mode = next;
