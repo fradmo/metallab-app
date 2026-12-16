@@ -92,7 +92,8 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <label>Uniformidade do resfriamento<select id="ccCooling"><option value="0">Uniforme</option><option value="1">Irregular</option><option value="2">Muito irregular</option></select></label>
 <label>Apoio do veio pelos rolos<select id="ccSupport"><option value="0">Adequado</option><option value="1">Irregular</option><option value="2">Insuficiente</option></select></label>
 <label>Transporte de líquido para o eixo<select id="ccFlow"><option value="0">Baixo</option><option value="1">Moderado</option><option value="2">Intenso</option></select></label>
-<p>Resfriamento irregular, menor apoio dos rolos e transporte para o eixo ativam exemplos distintos. Acima de 1,6 m/min, os níveis intermediários de irregularidade térmica ou de apoio também ativam seus exemplos neste exercício. Alterar uma condição ou a velocidade reinicia os quadros ilustrativos.</p><p id="ccDefectStatus" class="defectStatus" role="status"></p>
+<label>Tração durante o endireitamento<select id="ccStraighten"><option value="0">Baixa</option><option value="1">Moderada</option><option value="2">Alta</option></select></label>
+<p>Tração alta no endireitamento ativa a trinca transversal neste exercício. Resfriamento irregular, menor apoio dos rolos e transporte para o eixo ativam exemplos distintos. Acima de 1,6 m/min, os níveis intermediários de irregularidade térmica ou de apoio também ativam seus exemplos neste exercício. Alterar uma condição ou a velocidade reinicia os quadros ilustrativos.</p><p id="ccDefectStatus" class="defectStatus" role="status"></p>
 </details>
 <div id=slice><span id=liquid></span></div>
 <div class=row><div><small>CASCA POR FACE</small><br><strong id=wall></strong></div><div><small>RESIDÊNCIA</small><br><strong id=age></strong></div></div>
@@ -126,7 +127,8 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <label>Alimentação do topo<select id="ingFeeding"><option value="0">Adequada</option><option value="1">Limitada</option><option value="2">Insuficiente</option></select></label>
 <label>Alimentação entre dendritas<select id="ingInterdendritic"><option value="0">Facilitada</option><option value="1">Restrita</option><option value="2">Muito restrita</option></select></label>
 <label>Transporte de líquido enriquecido<select id="ingFlow"><option value="0">Baixo</option><option value="1">Moderado</option><option value="2">Intenso</option></select></label>
-<p>Alimentação insuficiente favorece rechupe. Restrição entre dendritas favorece microporosidade. Transporte intenso favorece macrossegregação.</p><p id="ingDefectStatus" class="defectStatus" role="status"></p>
+<label>Restrição à contração<select id="ingRestraint"><option value="0">Baixa</option><option value="1">Moderada</option><option value="2">Alta</option></select></label>
+<p>Restrição alta à contração ativa o trincamento a quente. Alimentação insuficiente favorece rechupe. Restrição entre dendritas favorece microporosidade. Transporte intenso favorece macrossegregação.</p><p id="ingDefectStatus" class="defectStatus" role="status"></p>
 </details>
 <div class=controls><button id=play></button><button id=step>Passo</button><button id=reset>Reiniciar</button></div></section></main>
 <footer id=note></footer>
@@ -267,16 +269,28 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 .defectPlate{max-width:560px;padding:0;overflow:hidden;border:1px solid #d4e1e7;border-radius:12px}
 .defectPlate img{display:block;width:100%;height:auto;background:#343638}
 .defectPlate figcaption{padding:8px 10px}
+.defectGallery{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:start}
+.defectDescription{border:1px solid #d4e1e7;border-radius:12px;padding:12px;background:#fff}
+.defectDescription select{width:100%}
+.defectPlate{max-width:none;background:#f4f9fb}
+.defectPlate canvas{width:100%;height:auto}
+.defectDescription img{display:block;width:100%;height:auto;border-radius:8px;margin-top:8px}
+@media(max-width:690px){.defectGallery{grid-template-columns:1fr}}
 .defectSources{font-size:14px}
 </style>
 <section id="castingDefects" aria-labelledby="castingDefectTitle">
 <h2 id="castingDefectTitle">Defeitos de lingotamento</h2>
-<p>Para ver o defeito evoluir no corte esquemático, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Vazios e trincas interrompem o material no corte. A segregação muda o tom do sólido. Os gatilhos e os tempos dos quadros são ilustrativos. As imagens abaixo são reconstruções ilustrativas de amostras metálicas, apresentadas sem escala.</p>
-<label for="castingDefect">Defeito</label>
+<p>Para ver o defeito evoluir no corte esquemático, ajuste as condições acima e use Reproduzir ou Passo.</p><p><strong>Modelo didático.</strong> Vazios e trincas interrompem o material no corte. A segregação muda o tom do sólido. Os gatilhos e os tempos dos quadros são ilustrativos. A prancha reúne exemplos em uma mesma vista para comparar suas posições. O destaque e as dimensões são ilustrativos.</p>
+<div class="defectGallery">
+<figure class="defectPlate"><canvas id="defectMap" width="840" height="510" role="img"></canvas><figcaption id="defectCaption"></figcaption></figure>
+<div class="defectDescription">
+<label for="castingDefect">Defeito em destaque</label>
 <select id="castingDefect"></select>
-<figure class="defectPlate"><img id="defectExample" src="defeitos/rechupe.jpg" width="698" height="732" alt="Corte longitudinal com rechupe primário"><figcaption id="defectCaption"></figcaption></figure>
 <p id="defectRecognition"></p>
 <p id="defectConditions"></p>
+<details id="defectPhoto"><summary>Ver reconstrução de uma amostra</summary><img id="defectExample" width="698" height="732" alt=""></details>
+</div>
+</div>
 <p class="defectSources">Leitura complementar em <a href="#lingotamento" id="defectStudyLink">Referências e hipóteses</a>.</p>
 </section>
 <section id="estudo" aria-labelledby="estudo-titulo">
@@ -298,7 +312,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 <p>A simulação representa a geometria macroscópica. Microestrutura, transporte de soluto, contração e tensões ficam fora do cálculo exibido.</p>
 </details>
 <details>
-<summary id="castingReferences">Referências e hipóteses</summary>
+<summary id="castingReferences">Referências e hipóteses</summary><p>Para trincamento a quente, consulte Dantzig e Rappaz, <i>Solidification</i>, capítulos 12 a 14. Para trincas superficiais do veio, consulte <a href="https://doi.org/10.1016/S1474-6670(17)37613-9">A Review on Causes of Surface Defects in Continuous Casting</a>.</p>
 <ul>
 <li>Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, seção sobre solidificação de lingotes e lingotamento contínuo, fig. 4.42.</li>
 <li>ASM International, <i>Casting</i>, vol. 15 (1988). “Continuous Casting of Steel” aborda refrigeração do molde e extração do veio. “Solidification of Single-Phase Alloys”, de R. Trivedi e W. Kurz, aborda o crescimento da frente de solidificação.</li>
@@ -412,5 +426,5 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 </script>
 
 <script src="processos.js"></script>
-<script src="lingotamento-defeitos.js?v=pranchas"></script>
+<script src="lingotamento-defeitos.js?v=mapa-1"></script>
 </html>
