@@ -15,9 +15,9 @@
         conditions:'É favorecida quando o líquido tem dificuldade de alimentar os espaços entre dendritas. A aparência isolada não permite distinguir com segurança porosidade de contração e porosidade por gás.'
       },
       {
-        id:'bands', name:'Macrossegregação no lingote',
-        recognition:'Faixas internas com composição diferente da média do lingote. O contraste do desenho representa diferença de composição.',
-        conditions:'A partição de soluto durante o crescimento do sólido, combinada com o transporte de líquido ou sólido, pode formar regiões enriquecidas ou empobrecidas.'
+        id:'bands', name:'Macrossegregação tipo A',
+        recognition:'Canais estreitos e inclinados entre a superfície e o eixo, na metade superior do lingote. O violeta indica metal sólido enriquecido em soluto em relação à matriz ao redor.',
+        conditions:'Durante a solidificação, líquido enriquecido pode subir por canais entre dendritas. Quando esse líquido solidifica, deixa regiões cuja composição difere da do restante do lingote. O esquema destaca o padrão tipo A.'
       },
       {
         id:'hot', name:'Trincamento a quente',
@@ -56,7 +56,6 @@
     cross:'M0 0l14-3 9 2 12-4 18 1-18 1-12 5-9-2-14 4z',
     pipe:'M122 31H178L175 35L169 37L171 40L164 43L165 47L158 52L160 55L155 57L154 65L152 66L152 75L149 82L148 71L144 66L145 61L140 59L141 55L136 49L137 46L131 43L132 39L126 36Z',
     pores:'M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z M142 111l6-4 4 4-4 7z M159 119l4-3 4 3-2 5z',
-    bands:'M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L164 78L152 100L157 103L171 85L191 72Z M146 108L152 103L157 108L153 131H148Z',
     surface:'M98 40l6 11-2 9 9 12-5 12 7 17-5 13 2 13-6-14 2-12-8-15 4-13-5-10Z',
     internal:'M181 61l-7 14-8 6-6 16 3-16 8-8Z M172 101l-11 7-6 12 2-14Z M188 84l-5 9-8 3 6-7Z',
     center:'M149 37C156 47 149 58 155 69S151 86 156 99S154 124 148 137C145 125 150 116 144 104S145 84 142 72S147 50 149 37Z'
@@ -70,7 +69,11 @@
     cross: ['M0 0l13-3-13 5z','M0 0l14-3 9 2 12-4-12 6-9-2-14 4z',marks.cross],
     pipe: ['M142 31H158L153 38L148 40Z','M133 31H167L157 45L151 62L144 51Z',marks.pipe],
     pores: ['M146 61l5-5 7 3-2 7-7 3z','M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z',marks.pores],
-    bands: ['M111 60L125 68L123 73L112 68Z','M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L174 74L171 80L191 72Z',marks.bands],
+    bands: [
+      'M147 99Q148 96 150 98Q158 113 161 128Q159 132 157 128Q154 114 147 99Z M267 104Q269 101 271 104Q265 120 262 131Q259 134 258 131Q260 120 267 104Z',
+      'M144 87Q146 84 149 87Q159 103 165 131Q164 137 160 132Q154 105 144 87Z M266 90Q269 85 272 88Q264 103 259 128Q257 134 254 130Q257 104 266 90Z M159 120Q161 118 163 120Q171 133 177 157Q175 161 172 157Q168 138 159 120Z M251 123Q254 120 256 123Q248 138 245 158Q242 161 240 158Q242 139 251 123Z',
+      'M143 79Q146 75 150 80Q160 95 166 116L171 135Q172 141 168 140Q164 138 163 129Q154 99 143 79Z M270 78Q273 74 276 79Q265 98 261 116L255 137Q253 141 250 138Q250 133 253 124Q259 94 270 78Z M155 116Q157 111 161 114Q169 127 174 145L180 165Q180 170 176 168Q173 166 172 159Q165 135 155 116Z M255 115Q258 111 261 115Q253 131 249 144L243 165Q240 171 237 165Q241 145 246 132Q250 121 255 115Z M171 154Q174 150 177 155Q183 165 186 180L191 193Q190 199 186 195Q184 193 183 187Q178 170 171 154Z M242 153Q246 150 247 155Q241 166 237 181L233 194Q229 198 227 194Q230 180 234 169Q237 159 242 153Z'
+    ],
     surface: ['M98 40l2 9 1 5-1 7-1-6z','M98 40l2 9 1 5-1 7 2 6-.4 9 1.4 8-2-7 .5-9-2-6 .6-7z',marks.surface],
     internal: ['M181 61l-6 12-3 5 2-7z','M181 61l-6 12-3 5-7 6-5 11 4-12 7-7 3-5z',marks.internal],
     center: ['M148 37l6 10-2 15-6 2z','M148 37l6 10-2 15 5 22-6 18-7-15 2-26z',marks.center]
@@ -111,7 +114,6 @@
     hot:'translate(297 216) scale(1.75 1.5)',
     pipe:'translate(210 50) scale(1.15 1.45) translate(-150 -31)',
     pores:'translate(210 148) scale(1.3 1.25) translate(-150 -61)',
-    bands:'translate(210 128) scale(1.6 1.45) translate(-150 -60)'
   };
   const visible = active=>active.filter(frame=>frame.index>=0);
   window.castingDefectFrames = {
@@ -119,6 +121,7 @@
       const active = frames(ingRules,ingControls,progress);
       updateStatus(statusIng,active);
       const current = visible(active);
+      input('ingSegLegend').hidden = !current.some(frame=>frame.id==='bands');
       const key = current.map(({id,index})=>id+index).join('/');
       if (key === ingKey) return;
       ingKey = key;
@@ -126,7 +129,7 @@
       for (const {id,index} of current) {
         const shape = document.createElementNS(ns,'path');
         shape.setAttribute('d',solidificationFrames[id][index]);
-        shape.setAttribute('transform',ingTransforms[id]);
+        if (ingTransforms[id]) shape.setAttribute('transform',ingTransforms[id]);
         if (id !== 'bands') shape.setAttribute('fill','black');
         ingLayers[id].append(shape);
         if (id === 'hot' && index > 0) {
@@ -202,7 +205,6 @@
   const photos = {
     pipe: ['rechupe',698,732,'Corte longitudinal do lingote'],
     pores: ['microporosidade',731,732,'Vista ampliada entre dendritas'],
-    bands: ['macrossegregacao',706,732,'Corte longitudinal do lingote'],
     surface: ['trinca-superficial',718,724,'Face do veio'],
     internal: ['trinca-interna',718,724,'Corte do veio'],
     center: ['segregacao-central',719,724,'Corte transversal da placa']
@@ -243,13 +245,21 @@
       art.restore();
       shape('M189 51L195 42L236 42L236 51L229 69L220 76L216 91L208 76L205 63L198 61Z','#263645',dark);
       shape('M147 77L170 204M279 76L258 205',null,'#a8c3ce',3);
-      shape('M160 105Q182 111 197 141M170 132Q187 139 199 162M266 103Q245 114 233 141M259 133Q242 142 230 164',null,band,4);
+      art.save();
+      art.clip(new Path2D(section));
+      art.translate(130,51);
+      art.scale(.94,.72);
+      art.translate(-123,-50);
+      shape(solidificationFrames.bands[2],highlight===2?'#8b70ad':'#a097b0');
+      art.clip(new Path2D(solidificationFrames.bands[2]));
+      for (let y=80;y<300;y+=10) shape('M124 '+y+'l175 -76',null,'#cdb9df',1);
+      art.restore();
       for(const [x,y,r] of [[202,108,2.6],[230,129,3.2],[210,138,2],[216,151,3.8],[200,165,2.6],[223,176,2.3],[210,183,2.8]]) {
         shape('M'+(x-r)+' '+y+'l'+r+' '+(-r)+' '+r+' '+(r*.7)+' '+(-r*.45)+' '+r+'z',dark);
       }
       shape('M272 194l-10-8-6 0-4-8-9-4m13 12-5 7-8 2m9-17-2-6 M146 158l8-7 8-1 7-9 10-2m-17 11 5 7 9 5 M285 105l-8 5-8-2-7 6',null,dark,3.5);
       label('Corte longitudinal do lingote',210,244);
-      positions=[[214,63,85,48],[221,151,105,161],[174,127,99,105],[264,189,329,179]];
+      positions=[[214,63,85,48],[221,151,105,161],[163,106,99,105],[264,189,329,179]];
     } else {
       shape('M88 78L266 36 342 74 164 119Z',colours.face,colours.edge);
       shape('M88 78L164 119V196L88 156Z',colours.depth,colours.edge);
@@ -283,6 +293,7 @@
     document.getElementById('defectConditions').textContent = 'Condições que favorecem. '+defect.conditions;
     drawMap(selection[mode]);
     map.setAttribute('aria-label','Mapa de '+(mode === 'continuous' ? 'veio em corte' : 'lingote em corte')+'. Destaque: '+defect.name);
+    input('defectSegLegend').hidden = defect.id !== 'bands';
     const photo = photos[defect.id];
     input('defectPhoto').hidden = !photo;
     if (!photo) return;

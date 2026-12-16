@@ -113,7 +113,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <defs><linearGradient id=heat x2="1" y2="0"><stop stop-color="#e57823"/><stop offset=".5" stop-color="#ffc75a"/><stop offset="1" stop-color="#e57823"/></linearGradient>
 <pattern id=solid width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#496478"/><path d="M0 8L8 0" stroke="#91abba" stroke-opacity=".7" stroke-width="1.15"/></pattern><mask id="ingTopMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="123" y="50" width="174" height="236"><rect x="123" y="50" width="174" height="236" fill="white"/><g id="ingTopCut"></g></mask>
 <mask id="ingSolidMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="123" y="50" width="174" height="236"><rect x="123" y="50" width="174" height="236" fill="white"/><g id="ingSolidCut"></g></mask></defs>
-<g id=machine></g><rect x="123" y="50" width="174" height="236" fill="#182632"/><g mask="url(#ingTopMask)"><g mask="url(#ingSolidMask)"><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><g id=ingDefectFrames aria-hidden="true" fill="#202b2c" fill-opacity=".39"></g></g><path id=metal></path></g>
+<g id=machine></g><rect x="123" y="50" width="174" height="236" fill="#182632"/><g mask="url(#ingTopMask)"><g mask="url(#ingSolidMask)"><rect x="123" y="50" width="174" height="236" fill="url(#solid)"/><g id=ingDefectFrames aria-hidden="true" fill="#c9a6e6" fill-opacity=".65"></g></g><path id=metal></path></g>
 <g id=follow><path d="M102 0H318" stroke="#102f43" stroke-width="2" stroke-dasharray="5 3"/><circle cx="102" r="5" fill="#083c57"/><circle cx="318" r="5" fill="#083c57"/></g>
 <text x="210" y="333" text-anchor="middle" id=cut></text>
 <rect x="80" y="345" width="260" height="30" rx="3" fill="url(#solid)"/><rect id=core y="345" height="30" fill="url(#heat)"/>
@@ -127,7 +127,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <label>Alimentação do topo<select id="ingFeeding"><option value="0">Adequada</option><option value="1">Limitada</option><option value="2">Insuficiente</option></select></label>
 <label>Alimentação entre dendritas<select id="ingInterdendritic"><option value="0">Facilitada</option><option value="1">Restrita</option><option value="2">Muito restrita</option></select></label>
 <label>Transporte de líquido enriquecido<select id="ingFlow"><option value="0">Baixo</option><option value="1">Moderado</option><option value="2">Intenso</option></select></label>
-<label>Restrição à contração<select id="ingRestraint"><option value="0">Baixa</option><option value="1">Moderada</option><option value="2">Alta</option></select></label>
+<p id="ingSegLegend" class="segLegend" hidden><span aria-hidden="true"></span> Canais tipo A · sólido enriquecido em soluto</p><label>Restrição à contração<select id="ingRestraint"><option value="0">Baixa</option><option value="1">Moderada</option><option value="2">Alta</option></select></label>
 <p>Restrição alta à contração ativa o trincamento a quente. Alimentação insuficiente favorece rechupe. Restrição entre dendritas favorece microporosidade. Transporte intenso favorece macrossegregação.</p><p id="ingDefectStatus" class="defectStatus" role="status"></p>
 </details>
 <div class=controls><button id=play></button><button id=step>Passo</button><button id=reset>Reiniciar</button></div></section></main>
@@ -275,6 +275,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 .defectPlate canvas{width:100%;height:auto}
 .defectDescription img{display:block;width:100%;height:auto;border-radius:8px;margin-top:8px}
 @media(max-width:690px){.defectGallery{grid-template-columns:1fr}}
+.segLegend{font-size:14px}.segLegend span{display:inline-block;width:.85em;height:.85em;border:1px solid #654b84;border-radius:2px;background:#a384bd;vertical-align:baseline}
 .defectSources{font-size:14px}
 </style>
 <section id="castingDefects" aria-labelledby="castingDefectTitle">
@@ -286,7 +287,7 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 <label for="castingDefect">Defeito em destaque</label>
 <select id="castingDefect"></select>
 <p id="defectRecognition"></p>
-<p id="defectConditions"></p>
+<p id="defectConditions"></p><p id="defectSegLegend" class="segLegend" hidden><span aria-hidden="true"></span> Sólido enriquecido em soluto · cor qualitativa, sem escala de concentração. <a href="https://beckermann.lab.uiowa.edu/sites/beckermann.lab.uiowa.edu/files/2023-10/Encyclopedia.pdf#page=2">Ver padrão tipo A na Fig. 1</a>.</p>
 <details id="defectPhoto"><summary>Ver reconstrução de uma amostra</summary><img id="defectExample" width="698" height="732" alt=""></details>
 </div>
 </div>
@@ -425,5 +426,5 @@ resetFlow();select(false);show(false);requestAnimationFrame(tick)
 </script>
 
 <script src="processos.js"></script>
-<script src="lingotamento-defeitos.js?v=cortes-2"></script>
+<script src="lingotamento-defeitos.js?v=tipo-a"></script>
 </html>
