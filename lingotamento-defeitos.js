@@ -57,9 +57,9 @@
     pipe:'M122 31H178L175 35L169 37L171 40L164 43L165 47L158 52L160 55L155 57L154 65L152 66L152 75L149 82L148 71L144 66L145 61L140 59L141 55L136 49L137 46L131 43L132 39L126 36Z',
     pores:'M146 61l5-5 7 3-2 7-7 3z M135 83l5-4 5 5-2 6-7-1z M154 95l5-4 6 2 2 5-7 4z M142 111l6-4 4 4-4 7z M159 119l4-3 4 3-2 5z',
     bands:'M111 60L138 74L148 92L143 96L131 82L112 68Z M190 65L164 78L152 100L157 103L171 85L191 72Z M146 108L152 103L157 108L153 131H148Z',
-    surface:'M98 40l2 9 1 5-1 7 2 6-.4 9 1.4 8-1 7 2 5-.8 11 1 14-1.8-13 .3-11-2-5 .6-7-1.6-9 .5-8-2-6 .6-7z',
-    internal:'M181 61l-6 12-3 5-7 6-5 11 4-12 7-7 3-5z M169 96l-5 8-6 4-4 7 3-8 5-4z M183 86l-3 6-5 4 4-5z',
-    center:'M148 37l4 6 1 9-4 4-3-7z M149 58l5 5-1 8-6 5-3-8z M150 77l5 9-2 10-5 2-4-10z M148 101l4-3 3 11-3 5-5-5z M145 115l6-2 4 9-2 8-4 7-4-10z'
+    surface:'M98 40l6 11-2 9 9 12-5 12 7 17-5 13 2 13-6-14 2-12-8-15 4-13-5-10Z',
+    internal:'M181 61l-7 14-8 6-6 16 3-16 8-8Z M172 101l-11 7-6 12 2-14Z M188 84l-5 9-8 3 6-7Z',
+    center:'M149 37C156 47 149 58 155 69S151 86 156 99S154 124 148 137C145 125 150 116 144 104S145 84 142 72S147 50 149 37Z'
   };
   const input = id => document.getElementById(id);
   const controls = ids => ids.map(input);
@@ -108,7 +108,7 @@
   const ns = 'http://www.w3.org/2000/svg';
   const statusIng = input('ingDefectStatus'), statusCc = input('ccDefectStatus');
   const ingTransforms = {
-    hot:'translate(297 216) scale(1.45 1.5)',
+    hot:'translate(297 216) scale(1.75 1.5)',
     pipe:'translate(210 50) scale(1.15 1.45) translate(-150 -31)',
     pores:'translate(210 148) scale(1.3 1.25) translate(-150 -61)',
     bands:'translate(210 128) scale(1.6 1.45) translate(-150 -60)'
@@ -129,6 +129,16 @@
         shape.setAttribute('transform',ingTransforms[id]);
         if (id !== 'bands') shape.setAttribute('fill','black');
         ingLayers[id].append(shape);
+        if (id === 'hot' && index > 0) {
+          const left = shape.cloneNode();
+          left.setAttribute('transform','translate(123 164) scale(-1.45 1.2)');
+          ingLayers.hot.append(left);
+          if (index === 2) {
+            const shoulder = shape.cloneNode();
+            shoulder.setAttribute('transform','translate(297 126) scale(1.03 1.06)');
+            ingLayers.hot.append(shoulder);
+          }
+        }
       }
     },
     continuous(ctx, {time,depth,project,speed}, drawMetal) {
@@ -145,11 +155,11 @@
         const shape = new Path2D(solidificationFrames[id][index]);
         let transform;
         if (id === 'surface') {
-          transform = new DOMMatrix().translate(170,project(1)+5).scale(.85,.72).translate(-98,-40);
+          transform = new DOMMatrix().translate(170,project(1)+7).scale(1.48,.92).translate(-98,-40);
         } else if (id === 'cross') {
-          transform = new DOMMatrix().translate(170,project(1)+108);
+          transform = new DOMMatrix().translate(170,project(1)+135).scale(1.23,1.55);
         } else if (id === 'internal') {
-          transform = new DOMMatrix().translate(268,project(Math.max(1.25,depth*.55))).scale(.78,.75).translate(-179,-61);
+          transform = new DOMMatrix().translate(276,project(Math.max(1.25,depth*.49))).scale(1.16,.9).translate(-179,-61);
         } else {
           const y = project(depth)+4;
           transform = new DOMMatrix().translate(230,y).scale(1.08,Math.min(.74,(494-y)/100)).translate(-151,-37);
@@ -158,7 +168,12 @@
           continue;
         }
         profile.addPath(shape,transform);
+        if (id === 'surface' && index > 0) {
+          profile.addPath(shape,new DOMMatrix().translate(290,project(1)+62).scale(-1.15,.72).translate(-98,-40));
+        }
       }
+      ctx.fillStyle = '#192b39';
+      ctx.fill(outline);
       ctx.save();
       ctx.clip(outline);
       ctx.clip(profile,'evenodd');
@@ -220,14 +235,19 @@
       shape('M110 226Q209 204 318 224Q215 246 110 226Z','#d5e5e9');
       shape('M130 51L164 29H289L320 51L290 208L267 223H151Z',colours.depth,colours.edge);
       shape('M130 51L164 29H289L320 51H295L265 43H186L160 51Z',colours.light,colours.edge);
-      shape('M130 51H189L198 61L205 63L208 76L216 91L220 76L229 69L236 51H294L268 222H154Z',colours.cut,colours.edge);
-      shape('M189 51L195 42L236 42L236 51L229 69L220 76L216 91L208 76L205 63L198 61Z','#596b76',dark);
+      const section = 'M130 51H189L198 61L205 63L208 76L216 91L220 76L229 69L236 51H294L268 222H154Z';
+      shape(section,colours.cut,colours.edge);
+      art.save();
+      art.clip(new Path2D(section));
+      for (let y=35;y<302;y+=8) shape('M124 '+y+'l175 -76',null,'#98b4bf',1.1);
+      art.restore();
+      shape('M189 51L195 42L236 42L236 51L229 69L220 76L216 91L208 76L205 63L198 61Z','#263645',dark);
       shape('M147 77L170 204M279 76L258 205',null,'#a8c3ce',3);
       shape('M160 105Q182 111 197 141M170 132Q187 139 199 162M266 103Q245 114 233 141M259 133Q242 142 230 164',null,band,4);
-      for(const [x,y,r] of [[212,113,3],[222,127,3],[208,142,2.4],[222,153,3.8],[213,165,2.6],[225,177,2.3],[204,183,2.8]]) {
+      for(const [x,y,r] of [[202,108,2.6],[230,129,3.2],[210,138,2],[216,151,3.8],[200,165,2.6],[223,176,2.3],[210,183,2.8]]) {
         shape('M'+(x-r)+' '+y+'l'+r+' '+(-r)+' '+r+' '+(r*.7)+' '+(-r*.45)+' '+r+'z',dark);
       }
-      shape('M272 194l-10-8-6 0-4-8-9-4m13 12-5 7-8 2m9-17-2-6',null,dark,2.7);
+      shape('M272 194l-10-8-6 0-4-8-9-4m13 12-5 7-8 2m9-17-2-6 M146 158l8-7 8-1 7-9 10-2m-17 11 5 7 9 5 M285 105l-8 5-8-2-7 6',null,dark,3.5);
       label('Corte longitudinal do lingote',210,244);
       positions=[[214,63,85,48],[221,151,105,161],[174,127,99,105],[264,189,329,179]];
     } else {
@@ -236,10 +256,10 @@
       shape('M164 119L342 74V152L164 196Z',colours.cut,colours.edge);
       shape('M92 86L160 122V193L92 153Z',colours.light);
       for (let i=0;i<6;i++) shape('M'+(115+i*23)+' '+(72-i*5)+'l69 35',null,'#678997',1.7);
-      shape('M117 84l21-6 12 1 20-7 15-3 13-5 17-3 17-7',null,dark,2.2);
-      shape('M247 46l8 6 1 4 10 4 4 6 12 7m-17-13 8-1',null,dark,2.8);
-      shape('M177 157l20-5 9 1 21-7 10 1 24-8 9 1 54-15',null,band,4.2);
-      for (const [x,y] of [[199,130],[220,169],[260,115],[286,151]]) shape('M'+x+' '+y+'l8-7 5-1 5-8',null,dark,2.1);
+      shape('M107 88l23-7 20-2 20-7 15-3 13-5 17-3 17-7 M154 110l18-7 12 0 20-8 12-1 16-8',null,dark,4.2);
+      shape('M240 43l14 9 2 4 10 4 4 6 16 8m-21-14 8-2',null,dark,4.3);
+      shape('M177 157l20-5 9 1 21-7 10 1 24-8 9 1 54-15',null,band,6.3);
+      for (const [x,y] of [[199,130],[225,172],[265,121],[294,152]]) shape('M'+x+' '+y+'l9-9 6-1 7-9',null,dark,3.3);
       shape('M137 215l148-36m-8-3 8 3-6 7',null,'#256d83',2.6);
       label('Extração',212,225,'center','#256d83');
       label('Face e corte esquemáticos do veio',210,244);
