@@ -1,5 +1,5 @@
 const root=self.registration.scope,home=root+'index.html',key='metallab-'+root
-const files=['app.webmanifest','icon-192.png?v=steel1','icon-512.png?v=steel1'].map(f=>root+f)
+const files=['app.webmanifest','icon-192.png?v=steel1','icon-512.png?v=steel1','android-192.png','android-512.png'].map(f=>root+f)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(key)
  await cache.addAll([home,...files].map(url=>new Request(url,{cache:'no-cache'})))
