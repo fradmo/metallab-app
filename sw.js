@@ -1,23 +1,23 @@
-const root=self.registration.scope,key='metallab-'+root,home=root+'index.html'
-const assets=['app.webmanifest','icon-192.png','icon-512.png'].map(x=>root+x)
-self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(key)
- await c.addAll([home,...assets].map(x=>new Request(x,{cache:'reload'})))
+const root=self.registration.scope,home=root+'index.html',key='metallab-'+root
+const files=['app.webmanifest','icon-192.png','icon-512.png'].map(f=>root+f)
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(key)
+ await cache.addAll([home,...files].map(url=>new Request(url,{cache:'no-cache'})))
  await self.skipWaiting()
 })()))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
-self.addEventListener('fetch',e=>{
- const req=e.request
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
+self.addEventListener('fetch',event=>{
+ const req=event.request
  if(req.method!=='GET')return
- const url=req.url.split(/[?#]/)[0],nav=req.mode==='navigate'&&(url===root||url===home)
- if(!nav&&!assets.includes(url))return
- e.respondWith((async()=>{
-  const c=await caches.open(key),target=nav?home:url
-  try{
-   const res=await fetch(req,{cache:'no-cache'})
-   if(res.ok&&!res.redirected)await c.put(target,res.clone())
-   return res
-  }catch(err){return await c.match(target)||Response.error()}
+ const url=req.url.split(/[?#]/)[0]
+ const page=req.mode==='navigate'&&(url===root||url===home)
+ if(!page&&!files.includes(url))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(key),target=page?home:url
+  const saved=await cache.match(target)
+  if(saved)return saved
+  const response=await fetch(req)
+  if(response.ok&&!response.redirected)await cache.put(target,response.clone())
+  return response
  })())
 })
-
