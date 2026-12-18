@@ -139,7 +139,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 </div>
 <div id="labParams"></div>
 
-<label class="labProgress">Progresso <output id="labProgressValue">0%</output><input id="labProgress" type="range" min="0" max="100" value="0"></label>
+<label for="labProgress" class="labProgress">Progresso <output id="labProgressValue">0%</output><input id="labProgress" type="range" min="0" max="100" value="0"></label>
 <div id="labMetrics"></div>
 </section>
 </main>
@@ -1711,15 +1711,15 @@ resetFlow();select(false)
     canvas.setAttribute('aria-label','Esquema de '+current.title)
    }
    if(moduleId==='forming'){
-    inputs[3].parentElement.hidden=!dieCases.includes(scenarios[0])
-    inputs[4].parentElement.hidden=kind!=='Forjamento'
-    inputs[5].parentElement.hidden=inputs[7].parentElement.hidden=inputs[3].parentElement.hidden
-    inputs[6].parentElement.hidden=kind==='Forjamento'
-    inputs[1].parentElement.firstChild.textContent=kind==='Laminação'?'Redução de espessura':kind==='Forjamento'?'Redução de altura':'Redução de diâmetro'
+    inputs[3].closest('label').hidden=!dieCases.includes(scenarios[0])
+    inputs[4].closest('label').hidden=kind!=='Forjamento'
+    inputs[5].closest('label').hidden=inputs[7].closest('label').hidden=inputs[3].closest('label').hidden
+    inputs[6].closest('label').hidden=kind==='Forjamento'
+    inputs[1].closest('label').firstChild.textContent=kind==='Laminação'?'Redução de espessura':kind==='Forjamento'?'Redução de altura':'Redução de diâmetro'
    }
    if(moduleId==='forming'){
-    if(rolling){inputs[7].parentElement.hidden=rollMode!==1}
-    inputs[8].parentElement.hidden=!rolling||rollMode!==0
+    if(rolling){inputs[7].closest('label').hidden=rollMode!==1}
+    inputs[8].closest('label').hidden=!rolling||rollMode!==0
    }
    const targets=el('labCases')
    targets.replaceChildren()
@@ -1789,7 +1789,7 @@ resetFlow();select(false)
     transport('labPlay','Reproduzir');
   }
   function tick(time) {
-    progress = Math.min(1,(time-start)/8000);
+    progress = Math.max(progress,Math.min(1,(time-start)/8000));
     redraw();
     if (progress < 1) frame = requestAnimationFrame(tick);
     else pause();
@@ -1803,7 +1803,7 @@ resetFlow();select(false)
     frame = requestAnimationFrame(tick);
   };
   el('labReset').onclick = () => { newPiece();pause(); progress=0; redraw(); };
-  el('labStep').onclick = () => { pause(); progress=Math.min(1,progress+.1); redraw(); };
+  el('labStep').onclick = () => { pause(); progress=Math.min(1,Math.round((progress+.1)*1e6)/1e6); redraw(); };
   slider.oninput = () => { pause(); progress=slider.valueAsNumber/100; redraw(); };
   variant.onchange = () => { newPiece();pause(); progress=0; setupCases(); if(variant.value==='Laminação')el('labCases').firstElementChild.click();else redraw() };
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
@@ -1831,6 +1831,7 @@ resetFlow();select(false)
       const value = document.createElement('output');
       const input = document.createElement('input');
       input.type = 'range';
+      input.id=label.htmlFor='labParam'+inputs.length;
       for (const property of ['min','max','step','value']) input[property] = spec[property];
       const update = () => { value.textContent = number(input.valueAsNumber, spec.step < 1 ? (spec.step < .1 ? 2 : 1) : 0)+' '+spec.unit; };
       update();
@@ -2314,4 +2315,69 @@ document.querySelector('#theme').addEventListener('click',()=>{
  }).catch(()=>{})
 
 })()
-</script></html>
+</script><style>
+.rangeTouch{display:contents}
+@media (any-pointer:coarse){
+ .rangeTouch{display:flow-root;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:pointer;clear:both}
+ .rangeTouch input[type=range]{display:block;pointer-events:none}
+}
+</style>
+<script>
+(()=>{
+ // Touch the wrapper first so the native track cannot jump before a pan starts.
+ function wrap(){
+  for(const el of document.querySelectorAll('input[type=range]')){
+   if(el.parentElement.classList.contains('rangeTouch'))continue
+   const box=document.createElement('span')
+   box.className='rangeTouch'
+   el.before(box);box.append(el)
+  }
+ }
+ wrap()
+ window.addEventListener('hashchange',wrap)
+ let drag=null
+ function update(g,x){
+  const {el,box,min,span}=g
+  if(!el.isConnected||el.disabled||box.width<=10)return
+  const fraction=(x+g.offset-box.left-5)/(box.width-10)
+  const before=el.value
+  el.value=String(min+Math.max(0,Math.min(1,fraction))*span)
+  if(el.value!==before)el.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ document.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){drag=null;return}
+  const wrap=e.target
+  if(e.button!==0||!wrap.matches('.rangeTouch'))return
+  const el=wrap.firstElementChild
+  if(el.disabled)return
+  e.preventDefault()
+  const min=Number(el.min||0),span=Number(el.max||100)-min
+  const box=el.getBoundingClientRect(),thumb=box.left+5+(box.width-10)*(el.valueAsNumber-min)/span
+  const touch=e.pointerType==='touch'
+  drag={el,box,id:e.pointerId,x:e.clientX,y:e.clientY,min,span,value:el.value,
+   offset:Math.abs(e.clientX-thumb)<(touch?18:5)?thumb-e.clientX:0,axis:touch?'':'x'}
+  wrap.setPointerCapture(e.pointerId)
+  if(!touch){el.focus({preventScroll:true});update(drag,e.clientX)}
+ },true)
+ document.addEventListener('pointermove',e=>{
+  const g=drag
+  if(!g||g.id!==e.pointerId)return
+  const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y)
+  if(!g.axis&&Math.max(dx,dy)>=10)g.axis=dx>dy*1.45?'x':'y'
+  if(g.axis==='x')update(g,e.clientX)
+ },true)
+ document.addEventListener('pointerup',e=>{
+  const g=drag
+  if(!g||g.id!==e.pointerId)return
+  drag=null
+  if(g.axis==='x')update(g,e.clientX)
+  if(g.value!==g.el.value)g.el.dispatchEvent(new Event('change',{bubbles:true}))
+ },true)
+ document.addEventListener('click',e=>{if(e.target.matches('.rangeTouch'))e.preventDefault()},true)
+ for(const type of ['pointercancel','lostpointercapture'])document.addEventListener(type,e=>{
+  if(drag?.id===e.pointerId)drag=null
+ },true)
+ window.addEventListener('blur',()=>{drag=null})
+})()
+</script>
+</html>
