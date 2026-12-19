@@ -11,25 +11,20 @@ figure svg{padding:8px 0}
 figcaption{background:#142936;color:#eff6fa;font-size:13px;padding:11px;display:flex;justify-content:space-around}
 #slice{background:linear-gradient(100deg,#575f67,#d0d1d2 25%,#767c84 65%,#c6cacf,#666e77);box-shadow:inset 0 0 0 1px #26323a42}
 #liquid{background:linear-gradient(90deg,#b23a11,#ff9026 18%,#ffe391 50%,#ff942b 82%,#b23a11)}
-.sample{background:#eff4f6;border-radius:12px;padding:12px}
-.sample p{font-size:14px;margin:6px 0}
-.sample summary{color:#075e76}
 #switch{gap:6px}#switch button{flex:1}
 @media(max-width:720px){figure svg{max-height:345px}#switch button{font-size:13px;padding:12px 4px}}
 </style><style>
 #images canvas{height:100%;padding:12px;object-fit:contain}
-.sample canvas{height:180px;object-fit:contain;margin:10px auto}
-.sample input[type=checkbox]{display:inline-block;width:18px;vertical-align:middle}
 #pour,#view{max-height:560px;object-fit:contain}
 @media(max-width:720px){#pour,#view{max-height:370px}}
 </style><style>
 #endPanel{padding:13px 16px;background:#e2f2ee;color:#165c52;border-top:3px solid #288877}
-#endPanel.late{background:#fff0df;color:#92350b;border-color:#ce4916}
+#endPanel.late{background:#fff0df;color:#92350b;border-color:#ba5029}
 #endPanel .row{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 #endPanel #actual{color:inherit;font-size:14px}
 #caster #endPanel p{margin:4px 0 0;font-size:13px;color:inherit}
 #endSlice{height:28px;margin:9px 0;border-radius:5px;background:linear-gradient(170deg,#555e65,#e2e4e5 36%,#aaaeb0 58%,#737779);box-shadow:inset 0 0 0 1px #23384b44;display:flex;justify-content:center}
-#endCore{background:linear-gradient(90deg,#d8400a,#ffc538,#ffec96,#ffa124,#ca3914)}
+#endCore{background:linear-gradient(90deg,#d8400a,#ffc538,#ffec96,#ffa124,#ba5029)}
 #caster #distanceHint{font-size:13px}
 #caster figure{align-self:start}
 #caster #compare{padding:9px 12px;font-size:14px;color:#85400e;background:#ffeddb}
@@ -44,17 +39,18 @@ figcaption{background:#142936;color:#eff6fa;font-size:13px;padding:11px;display:
 .tests{display:flex;flex-wrap:wrap;gap:5px}
 .tests button,#caster .tests button{flex:1;padding:8px;background:white;border:1px solid #c4dedb;font-size:13px;color:#135454}
 .tests button:hover{background:#d7f1ed}
-.result{padding:11px 15px;background:#e2f2ee;color:#14534c;font-size:14px;font-weight:600}
+.result{text-align:center;padding:11px 15px;background:#e2f2ee;color:#14534c;font-size:14px;font-weight:600}
 .result.warn{background:#fff0df;color:#883d0d}
 #caster .result{font-size:14px}
 #endSlice{position:relative}
 #void{position:absolute;top:0;height:100%;background:#24232a;left:50%;transform:translateX(-50%);box-shadow:inset 1px 0 #7d6f63}
 #caster .lab p,.lab p{margin:7px 0 0;font-size:12px}
 
-
-
-
 @media(min-width:721px){main:not(#caster) figure{align-self:start;position:sticky;top:0}}
+</style><style>
+.reading{padding:14px 0;border-block:1px solid var(--line);margin:12px 0}
+.reading p{margin:6px 0;line-height:1.5;font-size:15px}
+.reading b{color:var(--ink)}
 </style><div id=splash><svg id="forge" viewBox="-55 -15 210 195" role="img" aria-label="metallab" xmlns="http://www.w3.org/2000/svg" fill="#BA5029">
 
 <g transform="translate(0 -410)">
@@ -127,7 +123,17 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 <section id="processLab" hidden aria-labelledby="labTitle">
 <a class="back" href="#processos">← Processos</a>
 <h1 id="labTitle"></h1>
-<p id="labIntro"></p>
+<p id="labIntro"></p><div class="guideTop"><p id="labObserve"></p></div>
+<style>
+body :is(#study,#processLab) a.freeReading{display:inline-block;max-width:100%;padding:6px 0 10px;font-size:14px;line-height:1.5;color:var(--ink);text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:4px;overflow-wrap:anywhere}
+.guideTop{margin:0 0 18px;max-width:90ch}
+.guideTop p,.sourceNote{font-size:15px;line-height:1.5;margin:6px 0}
+
+
+.guideTop b,.sourceNote b{color:var(--ink)}
+.labNotes h3,#study h3{font-size:17px;margin:20px 0 8px}
+.reading p[data-effect]{padding:10px 0 0;border-top:1px solid var(--line)}
+</style>
 <main class="labGrid">
 <figure><div id="rollModes" role="group" aria-label="Modalidade de laminação" hidden><button type="button">A frio</button><button type="button">A quente</button></div><canvas id="labCanvas" width="840" height="520" role="img"></canvas><figcaption id="labStage"></figcaption><div class="result" id="labStatus" role="status"></div></figure>
 <section aria-label="Parâmetros e resultados">
@@ -144,11 +150,9 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 </section>
 </main>
 <section class="labNotes" aria-label="Roteiro de estudo">
-<details open><summary>Como os defeitos se formam?</summary><div id="labGuide"></div>
-<p>Os desenhos ampliam os defeitos. As relações são qualitativas e os valores dos cenários são exemplos de aula. Mudar um controle compara outra peça na mesma etapa. O modelo não estima probabilidades ou limites de operação.</p></details>
-<details open><summary>O que observar</summary><p id="labObserve"></p></details>
-<details><summary>Teste na simulação</summary><p id="labExercise"></p></details>
-<details><summary>Hipóteses e limites</summary><p id="labLimits"></p><p id="labReference" hidden></p><div id="labSources"></div><p><a href="https://nptel.ac.in/courses/112103273?tab=lessons">Referência de processos de fabricação · NPTEL</a></p></details>
+<h2>Para aprofundar</h2><div class="reading" id="readingLab"></div>
+<p class="sourceNote" id="labReference"></p><a class="freeReading" id="labFree" target="_blank" rel="noopener noreferrer"></a>
+
 </section>
 </section>
 <div id="casting" hidden>
@@ -179,16 +183,12 @@ html{overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){#catalog .processCard{animation:none;transition:none}}
 </style>
-<nav id=switch><button data-n="01" id=ing>Convencional</button><button data-n="02" id=cc>Contínuo</button></nav><h1>Lingotamento convencional</h1>
+<nav id=switch><button data-n="01" id=ing>Convencional</button><button data-n="02" id=cc>Contínuo</button></nav><h1>Lingotamento convencional</h1><div class="guideTop"><p id="castingIntro"></p></div>
 <style>
 [hidden]{display:none!important}canvas{display:block;width:100%;max-height:560px;object-fit:contain}#caster figure{display:grid;align-content:center}#caster section{padding:22px}#caster nav{gap:4px}#caster nav button{font-size:14px;padding:10px}#caster p{margin:6px 0 13px;font-size:14px}#caster strong{font-size:21px}#caster hr{margin:12px 0}#caster .controls button{font-size:14px;padding:12px}#toggle{background:#075e76;color:white}#range{height:26px}#slice{height:26px;background:repeating-linear-gradient(135deg,#496478 0 5px,#668599 5px 7px);border-radius:5px;display:flex;justify-content:center;margin:9px 0}#liquid{background:#ffbb52}#alert{background:#fff3df;padding:10px;color:#884205;border-radius:8px}details{margin:14px 0;font-size:15px}summary{cursor:pointer;font-weight:650}#caster output{font-variant-numeric:tabular-nums;font-weight:700;color:#075e76}#caster .row{gap:4px}#caster footer{grid-column:1/-1;padding:0 22px 12px}
 @media(max-width:720px){#caster figure{padding:0}canvas{max-height:380px}#caster section{padding:14px}#caster footer{padding:0 14px}}
 </style>
-<style>
-.sample img{display:block;width:100%;height:165px;object-fit:contain;margin:12px auto}
-.sample input{display:block;width:100%}
-.sample label{letter-spacing:0}
-</style>
+
 <main id=caster hidden>
 <figure><canvas id=view width=920 height=1080 aria-label="Corte longitudinal do veio. A faixa laranja representa o núcleo líquido até o ponto de corte ou até a solidificação completa."></canvas><figcaption>Molde ampliado · Corte longitudinal sem escala</figcaption>
 <div id=endPanel><div class=row><span id=endName></span><span id=actual></span></div>
@@ -215,54 +215,39 @@ html{overflow-x:hidden}
 
 </section>
 </main>
-<main><figure><canvas id=pour width=920 height=900 aria-label="Vazamento superior de aço por válvula de fundo, enchimento e solidificação"></canvas><figcaption>◩ Sólido　 ● Líquido</figcaption><div id=ingResult class=result></div></figure>
+<main><figure><canvas id=pour width=920 height=900 aria-label="Vazamento superior de aço por válvula de fundo, enchimento e solidificação"></canvas><figcaption>◩ Sólido　 ● Líquido</figcaption><div id=ingResult class=result></div>
+</figure>
 <section><div class="phaseRow"><small id=tag></small><div class="iconBar"><button id="play" type="button"></button><button id="step" type="button"></button><button id="reset" type="button"></button></div></div><h2 id=title2></h2><p id=desc></p>
-<div class=row><small id=left></small><strong id=val></strong></div><hr>
 <div class=lab><h3>Defeitos do lingote</h3><div class=row><label for=gas>GÁS DISSOLVIDO · ÍNDICE</label><output id=gasOut></output></div><input type=range min=0 max=100 step=5 value=10 id=gas><div class=row><label for=degass>EFICIÊNCIA DA DESGASEIFICAÇÃO</label><output id=degassOut></output></div><input type=range min=0 max=100 step=5 value=80 id=degass><div class=row><label for=feed>ALIMENTAÇÃO PELO TOPO</label><output id=feedOut></output></div><input type=range min=0 max=100 step=5 value=100 id=feed><div class=tests><button id=baseI>Referência</button><button id=gasI>Porosidade</button><button id=pipeI>Rechupe</button><button id=bothI>Poros + rechupe</button></div><p>Ajustar recalcula a mesma etapa. Use o progresso para observar a formação.</p></div><div class=row><label for=timeline>PROGRESSO</label><b id=pct></b></div><input type=range id=timeline min=0 max=1000 value=0>
 </section></main>
 <div id=study>
 <h2>Para aprofundar</h2>
-<div id=readIng><details><summary>Como comparar os defeitos do lingote?</summary><p>A alimentação pelo topo limita o rechupe aberto. A alimentação interdendrítica limita vazios internos no eixo. Compare as duas condições no fim da solidificação. Observe os efeitos combinados no lingote.</p></details><details><summary>Como os parâmetros geram poros e rechupe?</summary>
-<p>Durante a solidificação, a solubilidade de certos gases pode diminuir. Bolhas que não escapam podem ficar presas no sólido. Aumentar a desgaseificação antes do vazamento reduz o gás disponível. O desenho enfatiza poros arredondados na região já solidificada.</p>
-<p>O índice de gás residual é o índice inicial multiplicado pela parcela que a desgaseificação não removeu. Para a ilustração, o crescimento dos poros começa acima de 10 pontos residuais em 100, após 25% da sequência. Essa escolha visual não corresponde a uma concentração real nem a um limite de solubilidade.</p>
-<p>Alimentação representa a parcela da contração compensada pelo metal líquido disponível no topo. Na simulação, a contração não compensada pode abrir um rechupe no topo após 52% da animação ou formar uma cavidade interna após 84%, se o líquido ficar isolado. Reinicie para observar outra peça. Os dois mecanismos podem coexistir. As porcentagens e as dimensões ampliadas dos vazios são didáticas. Mudar parâmetros compara outra corrida no mesmo instante, sem representar o fechamento de um poro já formado.</p></details>
+<div id=readIng><div class="reading" id="readingI"></div>
+
 <details><summary>Do vazamento ao lingote sólido</summary>
 <p>A panela libera aço pela válvula de fundo e o jato entra pela parte superior da lingoteira. O metal perde calor ao tocar a parede e a base. Uma primeira camada sólida aparece enquanto o nível ainda sobe. O líquido remanescente fica progressivamente mais próximo do eixo.</p>
 <p>A solidificação libera calor latente. A casca já formada oferece resistência à condução de calor, e o contato com a lingoteira pode mudar conforme o metal contrai. Por isso, a frente de solidificação não avança com velocidade constante.</p>
 <p>Na estrutura bruta de solidificação podem aparecer grãos finos junto à parede, uma zona colunar e uma região equiaxial central. A extensão de cada zona depende do gradiente térmico, dos núcleos disponíveis e das condições de crescimento.</p></details>
-<details><summary>Por que o topo pode afundar?</summary>
-<p>Quando o aço se solidifica, a contração pode exigir alimentação adicional de líquido. Se o metal disponível não alcançar a última região a solidificar, surge um déficit de volume. Quando essa região se comunica com o topo, pode aparecer uma cavidade aberta, o rechupe.</p>
-<p><b>Experimente.</b> Leve o progresso a 90% e varie a alimentação pelo topo. Observe a depressão no topo do lingote.</p></details>
-<details><summary>Como ler os indicadores e os limites do modelo</summary>
-<p id=note></p><p>O enchimento mostra a altura relativa atingida pelo banho.</p>
-<p>O progresso inclui enchimento e solidificação em tempo didático. A posição das frentes depende do tempo local de contato com o molde. O exemplo de rechupe é qualitativo e não calcula alimentação, pressão ou massa de metal perdida.</p></details>
-<details><summary>Referências do lingotamento convencional</summary><ul>
-<li>Porter, Easterling e Sherif. <i>Phase Transformations in Metals and Alloys</i>, 4ª ed., cap. 4, figuras 4.42 e 4.43, p. 239 impressa. A figura compara os processos e mostra um lingote alimentado por baixo. A animação adota vazamento por cima.</li>
-<li>Campbell, J. <i>Complete Casting Handbook</i>, 2011. Transferência de calor e resistência da interface, PDF p. 224. Distância de alimentação, PDF p. 451.</li>
-<li><i>ASM Handbook</i>, vol. 15, <i>Casting</i>. Estrutura de grãos, arquivo (4), p. 284. Transição colunar-equiaxial, arquivo (3), p. 939.</li>
-<li>Kurz, Fisher e Rappaz. <i>Fundamentals of Solidification</i>, 5ª ed., parte 2, pp. 15–16, figura 8.8. Competição entre grãos colunares e equiaxiais.</li></ul></details>
+
+<p class="sourceNote">Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, p. 239 — Solidificação do aço na lingoteira.</p><a class="freeReading" href="https://repositorio.ufmg.br/server/api/core/bitstreams/1b5c9f32-078c-4b25-b900-fd2726579f4c/content#page=18" target="_blank" rel="noopener noreferrer">Leitura gratuita · Lingotamento convencional · UFMG ↗</a>
+
 </div>
-<div id=readCC hidden><details><summary>Como comparar os defeitos do veio?</summary><p>Reduza a desgaseificação e eleve o gás para formar poros na casca. A alimentação de bolsões controla cavidades internas localizadas. A alimentação interdendrítica e a redução suave controlam a distribuição de vazios no eixo. São duas formas de representar a contração. No veio em regime não há o topo livre do lingote. Observe os efeitos combinados no corte longitudinal.</p></details><details><summary>Como se forma a descontinuidade central?</summary>
-<p>No fim da solidificação, o líquido pode ter dificuldade para atravessar os canais entre dendritas. Se faltar alimentação, a contração pode deixar vazios no eixo. Uma pequena redução controlada da espessura na região semissólida pode compensar parte dessa contração.</p>
-<p>No fim da região pastosa, a redução suave pode limitar o transporte de líquido enriquecido para o eixo e atenuar a macrossegregação central. O efeito depende da posição e não elimina todas as formas de segregação. A redução suave procura compensar a contração perto do fim do poço. Ajuste a posição das setas em relação ao menisco. Verde indica maior sobreposição com a faixa final e cobre indica menor sobreposição. A janela de atuação é esquemática, baseada na idade local do veio. O índice não é uma redução dimensional nem garante a eliminação dos vazios. A faixa de vazios finos e as cavidades maiores de rechupe podem ter origem comum. O desenho separa as escalas para estudo.</p>
-<p>As trincas superficiais partem da face do veio. As internas aparecem perto da frente de solidificação e permanecem no interior da casca. Os vazios centrais consolidados aparecem apenas após o fechamento do poço. Se o poço alcançar o corte, o aviso de núcleo líquido tem prioridade. A velocidade altera a posição do fim do poço. Ajustar a compensação recalcula a comparação para toda a peça. Não há cálculo de permeabilidade, deformação ou segregação química.</p></details>
+<div id=readCC hidden><div class="reading" id="readingC"></div>
+
 <details><summary>Por que o núcleo ainda está líquido?</summary>
 <p>O aço entra em um molde de cobre refrigerado e forma uma casca junto às paredes. Na saída do molde, a casca contém o líquido e recebe apoio dos rolos. Os jatos de água continuam retirando calor. O poço líquido termina onde as frentes sólidas se encontram.</p>
 <p>Se a seção atingir o corte final com líquido no centro, há risco de vazamento. O aviso compara o estado atual com a posição de corte. A previsão em regime mostra o que se espera depois que o material percorre a máquina sob a nova condição.</p>
-<p><b>Experimente.</b> Use “Demonstrar núcleo líquido” e acompanhe a mudança da seção. Depois volte ao modo Industrial e selecione 1,2 m/min. O histórico térmico explica o intervalo até o alerta desaparecer.</p></details>
+</details>
 <details><summary>O que é a velocidade de extração?</summary>
 É a distância que o veio de aço percorre por minuto ao ser puxado pelos rolos. O veio sai do molde com uma casca sólida e um centro ainda líquido. A velocidade do jato de entrada e a vazão de aço são grandezas diferentes. A alimentação acompanha a retirada para manter o nível do banho.
-<p id=example></p>Experimente mudar de 1,2 para 1,6 m/min durante a reprodução. Os rolos aceleram imediatamente. A casca na saída muda aos poucos, pois parte do percurso já foi feita à velocidade anterior. A linha pontilhada acompanha a seção que entrou na última mudança. O ritmo de reprodução altera apenas a duração na tela.</details>
-<details><summary>Equações, parâmetros e limites do modelo</summary>
-<p>O modo Industrial usa a faixa típica de 1,2 a 1,6 m/min citada para máquinas convencionais de placas por Guthrie e Isac (2022, p. 6). Não é uma faixa de segurança. O modo Experimental amplia para 0,4 a 3,0 m/min por escolha didática. Fora da referência, não há diagnóstico de ruptura.</p>
+<p id=example></p></details>
+<details><summary>Equações e parâmetros</summary>
+<p>O modo Industrial usa a faixa típica de 1,2 a 1,6 m/min para o lingotamento de placas. O modo Experimental amplia para 0,4 a 3,0 m/min por escolha didática.</p>
 <p class=formula>t = L / v &nbsp; · &nbsp; δ = K √t</p><p>Para uma seção a distância L em metros, com velocidade v constante em m/min, t é a idade em minutos. A espessura δ é calculada por face. Aqui K = 18 mm/√min. O núcleo mede a espessura total menos duas vezes δ, com limite inferior zero.</p><p>Molde útil de 1 m e seção de 100 mm. Para velocidade constante, tempo em minutos = distância em metros ÷ velocidade em m/min. Em transição, somamos os deslocamentos em cada velocidade para descobrir a idade de cada seção. Casca por face = 18 × √idade em minutos, limitada a 50 mm. O poço termina quando as frentes se encontram, após 7,72 min neste exemplo.</p>
-<p>A distância de corte é medida desde o menisco. O trecho abaixo do molde é redimensionado na tela para manter o corte visível. Um núcleo líquido na saída do molde é esperado. No corte final, ele indica solidificação incompleta. O alerta compara a idade real da seção simulada com o tempo de fechamento do núcleo. O botão de demonstração seleciona 3 m/min e 12 m, mantendo o histórico. </p><p>A escala longitudinal muda na saída do molde para ampliar a região de resfriamento primário. O coeficiente de 18 mm/√min é ilustrativo e constante até o fim do poço. O modelo ignora variações de refrigeração, composição, convecção e zona pastosa. O desenho amplia a largura e exagera os movimentos do líquido. A água é esquemática. Sem calibração industrial.</p>
+<p>A distância de corte é medida desde o menisco. O trecho abaixo do molde é redimensionado na tela para manter o corte visível. Um núcleo líquido na saída do molde é esperado. No corte final, ele indica solidificação incompleta. O alerta compara a idade real da seção simulada com o tempo de fechamento do núcleo. O botão de demonstração seleciona 3 m/min e 12 m, mantendo o histórico. </p><p>A escala longitudinal muda na saída do molde para ampliar a região de resfriamento primário. O coeficiente de 18 mm/√min é ilustrativo e constante até o fim do poço.</p>
 <p>Reiniciar estabelece regime permanente na velocidade selecionada e zera o relógio. A troca de faixa conserva o histórico e ajusta a velocidade ao limite mais próximo quando necessário.</p></details>
-<details><summary>Referências do lingotamento contínuo</summary><ul>
-<li>Guthrie, R. I. L. e Isac, M. M. (2022). <a href="https://doi.org/10.3390/met12050862" target="_blank" rel="noopener">Continuous Casting Practices for Steel</a>. <i>Metals</i>, 12, 862. Velocidades de referência na p. 6 e atuação do molde nas pp. 8–9.</li>
-<li>Porter, Easterling e Sherif. <i>Phase Transformations in Metals and Alloys</i>, 4ª ed., p. 239 impressa, figura 4.42. Saída do molde, suporte, refrigeração e corte.</li>
-<li><i>ASM Handbook</i>, vol. 15, <i>Casting</i>, arquivo (4), pp. 662 e 669. Casca, velocidade e transferência de calor.</li>
-<li>Kurz, Fisher e Rappaz. <i>Fundamentals of Solidification</i>, parte 1-2, pp. 52 e 61 do PDF. Fluxo interdendrítico e porosidade. As relações de compensação são hipóteses didáticas do MetalLab.</li><li>Campbell, J. <i>Complete Casting Handbook</i>, 2011, PDF p. 224. Limites do crescimento parabólico. O coeficiente da animação é uma escolha didática.</li></ul></details>
+<p class="sourceNote">Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, p. 239 — Formação da casca e extração contínua do veio.</p><a class="freeReading" href="https://repositorio.ufmg.br/bitstreams/37aaaa1d-aef9-4f87-a3c2-307053d2af84/download#page=18" target="_blank" rel="noopener noreferrer">Leitura gratuita · Lingotamento contínuo · UFMG ↗</a>
+
 </div>
 </div>
 </div><footer id=credits><span>MetalLab · Materiais Metálicos</span><span>Modelo didático sem calibração industrial</span></footer>
@@ -280,28 +265,26 @@ h1{font-size:clamp(25px,3.8vw,40px);letter-spacing:-.047em;line-height:1.14;marg
 #switch button:before{content:attr(data-n);font:700 12px monospace;color:var(--green);background:#dff7f1;border-radius:7px;padding:4px 6px}
 #switch button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 #switch button[aria-pressed=true]:before{background:var(--mint);color:var(--ink)}
-main,#atlas{box-shadow:0 8px 30px #19355409;align-items:start;border-color:var(--line);border-radius:22px}
+main{box-shadow:0 8px 30px #19355409;align-items:start;border-color:var(--line);border-radius:22px}
 main:not(#caster) figure,#caster figure{align-self:start;justify-content:flex-start;background-color:#e8eff6}
 #caster figure{align-self:start}
 #scopebox,main figure,#caster figure{background:radial-gradient(#18365412 .9px,transparent 1px) 0 0/17px 17px,radial-gradient(ellipse at 50% 42%,#fff,#e5edf5)}
-figcaption,#atlas .caption{background:var(--ink);color:white;font-weight:550;padding:12px 16px}
-#atlas .caption{justify-content:space-around}
+figcaption{background:var(--ink);color:white;font-weight:550;padding:12px 16px}
 #pour,#view{max-height:535px;margin:0 auto}
-small,label,#tag,#atlas small{font-weight:700;letter-spacing:.065em;font-size:11px;color:#485e76}
-#tag,#kind{color:var(--green);font-size:12px}
-#caster section,main section,#atlas section{padding:24px}
+small,label,#tag{font-weight:700;letter-spacing:.065em;font-size:11px;color:#485e76}
+#tag{color:var(--green);font-size:12px}
+#caster section,main section{padding:24px}
 #title2,#specimen{letter-spacing:-.035em;font-size:26px}
 #desc,#why{font-size:16px;line-height:1.45;min-height:2.9em;margin:4px 0 16px}
 button,#caster .controls button{font-size:14px;border-radius:11px;background:#eaf0f7;color:var(--ink);min-height:42px}
-button[aria-pressed=true],#play,#toggle,#scan,#linkFlow{background:var(--green);color:white}
+button[aria-pressed=true],#play,#toggle,#linkFlow{background:var(--green);color:white}
 button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #5281ed;outline-offset:3px}
-#caster nav,#atlas nav{border-radius:14px;background:#eef2f8;padding:4px;gap:3px}
-#caster nav button,#atlas nav button{flex:1;padding:8px 4px;background:transparent}
-#caster nav button[aria-pressed=true],#atlas nav button[aria-pressed=true]{background:#fff;color:#00695f;box-shadow:0 2px 7px #1122331c}
-#atlas nav{margin:14px auto;width:94%;max-width:640px}
+#caster nav{border-radius:14px;background:#eef2f8;padding:4px;gap:3px}
+#caster nav button{flex:1;padding:8px 4px;background:transparent}
+#caster nav button[aria-pressed=true]{background:#fff;color:#00695f;box-shadow:0 2px 7px #1122331c}
 .controls{display:flex;gap:6px;margin:12px 0}
 .controls button{flex:auto}
-#caster #compare{color:#9e3a10;background:#ffebdd}
+#caster #compare{color:#ba5029;background:#ffebdd}
 #caster strong,strong,#caster output,#pct{color:var(--green);font-variant-numeric:tabular-nums}
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .metrics>div{background:#eff5f8;padding:12px 14px;border-radius:13px}
@@ -314,16 +297,6 @@ input[type=range]{margin:8px 0;min-height:20px}
 #caster #clock{font-size:13px;margin:0}
 #caster #pace{color:var(--green)!important;background:#f0f5fa!important}
 
-.sample{background:#f3f6fb;border:1px solid #e4eaf3;margin:16px 0 0;padding:14px}
-.sample label{display:block;margin-top:8px}
-.sample summary{color:var(--ink)}
-.sample p{font-size:14px}
-.sample canvas{height:132px}
-#atlas section{max-width:810px;margin:auto}
-#strip{max-width:810px;margin:auto}
-#atlas #strip button{border:2px solid transparent}
-#atlas #strip button[aria-pressed=true]{background:#e1faf1;border-color:#008071;color:#005a50}
-#atlas .bottom small{letter-spacing:0;font-weight:500}
 #study{margin:24px 0 12px}
 #study h2{font-size:21px;letter-spacing:-.035em;margin-bottom:12px}
 #study details{background:white;border:1px solid var(--line);border-radius:15px;margin:8px 0;overflow:hidden;padding:0 20px;font-size:15px;line-height:1.65;color:#344967}
@@ -344,7 +317,7 @@ header{padding:10px 4vw}header em{display:none}
 #switch{gap:4px;margin:14px 0}
 #switch button{gap:4px;font-size:13px;padding:9px 3px}
 #switch button:before{display:none}#switch button{font-size:14px}
-#caster section,main section,#atlas section{padding:16px}
+#caster section,main section{padding:16px}
 #pour,#view{max-height:330px}
 #title2,#specimen{font-size:22px}
 #desc,#why{font-size:15px;min-height:0}
@@ -353,18 +326,16 @@ header{padding:10px 4vw}header em{display:none}
 #caster nav button{font-size:13px}
 #caster .controls button,.controls button{font-size:13px;padding:9px}
 #credits{font-size:11px}
-#atlas nav{margin:10px auto}
 }
 @media(max-width:370px){#switch button:before{display:none}}
 .lab .tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
 .lab .tests button,#caster .lab .tests button{white-space:normal;overflow-wrap:anywhere;min-width:0;line-height:1.25;min-height:42px}
-#atlas .bottom button{flex:1;min-width:0;white-space:normal;font-size:14px;padding:10px 6px}
 .lab .row label{min-width:0;line-height:1.3}.lab output{white-space:nowrap}
 </style><style id="metal-theme">
 .phaseRow{display:flex;gap:6px;justify-content:space-between;align-items:center;margin:0 0 12px}
-.phaseRow small{min-width:0;line-height:1.3;font-size:12px;font-weight:700;color:#a34321}
+.phaseRow small{min-width:0;line-height:1.3;font-size:12px;font-weight:700;color:#ba5029}
 .iconBar{display:flex;flex-shrink:0;gap:5px}
-.iconBar button,#caster .iconBar button,#atlas .iconBar button{padding:0;display:grid;place-items:center;min-width:42px;height:42px;border-radius:12px}
+.iconBar button,#caster .iconBar button{padding:0;display:grid;place-items:center;min-width:42px;height:42px;border-radius:12px}
 .iconBar svg{width:21px;height:21px;padding:0;max-height:none}
 @media(max-width:420px){.phaseRow small{font-size:11px}.iconBar{gap:4px}}
 #processLab #labCanvas{max-height:none;display:block;width:100%;height:auto}
@@ -378,11 +349,11 @@ header{padding:10px 4vw}header em{display:none}
 #labCases button:hover,#labCases button:focus-visible{background:#fff1e9;border-color:#ba5029}
 #labParams label{font-size:13px;line-height:1.4}
 #labParams input{margin:4px 0;min-height:24px}
-#labSources{display:flex;gap:12px;flex-wrap:wrap}
-#labGuide p{margin:10px 0}
+
+
 @media(min-width:761px){#processLab .labGrid{overflow:visible;clip-path:inset(0 round 22px)}#processLab .labGrid figure{position:sticky;top:0}}
 @media(max-width:760px){#processLab .labGrid section{padding:14px}#labCases button{font-size:13px}}
-:root{--ink:#182C37;--copper:#BA5029;--green:#a34321;--mint:#ffcfb7;--line:#dce1e2;--paper:#f5f6f6;--type:"Segoe UI",system-ui,sans-serif}
+:root{--ink:#182C37;--copper:#BA5029;--green:#ba5029;--mint:#ffcfb7;--line:#dce1e2;--paper:#f5f6f6;--type:"Segoe UI",system-ui,sans-serif}
 body,button,input,select,output,header em,#labVariant,#pace,#switch button:before{font-family:var(--type)!important}
 body{color:var(--ink);font-weight:400}
 header{border-bottom:1px solid var(--line)}
@@ -391,27 +362,26 @@ header em{color:#465963;letter-spacing:.01em;font-weight:400}
 h1,h2,h3,#title2,#specimen{letter-spacing:-.032em;font-weight:700;color:var(--ink)}
 #catalogTitle{font-weight:400;line-height:1.13}
 #catalogTitle b{color:var(--copper);font-weight:700}
-p,#desc,#why,#caster p,#catalog p,small,label,#atlas small,#credits{color:#475b64;letter-spacing:0}
+p,#desc,#why,#caster p,#catalog p,small,label,#credits{color:#475b64;letter-spacing:0}
 #catalog .processCard{border-color:var(--line);box-shadow:0 4px 14px #182c3706}
 #catalog .processCard canvas{background:#E9F1F7;object-fit:contain;border-color:#dce4eb;aspect-ratio:1.82}
 #catalog .processCard h2{font-weight:700;font-size:clamp(16px,1.5vw,19px);line-height:1.16;letter-spacing:-.025em}
 #catalog .processCard p{line-height:1.43}
-#catalog .processCard .available,#castingHome,#processLab .back,#tag,#kind,summary,#study a,#processLab a{color:#a34321;font-weight:600}
+#catalog .processCard .available,#castingHome,#processLab .back,#tag,summary,#study a,#processLab a{color:#ba5029;font-weight:600}
 #catalog .processCard:is(:hover,:focus-visible){border-color:var(--copper);outline-color:var(--copper)}
 #catalog .processCard div{gap:5px}
 #catalog .processCard .available{padding-top:10px}
 button,#caster .controls button,#switch button{letter-spacing:-.01em;font-weight:600;color:var(--ink)}
 input{accent-color:var(--copper)}
 button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
-#switch button:before{color:#993e1d;background:#fcece4}
+#switch button:before{color:#ba5029;background:#fcece4}
 #switch button[aria-pressed=true]:before{background:var(--copper);color:white}
-#caster nav button[aria-pressed=true],#atlas nav button[aria-pressed=true],#caster output,.lab output,#labParams output,.labProgress output,#atlas #kind{color:#a34321}
-#play,#toggle,#scan,#linkFlow,#labPlay{color:white;background:var(--copper)}
-#atlas #strip button[aria-pressed=true]{color:#883815;background:#fff2eb;border-color:var(--copper)}
-.lab,.sample,#labMetrics div,#caster nav,#atlas nav,.metrics>div,#labVariant,#pace{background:#f3f5f5!important;border-color:var(--line)!important;color:var(--ink)!important}
+#caster nav button[aria-pressed=true],#caster output,.lab output,#labParams output,.labProgress output{color:#ba5029}
+#play,#toggle,#linkFlow,#labPlay{color:white;background:var(--copper)}
+.lab,#labMetrics div,#caster nav,.metrics>div,#labVariant,#pace{background:#f3f5f5!important;border-color:var(--line)!important;color:var(--ink)!important}
 .lab .tests button,#caster .lab .tests button{border-color:#d6dfe1;color:var(--ink)}
-.lab .tests button:hover,#caster .lab .tests button:hover{background:#fff1e9;border-color:#cf7f60}
-#casting figcaption,#processLab figcaption,#atlas .caption{color:white;background:var(--ink)}
+.lab .tests button:hover,#caster .lab .tests button:hover{background:#fff1e9;border-color:#ba5029}
+#casting figcaption,#processLab figcaption{color:white;background:var(--ink)}
 .result:not(.warn){background:#e6edef;color:var(--ink)}
 strong,#labMetrics strong,#study summary{color:var(--ink)}
 @media(max-width:760px){#catalog .processCard h2{font-size:15px}#catalog .processCard canvas{aspect-ratio:1.62}#catalogTitle{font-size:clamp(22px,6.6vw,30px)}}
@@ -510,8 +480,8 @@ function drawShrinkage(c,center,top,maxWidth,maxDepth,g){
  for(const side of [-1,1]){
   for(let j=0;j<=133;j++){
    const t=side<0?j/133:1-j/133
-   const rough=4*Math.sin(t*39+side+6*grain(871))+1.6*Math.sin(t*117)+1.3*Math.cos(t*253+side)
-   const x=side*(121*Math.pow(1-t,1.85)+rough*(1-t)+9*Math.sin(Math.PI*t))-5*t
+   const rough=4*Math.sin(t*39+side*t+6*grain(871))+1.6*Math.sin(t*117)+1.3*Math.cos(t*253+side*t)
+   const x=side*(121*Math.pow(1-t,1.85)+rough*(1-t)+9*Math.sin(Math.PI*t))
    c.lineTo(x,266*t)
   }
  }
@@ -523,6 +493,65 @@ function drawShrinkage(c,center,top,maxWidth,maxDepth,g){
 function tag(c,label,x,y){c.font='600 13px "Segoe UI",system-ui';c.fillStyle=document.documentElement.classList.contains('dark')?'#d5e8ec':'#294658';c.fillText(label,x,y)}
 function liquid(c,x,w){return ramp(c,x-w,0,x+w,0,['#a53613','#fc7417','#ffc441','#fff3a0','#ffb536','#f56412','#9b3018'])}
 const factor=id=>Number($(id).value)/100
+function explain(id,rows){
+ const target=$(id),key=JSON.stringify(rows)
+ if(target.dataset.reading===key)return
+ target.dataset.reading=key
+ target.replaceChildren(...rows.map(([heading,text])=>{
+  const p=document.createElement('p'),b=document.createElement('b')
+  b.textContent=heading+'. ';if(heading.startsWith('Como se formou'))p.dataset.effect='';p.append(b,text);return p
+ }))
+}
+const castingFocus={I:'',C:''}
+document.addEventListener('input',e=>{
+ const control=e.target
+ if(control.matches('#casting input[type=range]:not(#timeline)'))castingFocus[control.closest('#caster')?'C':'I']=control.id
+},true)
+document.addEventListener('click',e=>{
+ if(e.target.closest('#casting .tests button'))castingFocus[e.target.closest('#caster')?'C':'I']=''
+},true)
+function castingReading(m,s,names,gas,feed,axis,late=false,overlap=0){
+ const ing=m==='I',rows=[]
+ const index=v=>fmt(v*100,1)+'/100'
+ const add=(name,visible,text)=>{if(visible)rows.push(['Como se formou · '+name,text])}
+ if(!ing){
+  rows.push(['Corte a '+$('cutDist').value.replace('.',',')+' m',late?'O poço líquido ultrapassa o corte. Diminua a velocidade ou afaste o corte para dar mais tempo ao núcleo para solidificar.':'O poço termina antes ou no plano de corte. Compare a posição da redução suave com o fim do poço.'])
+ }
+ const focus=castingFocus[m]
+ if(focus){
+  const name=document.querySelector('label[for="'+focus+'"]')?.textContent.split(' · ')[0]
+  const key=focus.replace(/^[IC]/,'')
+  const hint={
+   gas:'A parcela de gás que permanece após o tratamento é de '+index(gas)+'.',
+   clean:'A desgaseificação deixa um índice residual de '+index(gas)+'.',
+   feed:ing?'O topo fornece líquido para compensar a contração do lingote.':'O líquido precisa alcançar os bolsões antes que a casca os isole.',
+   axis:'Este índice representa a passagem de líquido pelos canais entre os ramos sólidos.',
+   strain:'Este índice representa a deformação que tende a separar os grãos na região parcialmente solidificada.',
+   relief:'A acomodação reduz a parcela de deformação transmitida à rede de grãos sólidos.',
+   transport:'O deslocamento do líquido redistribui elementos de liga entre regiões da peça.',
+   partition:'Quanto maior a diferença de composição, mais o transporte de líquido pode alterar a composição local.',
+   supply:'O índice indica quanto líquido consegue passar pelos canais entre os ramos sólidos.',
+   comp:'A coincidência entre redução e zona pastosa dá uma compensação efetiva de '+index(overlap)+'.',
+   rollAt:$('rollNote').textContent,
+   range:'O fim do poço está a '+$('pool').textContent+'. Após mudar a velocidade, aguarde a passagem do trecho em transição.',
+   cutDist:'A posição de corte deve ser comparada à profundidade atual do poço de '+$('pool').textContent+'.'
+  }
+  hint.degass=hint.clean
+  if(name&&hint[key])rows.unshift([name+' · '+$(focus).value.replace('.',',')+({range:' m/min',cutDist:' m',rollAt:' m'}[key]||'/100'),hint[key]])
+ }
+
+ const has=re=>names.some(x=>re.test(x))
+ if(gas>.1) add('Porosidade gasosa',has(/Poros/),'O gás residual ('+index(gas)+') supera o limiar didático de 10/100. A frente sólida pode aprisionar bolhas. Aumente a desgaseificação e compare os poros.')
+ if(feed<1){
+  const open=has(/no topo/)
+  add(open?'Rechupe no topo':'Rechupe interno',has(/Rechupe/),'Alimentação de '+index(feed)+'. '+(open?'A contração abaixa a superfície livre enquanto o centro ainda se comunica com o topo.':'Uma ponte sólida pode isolar o último bolsão. A contração deixa uma cavidade sob a superfície.'))
+ }
+ if(axis>.001)add('Vazios centrais',has(/Vazios/),'Com alimentação interdendrítica de '+index(factor(ing?'Iaxis':'supply'))+', o líquido tem dificuldade para repor a contração entre os braços das dendritas. '+(ing?'Compare os pequenos vazios no eixo com uma cavidade de rechupe.':late?'O núcleo ainda está líquido no corte.':'A redução suave só compensa parte do déficit quando atua na região pastosa.'))
+ if(s.crack>.001)add(names.find(x=>/Trincas/.test(x))||'Trincas a quente',has(/Trincas/),'A tração separa regiões ainda ligadas por filmes líquidos. A acomodação absorve parte da deformação e a alimentação pode preencher as aberturas. Índice de trinca no cenário de '+index(s.crack)+'.')
+ if(s.band>.001)add('Macrossegregação',has(/Macros/),'O transporte de líquido enriquecido redistribui soluto na peça. O contraste de composição é de '+index(factor(m+'partition'))+'. '+(ing?'A faixa representa variação química, sem abertura no metal.':overlap>0?'A redução na região pastosa atenua a faixa central.':'A redução suave não está atuando na faixa pastosa.'))
+ if(!rows.length)rows.push(['Solidificação do lingote','O índice de gás residual é de '+index(gas)+'. A alimentação pelo topo está em '+index(feed)+' e a interdendrítica em '+index(factor('Iaxis'))+'. A primeira descreve a reserva de líquido e a segunda, sua passagem entre os ramos sólidos.'])
+ explain('reading'+m,rows)
+}
 function results(id,msg,warning){
  const el=$(id);if(el.textContent!==msg)el.textContent=msg
  el.classList.toggle('warn',warning)
@@ -565,7 +594,7 @@ for(const m of ['I','C']){
   tests.append(btn)
  }
  lab.querySelector('h3').after(tests)
- lab.insertAdjacentHTML('beforeend','<p>Índices didáticos de 0 a 100. Selecione um cenário e combine os controles. Quando o líquido circula com dificuldade entre as dendritas, a abertura sob tração é mais difícil de compensar. Compare a mesma tração com alimentação baixa e alta. A deformação de tração acumulada em região de baixa ductilidade pode provocar trincas a quente. Há outras origens de trincas superficiais. O transporte de líquido com composição diferente cria faixas de segregação, indicadas em cor de cobre, sem identificar um elemento químico. O deslocamento de líquido e de sólido pode redistribuir soluto. As áreas escuras representam vazios.</p>')
+ lab.insertAdjacentHTML('beforeend','<p>Índices didáticos de 0 a 100. Cada índice descreve uma condição do cenário e não uma probabilidade.</p>')
  configure(m)
 }
 function study(m){
@@ -647,8 +676,7 @@ function refreshFields(){
 }
 refreshFields()
 function mode(){
- $('left').textContent='ENCHIMENTO'
- $('note').textContent='Vazamento superior por válvula de fundo. O tempo e as proporções são ilustrativos. A cavidade de contração é um cenário didático de alimentação insuficiente.'
+
  reset()
 }
 function reset(){newCasting();p=0;run=false;target=0;draw()}
@@ -658,7 +686,7 @@ window.refreshPour=draw;function draw(){
  const steel=parts[0],wall=parts[1],pot=parts[3]
  const half=y=>88-(y-190)*.06
  const front=y=>Math.sqrt(sat((p-.028-.34*(420-y)/230)/(1-.028-.34*(420-y)/230)))
- const enclosed=grain(81931)<.48, center=230+18*(grain(81933)-.5)
+ const enclosed=grain(81931)<.48, center=enclosed?230+18*(grain(81933)-.5):230
  const shrink=(1-factor('feed'))*(enclosed?smooth((p-.84)/.16):smooth((p-.52)/.48))
  const residual=factor('gas')*(1-factor('degass'))
  const porosity=sat((residual-.1)/.9)*smooth((p-.25)/.75)
@@ -734,7 +762,6 @@ window.refreshPour=draw;function draw(){
  if(fill>0)for(let j=0;j<18;j++){let a=(t*1.9+j*.618)%1;circle(c,230+Math.sin(j*75)*a*44,top-75*a*(1-a),stream*(1-a)*2,'#ff9f2c')}
  }
  tag(c,'Panela',54,66);tag(c,'Lingoteira',352,193)
- $('val').textContent=fmt(fill*100,0)+'%'
  $('timeline').value=p*1000;$('pct').textContent=fmt(p*100,0)+'%'
  let j=p<.37?0:p<.7?1:p<1?2:3
  $('tag').textContent='ETAPA '+(j+1)+' DE 4'
@@ -745,6 +772,7 @@ window.refreshPour=draw;function draw(){
  if(porosity>.005)defects.push('Porosidade por gás')
  if(enclosed&&factor('feed')<1&&j>=2)$('desc').textContent=j===3?'A ponte sólida isolou a última região líquida. A contração deixou uma cavidade interna.':'Uma ponte sólida interrompe a alimentação do líquido abaixo do topo.'
  if(shrink>.005)defects.push(enclosed?'Rechupe interno':'Rechupe no topo')
+ castingReading('I',study('I'),defects,residual,factor('feed'),1-factor('Iaxis'))
  results('ingResult',defects.join(' + ')||(describe(study('I')).length||residual>.1||factor('feed')<1?'Aguardando avanço da solidificação':'Referência sem defeitos simulados'),defects.length>0)
  if(porosity>.005&&!shrink)$('desc').textContent='O sólido retém bolhas de gás. Aumente a desgaseificação para comparar.'
 
@@ -822,10 +850,9 @@ function drawFlow(){
  const names=describe({...extra,pipe:late?0:extra.pipe,axis:voids})
  $('void').style.width=voids*7+'%'
 
-
-
  const crackIndex=names.indexOf('Trincas a quente')
  if(crackIndex>=0)names[crackIndex]=({both:'Trincas a quente superficiais e internas',surface:'Trincas a quente superficiais',inside:'Trincas a quente internas'})[$('crackZone').value]
+ castingReading('C',extra,names,factor('Cgas')*(1-factor('Cclean')),factor('Cfeed'),deficit,late,overlap)
  results('ccResult',[late?'Linha central ainda em solidificação':'',...names].filter(Boolean).join(' · ')||'Referência sem defeitos simulados',late||names.length>0)
  const mm=x=>x<.005&&x>0?'menos de 0,01 mm':fmt(x,2)+' mm'
  const meter=x=>Math.abs(x)<.005?'menos de 0,01 m':fmt(Math.abs(x),2)+' m'
@@ -942,12 +969,14 @@ function tick(now){
 }
 $('range').oninput=change;$('industrial').onclick=()=>select(false);$('experimental').onclick=()=>select(true)
 $('toggle').onclick=()=>play(!on);$('advance').onclick=()=>play(true,time+5);$('restart').onclick=resetFlow
-const old=document.querySelector('#casting main:not(#caster)'),note=$('note')
+const old=document.querySelector('#casting main:not(#caster)')
 function show(c){
  $('readIng').hidden=c
  $('readCC').hidden=!c
  document.querySelector('#casting h1').textContent=c?'Lingotamento contínuo':'Lingotamento convencional'
- loadCasting();visible=c;old.hidden=note.hidden=c;$('caster').hidden=!c;run=false;play(false);if(!c){mode();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)start(1)}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play(true);$('cc').setAttribute('aria-pressed',c);$('ing').setAttribute('aria-pressed',!c)}
+ $('castingIntro').textContent=c?'O molde refrigerado forma a casca do veio. Acompanhe o núcleo líquido entre os rolos e compare a profundidade do poço com a distância até o corte.':'O aço entra pela parte superior da lingoteira. A faixa cinza mostra a casca sólida que avança das paredes e da base para o centro. A região alaranjada ainda contém líquido.'
+
+ loadCasting();visible=c;old.hidden=c;$('caster').hidden=!c;run=false;play(false);if(!c){mode();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)start(1)}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play(true);$('cc').setAttribute('aria-pressed',c);$('ing').setAttribute('aria-pressed',!c)}
 $('cc').onclick=()=>show(true);$('ing').onclick=()=>show(false)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)})
 resetFlow();select(false)
@@ -981,8 +1010,8 @@ resetFlow();select(false)
   const canvas = el('labCanvas');
   const ctx = canvas.getContext('2d');
   ctx.scale(2, 2);
-  const steel = '#476478', dark = '#173e50', pale = '#a5c2cd';
-  const hot = '#ffad37', amber = '#ffcb5e', blue = '#0786b1';
+  const steel = '#476478', dark = '#173e50';
+  const hot = '#ffad37', blue = '#0786b1';
   const number = (value, digits = 0) => value.toLocaleString('pt-BR', {
     minimumFractionDigits: digits, maximumFractionDigits: digits
   });
@@ -1022,24 +1051,50 @@ resetFlow();select(false)
    additive:[parameter('Velocidade de varredura','mm/s',250,1500,25,800),parameter('Espaçamento entre trilhas','mm',.05,.20,.01,.10),parameter('Diâmetro do feixe','µm',50,150,5,80),idx('Absorção relativa',60)],
    heat:[idx('Desuniformidade do resfriamento',5),idx('Restrição à contração',5),idx('Severidade inicial do meio',45),parameter('Espessura da barra','mm',6,40,2,18),idx('Fração austenítica inicial estimada',90)]
   }
+  const callister='Callister e Rethwisch, Ciência e Engenharia de Materiais, p. '
+  const freeReading={
+   "foundry": [
+      "https://repositorio.ifmg.edu.br/server/api/core/bitstreams/260ed305-4511-4a63-a7bf-40dd29e5b9e0/content#page=23",
+      "Molde e massalote · IFMG"
+   ],
+   "forming": [
+      "https://riut.utfpr.edu.br/jspui/bitstream/1/12256/1/LD_COEMA_2019_1_15.pdf#page=20",
+      "Processos de conformação · UTFPR"
+   ],
+   "machining": [
+      "https://riut.utfpr.edu.br/jspui/bitstream/1/28107/1/propostatorneamentometalduro.pdf#page=20",
+      "Torneamento · UTFPR"
+   ],
+   "welding": [
+      "https://repositorio.utfpr.edu.br/jspui/bitstream/1/11792/1/GP_COEME_2018_1_03.pdf#page=21",
+      "Soldagem MIG/MAG · UTFPR"
+   ],
+   "powder": [
+      "https://periodicos.ifrs.edu.br/index.php/ScientiaTec/article/download/6892/3667/35106#page=5",
+      "Etapas da metalurgia do pó · IFRS"
+   ],
+   "additive": [
+      "https://www.nist.gov/additive-manufacturing/research-areas/technologies/powder-bed-fusion",
+      "Fusão em leito de pó · NIST (inglês)"
+   ],
+   "heat": [
+      "https://revistas.unifoa.edu.br/cadernos/article/download/3037/pdf#page=2",
+      "Têmpera dos aços · UniFOA"
+   ]
+}
   const notes={
-   foundry:'ASM Handbook, vol. 15, Casting · Casting Defects e Gating and Risering. Dantzig e Rappaz, Solidification, cap. 12. Enchimento incompleto e vazios após a solidificação têm mecanismos distintos.',
-   forming:'IIT Bombay, ME206 · Drawing, p. 23. Kalpakjian e Schmid, Manufacturing Engineering and Technology, 8ª ed. Atrito e embarrilamento · DOI 10.1088/1757-899X/330/1/012072. Na laminação, as fissuras de borda são projetadas sobre o perfil da tira.',
-   machining:'Sandvik Coromant · Turning Handbook, acabamento e estabilidade. As marcas são ampliadas. A vibração depende também da dinâmica da máquina.',
-   welding:'TWI · How can lack of fusion defects be prevented? e What is porosity and how can it be prevented? Posição da tocha e preparação da junta também influenciam.',
-   powder:'Analyses of the fundamental parameters of cold die compaction of powder metallurgy, S0924013607007765. Estudo de compactação de cobre · DOI 10.1088/1757-899X/377/1/012209. Tendências dependem do pó e do ciclo.',
-   additive:'Keyhole fluctuation and pore formation mechanisms during laser powder bed fusion additive manufacturing · PMC8897468. Altura calculada por camada. O desenho agrupa passadas para permitir a leitura.',
-   heat:'ASM Handbook · Steel Heat Treatment Failures due to Quenching. Exemplo de aço suscetível a trincas. Sem dados da liga não se determina a transformação de fase. A curvatura é uma hipótese visual, sem cálculo de tensões ou flecha real.'
+   foundry:callister+'398 — Vazamento e solidificação do metal no molde.',
+   'Extrusão':callister+'398 — Compressão do tarugo através da matriz.',
+   'Trefilação':callister+'398 — Redução da seção do fio por tração.',
+   'Forjamento':callister+'398 — Deformação por compressão entre matrizes.',
+   'Laminação':callister+'398 — Redução de espessura entre cilindros.',
+   machining:'Groover, Fundamentals of Modern Manufacturing, p. 552 — Avanço da ferramenta sobre a peça em rotação.',
+   welding:callister+'401 — Regiões da junta soldada por fusão.',
+   powder:callister+'400 — Compactação e sinterização de pós metálicos.',
+   additive:'Kurz, Fisher e Rappaz, Fundamentals of Solidification, p. 199 — Fusão localizada do leito de pó por laser.',
+   heat:callister+'409 — Variação da taxa de resfriamento entre superfície e núcleo.'
   }
-  const links={
-   foundry:['Defeitos de fundição','https://elartu.tntu.edu.ua/bitstream/lib/37129/1/Metal_Casting_Vasylkiv_Danylchenko_Radyk.pdf#page=143'],
-   forming:['Extrusão e trefilação','https://www.me.iitb.ac.in/~ramesh/courses/ME206/drawing.pdf#page=23','Trincas de borda','https://www.sciencedirect.com/science/article/pii/S1526612525012162','Forjamento','https://doi.org/10.1088/1757-899X/330/1/012072'],
-   powder:['Distribuição de densidade','https://web.wpi.edu/Images/CMS/MPI-PMRC/0002-2.pdf#page=5','Compactação','https://www.sciencedirect.com/science/article/pii/S0924013607007765'],
-   welding:['Proteção gasosa','https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-porosity-and-how-can-it-be-prevented','Fusão','https://www.twi-global.com/technical-knowledge/faqs/faq-how-can-lack-of-fusion-defects-be-prevented'],
-   additive:['NIST · Powder Bed Fusion','https://www.nist.gov/additive-manufacturing/research-areas/technologies/powder-bed-fusion','Poros em leito de pó','https://pmc.ncbi.nlm.nih.gov/articles/PMC8897468/'],
-   heat:['Distorção no resfriamento','https://doi.org/10.1016/j.jmapro.2020.08.042','Falhas de têmpera','https://dl.asminternational.org/handbooks/edited-volume/194/chapter-abstract/3913076/Steel-Heat-Treatment-Failures-due-to-Quenching-1']
-  }
-  links.additive.push('Fusão incompleta','https://link.springer.com/article/10.1007/s10845-026-02869-5')
+
   const dieCases=[
    ['Trinca central',{1:10,3:34},'Uma matriz mais aberta com pouca redução favorece tração no eixo. Observe os vazios em V após a matriz.'],
    ['Fissuras superficiais',{1:28,2:10,5:10,6:75},'Grandes deformações com baixa ductilidade podem abrir fissuras na superfície.']
@@ -1055,8 +1110,7 @@ resetFlow();select(false)
    additive:[['Falta de fusão',{1:.1,2:100,3:1250},'Energia insuficiente para a camada deixa lacunas alongadas entre passadas.'],['Poros de keyhole',{2:280,3:375},'Uma depressão de vapor profunda pode colapsar e aprisionar gás na poça.']],
    heat:[['Empenamento',{0:900,2:8,3:95,7:30},'A diferença de contração entre as faces pode curvar toda a barra. O desenho adota curvatura uniforme, com espessura e comprimento da linha média constantes. O sentido é ilustrativo.'],['Trinca de têmpera',{0:930,2:2,4:95,5:90},'Em aço suscetível, resfriamento intenso e restrição à contração podem gerar tensões de tração.']]
   }
-  links.machining=['Geometria do acabamento · NCSU','https://pec.ncsu.edu/wp-content/uploads/sites/10/2021/08/PEC2006.pdf#page=68']
-  links.foundry.push('Alimentação · SFSA','https://www.sfsa.org/sc3/downloads/SEAoT%202004%20Steel%20Castings.pdf#page=9')
+
   let moduleId,scenarios
   const sat01=x=>Math.max(0,Math.min(1,x))
   const ease=x=>{x=sat01(x);return x*x*(3-2*x)}
@@ -1610,80 +1664,81 @@ resetFlow();select(false)
    line([[41,151],[51,151]],'#d2852e',3);line([[161,151],[171,151]],'#208aaf',3)
    line([[45,y(25)],[x(20),y(peak)],[x(20+hold),y(peak)],[375,y(25)]],'#bb5029',2.6)
    circle(x(t),y(temp),4.5,blue);text('°C',19,167);text('Tempo (min)',296,253)
-   return [t<20?'Aquecimento':t<20+hold?'Patamar':'Resfriamento',[['Temperatura do ciclo',number(temp)+' °C'],['Resfriamento médio',number((peak-25)/cooling,1)+' °C/min'],['Núcleo¹',number(temp+gap/2)+' °C'],['Superfície¹',number(temp-gap/2)+' °C'],['ΔT núcleo–superfície¹',number(gap)+' °C'],['Austenita antes da têmpera¹',number(qu.phase*100)+'%']],[warp*ease(cool),crack*ease((cool-.14)/.55)]]
+   return [t<20?'Aquecimento':t<20+hold?'Patamar':'Resfriamento',[['Temperatura do ciclo',number(temp)+' °C'],['Taxa média de resfriamento',number((peak-25)/cooling,1)+' °C/min'],['Núcleo¹',number(temp+gap/2)+' °C'],['Superfície¹',number(temp-gap/2)+' °C'],['ΔT núcleo–superfície¹',number(gap)+' °C'],['Austenita antes da têmpera¹',number(qu.phase*100)+'%']],[warp*ease(cool),crack*ease((cool-.14)/.55)]]
   }
   const formingVariants = ['Extrusão','Trefilação','Laminação','Forjamento'];
   const modes = {
     foundry: {
       title:'Fundição', intro:'A abertura no topo do molde funciona como massalote ao reter metal líquido para compensar a contração da peça durante a solidificação.',
       params:[parameter('Volume da cavidade','cm³',100,700,25,350),parameter('Vazão média','cm³/s',25,175,5,75),parameter('Intensidade de resfriamento','nível',1,4,1,2)],
-      observe:'A peça enche primeiro. Depois, o metal sobe na abertura do próprio molde. À medida que a peça solidifica, o nível da reserva baixa. A depressão no massalote fica na parte removida após a fundição.',
-      exercise:'Selecione Rechupe e observe o fechamento da via de alimentação. Avance até o fim. Em Parâmetros, aumente a largura do massalote de 20 para 100. Compare o tamanho do rechupe na peça.',
-      reference:'ASM International, Casting, vol. 15 (1988). Gating Systems e Gating and Risering abordam canais e alimentadores. Casting Defects descreve defeitos de fundição.',
-      limits:'O tempo nominal considera apenas a cavidade da peça. O massalote está sempre presente. A largura é um índice didático de 20 a 100, sem equivalência direta em milímetros. Falha de enchimento e rechupe podem coexistir. A distribuição do metal e o avanço da solidificação são esquemáticos. O resfriamento parte do contorno em contato com o molde. O campo de cores contínuo estima a distância às paredes e a retenção de calor no massalote. O rechupe interno é revelado no corte ao fim da solidificação. Não há balanço de calor ou cálculo de fração de vazios.', draw:foundry
+
+      draw:foundry
     },
     forming: {
       title:'Conformação mecânica', intro:'A forma muda por deformação plástica. Compare como a ferramenta aplica a carga em cada operação.',
       params:[parameter('Dimensão inicial','mm',10,50,1,30),parameter('Redução da dimensão','%',5,55,1,30)],
       variants:formingVariants,
-      observe:'A extrusão empurra o material por uma matriz. A trefilação puxa o fio. Na laminação a quente, a tira entra e sai sólida. O brilho indica temperatura elevada. A tira esfria após a redução entre cilindros. A laminação reduz a espessura, e o forjamento comprime a peça entre matrizes.',
-      exercise:'Use a mesma redução para comparar trefilação e laminação. A primeira exibe a redução de área circular, e a segunda, a redução de espessura.',
-      limits:'A dimensão inicial representa diâmetro na extrusão e na trefilação, espessura na laminação e altura no forjamento. A deformação é esquemática, sem cálculo de carga ou critério de fratura.', draw:forming
+
+
+      draw:forming
     },
     machining:{
       title:'Usinagem', intro:'No torneamento, a ferramenta remove material da peça na forma de cavaco.',
       params:[parameter('Velocidade de corte','m/min',30,250,5,120),parameter('Avanço','mm/volta',.05,.45,.01,.18),parameter('Profundidade de corte','mm',.5,4,.1,2)],
-      observe:'A profundidade muda a camada removida no esquema. O avanço também afeta a forma esquemática do cavaco.',
-      exercise:'Dobre o avanço mantendo velocidade e profundidade fixas. Compare a taxa de remoção.',
-      limits:'A taxa aproximada é o produto de velocidade, avanço e profundidade, com unidades convertidas para cm³/min. O cavaco é ilustrativo. A simulação não calcula forças, temperatura nem desgaste.', draw:machining
+
+
+      draw:machining
     },
     welding:{
       title:'Soldagem', intro:'O arco fornece calor à junta e a tocha percorre a linha de união.',
       params:[parameter('Corrente','A',60,240,5,140),parameter('Tensão do arco','V',16,32,1,23),parameter('Velocidade de soldagem','mm/s',2,12,.5,5)],
-      observe:'Com corrente e tensão fixas, aumentar a velocidade reduz a energia estimada por comprimento. A largura desenhada é apenas um indicador visual.',
-      exercise:'Compare 4 e 8 mm/s sem mexer na corrente ou na tensão. Observe a estimativa de aporte térmico.',
-      limits:'A estimativa usa corrente × tensão × eficiência de 0,8, dividida pela velocidade. A eficiência é uma hipótese do exemplo. O modelo não prevê penetração nem qualidade da junta.', draw:welding
+
+
+      draw:welding
     },
     powder:{
       title:'Metalurgia do pó', intro:'Pó de cobre em compactação unilateral e sinterização no estado sólido. A porosidade pode ser desejável em filtros.',
       params:[parameter('Pressão de compactação','MPa',100,800,25,400),parameter('Tempo no patamar','min',10,100,5,45)],
-      observe:'A pressão modifica a densidade a verde. Temperatura e tempo de sinterização afetam a densificação e a retração. O segundo estágio representa ligações entre partículas, não o pó sendo fundido por completo.',
-      exercise:'Compare dois níveis de pressão no fim da compactação e depois mantenha a pressão fixa para variar o patamar.',
-      limits:'O curso do punção e a formação de ligações são representações qualitativas. Densidade, retração e cinética exigem dados de material e temperatura.', draw:powder
+
+
+      draw:powder
     },
     additive:{
       title:'Manufatura por fusão', intro:'Nesta técnica, o laser funde seletivamente o pó metálico. Cada região fundida solidifica e se une à camada anterior.',
       params:[parameter('Altura da peça','mm',6,18,1,12),parameter('Espessura da camada','mm',.03,.12,.01,.06),parameter('Potência do laser','W',80,300,10,170)],
-      observe:'Reduzir a espessura aumenta o número de camadas para a mesma altura. A potência e a velocidade alteram a energia por comprimento.',
-      exercise:'Mantenha a altura em 12 mm e compare camadas de 0,04 e 0,08 mm.',
-      limits:'O número de camadas arredonda a razão altura/espessura para cima. O esquema assume altura nominal e representa tendências sem calcular fração de poros.', draw:additive
+
+
+      draw:additive
     },
     heat:{
       title:'Tratamentos térmicos', intro:'Aço carbono médio suscetível à têmpera. Compare a curva média com o núcleo e a superfície durante o resfriamento.',
       params:[parameter('Temperatura de patamar','°C',400,1000,10,820),parameter('Tempo no patamar','min',5,90,5,30),parameter('Duração do resfriamento','min',1,120,1,45)],
-      observe:'O patamar prolonga a permanência na temperatura escolhida. Encurtar o resfriamento aumenta a taxa média.',
-      exercise:'Mantenha 820 °C e compare resfriamentos de 10 e 60 minutos. Observe como muda a inclinação da curva.',
-      limits:'A animação reserva tempo para cada etapa. O eixo horizontal mostra os minutos do ciclo. O gráfico prescreve um ciclo linear por etapas, com aquecimento de 20 minutos e temperatura inicial e final de 25 °C. Fases e dureza dependem da liga e de dados TTT ou CCT.', draw:heat
+
+
+      draw:heat
     }
   };
   let current, inputs = [], progress = 0, running = false, frame, start;
   const play = el('labPlay'), slider = el('labProgress'), variant = el('labVariant');
-  const guidance={
-   foundry:'Largura, retenção térmica, demanda da região espessa (módulo V/A relativo) e distância até o ponto quente alteram a alimentação. A cavidade interna surge quando a região perde comunicação com o massalote. No enchimento incompleto, o nível para abaixo do topo. O massalote fica vazio. A suscetibilidade ao rechupe nessa condição é um cenário independente da largura da abertura. A geometria é fixa e a distância representa o percurso efetivo. Fluidez e superaquecimento são índices relacionados, mantidos separados para comparação. ASM Handbook 15, PDF (3), p. 246, fig. 2.',
-   forming:'Para seção circular, redução de área = 1 − (diâmetro final / inicial)². A 10% de redução do diâmetro correspondem 19% de área. As condições extremas demonstram falhas, sem recomendar um passe real. O embarrilamento é uma alteração geométrica. A temperatura representa uma faixa de trabalho em que a ductilidade aumenta.',
-   machining:'As marcas são normais até ultrapassar a tolerância de altura definida. f²/(8r) é uma aproximação geométrica, não Ra. Compare a rotação com a rotação crítica ilustrativa. O modelo usa uma única faixa de ressonância, sem prever estabilidade regenerativa.',
-   welding:'Exemplo MIG. Contaminação e umidade podem favorecer poros. O desvio da tocha dificulta a fusão dos flancos. Eficiência da proteção não equivale à vazão. Corrente elevada não garante uma junta sã.',
-   powder:'Densidades relativas à densidade teórica do cobre. A estimativa de retração linear supõe massa constante e retração isotrópica. O mapa é qualitativo. Porosidade residual não desaparece ao elevar apenas a pressão. O aviso destaca excesso ilustrativo.',
-   additive:'Energia linear = P/v. Energia volumétrica nominal = P/(v·espessura·espaçamento). Diâmetro do feixe, absorção relativa e sobreposição influenciam os regimes. Cada camada pode requerer várias trilhas. Uma cavidade de vapor estável não implica poros.',
-   heat:'Exemplo de aço de médio carbono. O índice de austenita é uma hipótese antes do resfriamento, ponderada pelo patamar. A curva central representa a média prescrita. Azul indica a superfície e ocre indica o núcleo. O modelo combina uma contribuição térmica com uma de transformação, condicionada pela austenita disponível. A severidade e a espessura alteram a diferença térmica estimada. Uma peça livre pode trincar por tensões internas térmicas e de transformação. Parte da curvatura é transitória e parte persiste. Sem previsão de fases, tensões ou limites de têmpera.'
+  const guides={
+   foundry:'Acompanhe o nível do metal desde o fundo do molde. Depois do enchimento, observe a reserva líquida no massalote e a frente sólida que avança das paredes para as regiões mais espessas.',
+   'Extrusão':'O êmbolo comprime o tarugo contra a matriz. Compare os diâmetros de entrada e saída e observe onde o material muda de direção.',
+   'Trefilação':'A garra traciona o fio através da matriz. A seção diminui na passagem e o comprimento aumenta.',
+   'Forjamento':'Observe a diminuição de altura a cada golpe e compare o alargamento no centro e nas faces em contato com as matrizes.',
+   'Laminação':'Compare a espessura antes e depois dos cilindros. A redução percentual usa a espessura de entrada como referência.',
+   machining:'A peça gira enquanto o gume avança a cada volta. Observe a distância entre sulcos e a espessura de material removido pelo passe.',
+   welding:'Siga a poça sob o arco e o cordão que solidifica atrás da tocha. O aporte térmico indica quanta energia chega à junta por milímetro percorrido.',
+   powder:'Compare a densidade a verde, estimada logo após a compactação no modelo, com a densidade após a sinterização. Ambas são expressas em relação à densidade teórica do cobre.',
+   additive:'Siga o ponto de fusão e a união da trilha à camada anterior. A energia por volume relaciona a potência do laser à velocidade, à espessura da camada e à distância entre trilhas.',
+   heat:'No gráfico, o tempo em minutos cresce para a direita e a temperatura em °C aumenta para cima. A linha acobreada mostra o ciclo. No resfriamento, a curva dourada representa o núcleo e a azul, a superfície. A distância vertical entre elas indica a diferença de temperatura naquele instante.'
   }
-  for(const [key,mode] of Object.entries(modes))mode.limits+=' '+guidance[key]
+
   for(const [key,mode] of Object.entries(modes))mode.params.push(...extra[key])
   let rollMode=1
   const selectors=el('rollModes')
   const descriptions=[
-    ['Laminação a frio','A tira sólida passa pelos rolos abaixo da temperatura de recristalização. A deformação pode elevar a resistência e reduzir a ductilidade.','Compare a mesma redução com pouco e muito encruamento prévio. Observe as bordas.'],
-    ['Laminação a quente','A tira aquecida se deforma no estado sólido. A cor representa incandescência. A tira continua sólida ao resfriar.','Mantenha a redução e varie a temperatura relativa e a ductilidade.'],
+    ['Laminação a frio','A tira sólida passa pelos rolos abaixo da temperatura de recristalização. A deformação pode elevar a resistência e reduzir a ductilidade.'],
+    ['Laminação a quente','A tira aquecida se deforma no estado sólido. A cor representa incandescência. A tira continua sólida ao resfriar.'],
   ]
   Array.from(selectors.children).forEach((button,i)=>button.onclick=()=>{
     if(rollMode===i)return
@@ -1692,24 +1747,78 @@ resetFlow();select(false)
     el('labCases').firstElementChild.click()
     lab.querySelector('.inspector button').click()
   })
+  let selectedParam=-1
+  const mechanisms={
+   foundry:['O metal perde fluidez antes de completar a cavidade. Compare o tempo de enchimento com a perda de calor nas paredes.','Bolhas retidas deixam poros arredondados. Reduzir o gás retido atua nesse mecanismo, mesmo sem alterar o massalote.','A região que solidifica por último precisa receber metal líquido. Aumentar a reserva só ajuda enquanto o caminho de alimentação permanece aberto.'],
+   welding:['Alguns trechos da interface permanecem sem união. Compare a energia por comprimento e o alinhamento da tocha com a junta.','Gases podem ficar presos quando a poça solidifica. Confira a proteção gasosa, a umidade e a limpeza da junta.'],
+   powder:['Os vazios entre partículas persistem após a sinterização. Compare a densidade a verde com a final ao variar o patamar.','O atrito na parede limita a transmissão da pressão. A mudança gradual de densidade atravessa a peça e pode persistir após a sinterização.']
+  }
+  function explainLab(kind,v,levelsNow,visible){
+   const rows=[], [a,b,c,d,e,f]=v
+   const title=kind==='Laminação'?kind+(rollMode?' a quente':' a frio'):moduleId==='forming'?kind:current.title
+   let line
+   switch(moduleId){
+    case 'foundry':line='A cavidade levaria '+number(a/b,1)+' s para encher à vazão escolhida. '+(visible.includes('Enchimento incompleto')?'O nível para antes de chegar ao massalote. A região espessa fica sem essa reserva.':'A alimentação pelo massalote atinge '+number(feeding(v).supply*100,1)+'/100 no modelo.');break
+    case 'forming':line=kind==='Forjamento'?'O atrito limita o escoamento junto às matrizes. Compare a altura final de '+number(a*(1-b/100),1)+' mm com o abaulamento lateral.':kind==='Laminação'?'A espessura passa de '+number(a)+' para '+number(a*(1-b/100),1)+' mm. '+(rollMode?'Observe como a temperatura afeta a abertura das bordas.':'O encruamento prévio reduz a margem de deformação.'):(kind==='Extrusão'?'A matriz recebe o metal empurrado.':'O fio é puxado através da matriz.')+' A redução de '+number(b)+'% no diâmetro equivale a '+number(100*(1-(1-b/100)**2),1)+'% na área.';break
+    case 'machining':line='A altura geométrica das marcas é de cerca de '+number(125*b*b/d,1)+' µm para uma tolerância de '+number(v[8])+' µm. Compare a rotação de '+number(1000*a/(Math.PI*f))+' rpm com a crítica de '+number(v[7])+' rpm.';break
+    case 'welding':line='O aporte estimado é de '+number(.0008*a*b/c,3)+' kJ/mm. Aumentar a velocidade com a mesma corrente e tensão reduz o calor disponível por trecho de junta.';break
+    case 'powder':{const z=compact(v);line='A densidade relativa estimada passa de '+number(z.green*100,1)+'% após a compactação para '+number(z.final*100,1)+'% após a sinterização. Essa média pode ocultar diferenças locais.';break}
+    case 'additive':line='Para '+Math.ceil(a/b)+' camadas, a energia volumétrica nominal é de '+number(c/(d*b*e),1)+' J/mm³. A absorção e o diâmetro do feixe também afetam a fusão local.';break
+    case 'heat':line='A taxa média de resfriamento é de '+number((a-25)/c,1)+' °C/min. '+(a<740?'O modelo não considera formação de austenita neste patamar.':'A diferença máxima estimada entre superfície e núcleo durante o resfriamento é de '+number(quench(v).gradient)+' °C.');break
+   }
+   rows.push([title,line])
+   if(selectedParam>=0){
+    const i=selectedParam,input=inputs[i],base=v.slice()
+    base[i]=current.params[i].value
+    const ref=levels(kind,base),changes=[]
+    levelsNow.forEach((level,j)=>{
+     const delta=level-ref[j]
+     if(visible.includes(scenarios[moduleId==='foundry'&&j===2?3:j][0])&&Math.abs(delta)>.0001)changes.push(scenarios[moduleId==='foundry'&&j===2?3:j][0].toLowerCase()+(delta>0?' aumenta':' diminui'))
+    })
+    rows.push([input.closest('label').firstChild.textContent+' · '+input.closest('label').querySelector('output').textContent,base[i]===v[i]?'Este controle voltou ao valor de referência.':changes.length?'Em relação ao valor de referência deste controle, mantendo os demais ajustes, a tendência de '+changes.join(' e a de ')+'.':'Compare a leitura acima com o valor de referência deste parâmetro.'])
+   }
+   levelsNow.forEach((level,j)=>{
+    const [name,,desc]=scenarios[moduleId==='foundry'&&j===2?3:j]
+    if(!visible.includes(name))return
+    let text=mechanisms[moduleId]?.[j]||desc
+    if(moduleId==='foundry'){
+
+
+     if(j===2)text=(visible.includes('Enchimento incompleto')?'O metal parou antes de alcançar o massalote. A região espessa ficou isolada e a contração do último líquido deixou uma cavidade.':'A reserva disponível não repôs o volume perdido na solidificação. Quando a passagem para o massalote fechou, a última região líquida ficou isolada. Ao solidificar, deixou o vazio escuro no interior da peça.')
+    }
+    if(moduleId==='heat')text=j===0?'Uma face da barra esfriou e tentou se contrair antes da outra. Como as faces estão ligadas, a contração desigual curvou a peça. A distância entre as curvas indica a diferença de temperatura entre núcleo e superfície. A assimetria entre faces é definida pelo controle de desuniformidade.':'A superfície e o núcleo se contraíram em momentos diferentes. A restrição à contração e a mudança de volume associada à transformação do aço podem elevar a tração local acima da resistência do material. No esquema, a abertura marca essa ruptura.'
+
+    rows.push(['Como se formou · '+name,text])
+   })
+
+   explain('readingLab',rows)
+  }
   function setupCases(){
+   selectedParam=-1
    const kind=variant.value||moduleId
    scenarios=cases[kind]
    const rolling=kind==='Laminação'
    selectors.hidden=!rolling
    Array.from(selectors.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===rollMode))
    if(rolling){
-    const [title,desc,exercise]=descriptions[rollMode]
+    const [title,desc]=descriptions[rollMode]
     el('labIntro').textContent=desc
-    el('labObserve').textContent=desc
-    el('labExercise').textContent=exercise
+
+
     canvas.setAttribute('aria-label',title+'. '+desc)
-    el('labLimits').textContent=current.limits
+
     if(rollMode===0)scenarios=[['Trincas de borda',{1:42,2:32,8:90},'Material já encruado pode perder ductilidade e fissurar nas bordas durante uma redução elevada.']]
    }else{
-    for(const key of ['Intro','Observe','Exercise','Limits'])el('lab'+key).textContent=current[key.toLowerCase()]
+    el('labIntro').textContent=current.intro
     canvas.setAttribute('aria-label','Esquema de '+current.title)
    }
+   const observe=guides[kind]
+   el('labObserve').replaceChildren(Object.assign(document.createElement('b'),{textContent:'O que observar. '}),observe)
+
+   el('labReference').textContent=notes[kind]
+   const [url,caption]=freeReading[moduleId]
+   el('labFree').href=url
+   el('labFree').textContent='Leitura gratuita · '+caption+' ↗'
    if(moduleId==='forming'){
     inputs[3].closest('label').hidden=!dieCases.includes(scenarios[0])
     inputs[4].closest('label').hidden=kind!=='Forjamento'
@@ -1727,7 +1836,7 @@ resetFlow();select(false)
     const btn=document.createElement('button')
     btn.textContent=name
     btn.onclick=()=>{
-     newPiece();pause()
+     newPiece();pause();selectedParam=-1
      inputs.forEach((input,i)=>{input.value=changes[i]??current.params[i].value;input.report()})
      progress=matchMedia('(prefers-reduced-motion: reduce)').matches?1:0
      redraw()
@@ -1735,16 +1844,7 @@ resetFlow();select(false)
     }
     targets.append(btn)
    }
-   el('labGuide').replaceChildren(...scenarios.map(([name,,desc])=>{
-    const p=document.createElement('p'),strong=document.createElement('b')
-    strong.textContent=name+'. ';p.append(strong,desc);return p
-   }))
-   const refs=links[moduleId]||[]
-   el('labSources').replaceChildren()
-   for(let j=0;j<refs.length;j+=2){
-    const link=document.createElement('a');link.href=refs[j+1];link.textContent=refs[j];link.target='_blank';link.rel='noopener'
-    el('labSources').append(link)
-   }
+
   }
   window.refreshDiagram=()=>{if(!lab.hidden&&current)redraw()};function redraw(){
    ctx.clearRect(0,0,420,260)
@@ -1753,14 +1853,15 @@ resetFlow();select(false)
    const [stage,metrics,shown]=current.draw(progress,values,levelsNow,kind)
    if(moduleId==='forming'&&kind==='Trefilação'&&values[1]>25)metrics.push(['Passe severo','Verificar ductilidade e rota'])
    if(moduleId==='heat'&&values[0]<740)metrics.push(['Ciclo ilustrativo','Sem austenitização assumida'])
-   const visible=[],waiting=[]
+   const visible=[]
    scenarios.forEach(([name],i)=>{
     if(moduleId==='foundry'&&i===2)return // botão combinado sem novo mecanismo físico
     if(moduleId==='foundry'&&i===3)i=2
     if(shown[i]>.005)visible.push(name)
-    else if(levelsNow[i]>.005)waiting.push(name)
+
    })
-   const msg=[visible.join(' · '),waiting.length?'A seguir — '+waiting.join(' · '):''].filter(Boolean).join(' / ')||'Referência sem defeitos destacados'
+   const msg=visible.join(' · ')||(levelsNow.some(x=>x>.005)?'Nenhum defeito visível nesta etapa':'Referência sem defeitos destacados')
+   explainLab(kind,values,levelsNow,visible)
    const status=el('labStatus')
    if(status.textContent!==msg)status.textContent=msg
    status.classList.toggle('warn',visible.length>0)
@@ -1817,11 +1918,7 @@ resetFlow();select(false)
     progress = 0;
     el('labTitle').textContent = mode.title;
     el('labIntro').textContent = mode.intro;
-    el('labObserve').textContent = mode.observe;
-    el('labExercise').textContent = mode.exercise;
-    el('labLimits').textContent = mode.limits;
-    el('labReference').textContent = notes[key];
-    el('labReference').hidden = false;
+
     canvas.setAttribute('aria-label','Esquema de '+mode.title.toLocaleLowerCase('pt-BR'));
     el('labVariantLabel').hidden = !mode.variants;
     variant.replaceChildren(...(mode.variants ?? []).map(name=>new Option(name,name)));
@@ -1835,7 +1932,7 @@ resetFlow();select(false)
       for (const property of ['min','max','step','value']) input[property] = spec[property];
       const update = () => { value.textContent = number(input.valueAsNumber, spec.step < 1 ? (spec.step < .1 ? 2 : 1) : 0)+' '+spec.unit; };
       update();
-      input.report=update; input.oninput = () => { update(); redraw(); };
+      input.report=update; input.oninput = () => { selectedParam=inputs.indexOf(input);update(); redraw(); };
       label.append(spec.label,value,input);
       inputs.push(input);
       return label;
@@ -1990,8 +2087,8 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 --><style>
-:root{--type:plexsans,sans-serif;--paper:#f8f8f5;--muted:#53646a;--panel:white;--field:#ebeeed;--copper:#aa4520;--line:#d3dada;--mono:plexmono,monospace}
-html.dark{color-scheme:dark;--paper:#101719;--ink:#edf2f1;--panel:#192326;--field:#253134;--muted:#b7c6c8;--copper:#ff9468;--line:#384648}
+:root{--type:plexsans,sans-serif;--paper:#f8f8f5;--muted:#53646a;--panel:white;--field:#ebeeed;--copper:#ba5029;--line:#d3dada;--mono:plexmono,monospace}
+html.dark{color-scheme:dark;--paper:#101719;--ink:#edf2f1;--panel:#192326;--field:#253134;--muted:#b7c6c8;--copper:#ba5029;--line:#384648}
 body{max-width:1270px;padding-inline:4vw}
 header{background:var(--paper);margin:0;padding:16px 0;flex-wrap:nowrap}
 header span{cursor:pointer}header svg{width:150px}
@@ -2001,7 +2098,7 @@ header span{cursor:pointer}header svg{width:150px}
 #theme{flex:none;width:42px;height:42px;padding:9px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;display:grid;place-items:center}
 #theme svg{width:21px;height:21px}
 #theme:hover{color:var(--copper)}
-body :is(p,small,label,header em,#desc,#why,#caster p,#catalog p,#atlas small,#credits){color:var(--muted)}
+body :is(p,small,label,header em,#desc,#why,#caster p,#catalog p,#credits){color:var(--muted)}
 #catalog{padding-top:clamp(24px,4vw,52px)}
 #catalogTitle{font-size:clamp(26px,4.3vw,58px);letter-spacing:-.052em;margin:0}
 #catalogTitle b{font-weight:600}
@@ -2021,21 +2118,21 @@ body :is(p,small,label,header em,#desc,#why,#caster p,#catalog p,#atlas small,#c
 #catalog .available{display:none}
 #credits{border-top:1px solid var(--line);margin-top:35px}
 #casting,#processLab{padding-top:14px}
-#castingHome,#processLab .back,#tag,#kind,summary,#study a,#processLab a,#labParams output,.labProgress output,#caster output,.lab output,#atlas #kind{color:var(--copper)}
+#castingHome,#processLab .back,#tag,summary,#study a,#processLab a,#labParams output,.labProgress output,#caster output,.lab output{color:var(--copper)}
 #switch{margin:5px 0 20px;gap:0;border-bottom:1px solid var(--line)}
 #switch button,#switch button[aria-pressed=true]{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0}
 #switch button[aria-pressed=true]{color:var(--ink);border-color:var(--copper)}
 #switch button:before,#switch button[aria-pressed=true]:before{background:none;color:var(--copper);font-family:var(--mono)!important;padding:0}
-body main,body #atlas,#processLab .labGrid,body main>section,body details,#study details,.labNotes details{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none;border-radius:8px;clip-path:none}
+body main,#processLab .labGrid,body main>section,body details,#study details,.labNotes details{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none;border-radius:8px;clip-path:none}
 body main>section{padding:20px}
-body :is(.lab,.sample,#labMetrics div,#caster nav,#atlas nav,.metrics>div,#labVariant,#pace,#crackZone,#workbench){background:var(--field)!important;color:var(--ink)!important;border-color:var(--line)!important;border-radius:5px}
-body :is(.tests,#labCases,.iconBar,#caster .lab .tests,#atlas nav,#atlas #strip,.bottom) button,body #compare{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:40px}
-body .tests button:is(:hover,[aria-pressed=true]),body #labCases button:is(:hover,[aria-pressed=true]),body #atlas nav button[aria-pressed=true]{color:var(--copper)!important;border-color:var(--copper)!important;background:var(--panel)!important}
-body .iconBar :is(#play,#labPlay,#toggle,#scan),body #linkFlow{background:#ad4722;color:white}
-body output,body #labMetrics strong,body .phaseRow small,body #pct,body #val{font:500 13px var(--mono)!important;color:var(--copper)}
+body :is(.lab,#labMetrics div,#caster nav,.metrics>div,#labVariant,#pace,#crackZone,#workbench){background:var(--field)!important;color:var(--ink)!important;border-color:var(--line)!important;border-radius:5px}
+body :is(.tests,#labCases,.iconBar,#caster .lab .tests) button,body #compare{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:40px}
+body .tests button:is(:hover,[aria-pressed=true]),body #labCases button:is(:hover,[aria-pressed=true]){color:var(--copper)!important;border-color:var(--copper)!important;background:var(--panel)!important}
+body .iconBar :is(#play,#labPlay,#toggle),body #linkFlow{background:#ba5029;color:white}
+body output,body #labMetrics strong,body .phaseRow small,body #pct{font:500 13px var(--mono)!important;color:var(--copper)}
 body hr{border-color:var(--line)}
 body .result:not(.warn){background:var(--field);color:var(--ink)}
-#casting figcaption,#processLab figcaption,#atlas .caption{background:#233337;color:white}
+#casting figcaption,#processLab figcaption{background:#233337;color:white}
 body #study,body .labNotes{background:transparent;color:var(--ink)}
 body #study summary,body .labNotes summary{color:var(--ink)}
 body #study li,body .labNotes li{color:var(--muted)}
@@ -2114,13 +2211,13 @@ html{scroll-padding-top:35svh}
 }
 </style>
 <style>
-body .iconBar button:is(#play,#labPlay,#toggle,#scan){background:#a9421f!important;color:white!important}
+body .iconBar button:is(#play,#labPlay,#toggle){background:#ba5029!important;color:white!important}
 body #catalog .processCard canvas{padding:4% 2%}
 body #catalog .processCard:before{top:5px;left:6px}
 @media(max-width:760px){body #catalog .processCard canvas{padding:10% 1% 3%}}
 </style><style>
-:root{--paper:#f7f6f1;--field:#ebece8;--panel:#fffefa;--ink:#162e36;--copper:#aa411d}
-html.dark{--paper:#10181b;--field:#1b292e;--panel:#152024;--ink:#eff4f2;--copper:#ff9465}
+:root{--paper:#f7f6f1;--field:#ebece8;--panel:#fffefa;--ink:#162e36;--copper:#ba5029}
+html.dark{--paper:#10181b;--field:#1b292e;--panel:#152024;--ink:#eff4f2;--copper:#ba5029}
 #catalog:not([hidden]){display:grid;grid-template-columns:42% 1fr;gap:0 5%;padding-top:clamp(20px,3vw,44px)}
 #catalog>p,#catalogTitle{grid-column:1/-1}
 #catalogTitle{font-size:clamp(30px,4vw,55px);font-weight:400}
@@ -2163,7 +2260,6 @@ body main .lab label,body #labParams label{color:var(--ink);font-size:13px;font-
 body main .lab output,body #labParams output{font-size:15px!important}
 .dark #endPanel,.dark #endPanel p,.dark #endPanel strong{background:#173534!important;color:#c7eee7!important}
 .dark #endPanel:has(.warn),.dark .result.warn{background:#492e24!important;color:#ffd4b9!important}
-.dark #atlas{background:var(--panel)}
 @media(min-width:761px){body main figure>canvas:is(#pour,#view,#labCanvas){max-height:70vh;width:100%}}
 @media(max-width:760px){
 #catalog:not([hidden]){display:flex;flex-direction:column}
@@ -2279,11 +2375,12 @@ document.querySelector('#theme').addEventListener('click',()=>{
  }
  if(['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8000')return
  const home=new URL('./index.html',location.href)
- let busy=false,pending=false
+ let busy=false,pending=false,retryUpdate
  function apply(){
+  clearTimeout(retryUpdate)
   if(!pending||document.hidden)return
   if([...document.querySelectorAll('button[title="Pausar"]')].some(b=>b.offsetWidth)){
-   setTimeout(apply,1200);return
+   retryUpdate=setTimeout(apply,1200);return
   }
   pending=false;location.reload()
  }
@@ -2310,7 +2407,7 @@ document.querySelector('#theme').addEventListener('click',()=>{
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
   if(navigator.serviceWorker.controller)setTimeout(check,1500)
   setInterval(()=>{if(!document.hidden){reg.update().catch(()=>{});check()}},90000)
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(pending)apply();else check()}})
   addEventListener('online',check)
  }).catch(()=>{})
 
