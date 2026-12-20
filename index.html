@@ -119,6 +119,13 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 #labMetrics div{padding:8px;background:#eff4f6;border-radius:8px}
 #labMetrics strong{display:block;font-size:18px}
 #labGuide p{margin:10px 0}
+.labNotes details{padding:0 12px;line-height:1.55;font-size:15px}
+.labNotes details p{max-width:85ch;margin:0 0 14px}
+.labNotes summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:650;padding:14px 0}
+.labNotes summary::-webkit-details-marker{display:none}
+.labNotes summary::before{content:"";width:9px;height:9px;background:#27c8a3;transform:rotate(45deg);flex:none}
+.labNotes summary::after{content:"+";margin-left:auto;font-size:21px;line-height:1}
+.labNotes details[open]>summary::after{content:"−"}
 .labNotes{padding:0}
 </style>
 <section id="processLab" hidden aria-labelledby="labTitle">
@@ -152,6 +159,7 @@ body :is(#study,#processLab) a.freeReading{display:inline-block;max-width:100%;p
 </main>
 <section class="labNotes" aria-label="Roteiro de estudo">
 <h2>Para aprofundar</h2><div class="reading" id="readingLab"></div>
+<div id="labTopics"></div>
 <details open><summary>Como os defeitos se formam?</summary><div id="labGuide"></div>
 <p>Os desenhos ampliam os defeitos. As relações são qualitativas e os valores dos cenários são exemplos de aula. Mudar um controle compara outra peça na mesma etapa. O modelo não estima probabilidades ou limites de operação.</p></details>
 <details><summary>Teste na simulação</summary><p id="labExercise"></p></details>
@@ -255,10 +263,10 @@ html{overflow-x:hidden}
 <p><b>Experimente.</b> Use “Demonstrar núcleo líquido” e acompanhe a mudança da seção. Depois volte ao modo Industrial e selecione 1,2 m/min. O histórico térmico explica o intervalo até o alerta desaparecer.</p></details>
 <details><summary>O que é a velocidade de extração?</summary>
 É a distância que o veio de aço percorre por minuto ao ser puxado pelos rolos. O veio sai do molde com uma casca sólida e um centro ainda líquido. A velocidade do jato de entrada e a vazão de aço são grandezas diferentes. A alimentação acompanha a retirada para manter o nível do banho.
-<p id=example></p>Experimente mudar de 1,2 para 1,6 m/min durante a reprodução. Os rolos aceleram imediatamente. A casca na saída muda aos poucos, pois parte do percurso já foi feita à velocidade anterior. A linha pontilhada acompanha a seção que entrou na última mudança. O ritmo de reprodução altera apenas a duração na tela.</details>
-<details><summary>Equações e parâmetros</summary>
+Experimente mudar de 1,2 para 1,6 m/min durante a reprodução. Os rolos aceleram imediatamente. A casca na saída muda aos poucos, pois parte do percurso já foi feita à velocidade anterior. A linha pontilhada acompanha a seção que entrou na última mudança. O ritmo de reprodução altera apenas a duração na tela.</details>
+<details><summary>Como interpretar a velocidade e a posição do corte?</summary>
 <p>O modo Industrial usa a faixa típica de 1,2 a 1,6 m/min para o lingotamento de placas. O modo Experimental amplia para 0,4 a 3,0 m/min por escolha didática.</p>
-<p class=formula>t = L / v &nbsp; · &nbsp; δ = K √t</p><p>Para uma seção a distância L em metros, com velocidade v constante em m/min, t é a idade em minutos. A espessura δ é calculada por face. Aqui K = 18 mm/√min. O núcleo mede a espessura total menos duas vezes δ, com limite inferior zero.</p><p>Molde útil de 1 m e seção de 100 mm. Para velocidade constante, tempo em minutos = distância em metros ÷ velocidade em m/min. Em transição, somamos os deslocamentos em cada velocidade para descobrir a idade de cada seção. Casca por face = 18 × √idade em minutos, limitada a 50 mm. O poço termina quando as frentes se encontram, após 7,72 min neste exemplo.</p>
+<p>Quando a velocidade aumenta, cada seção passa menos tempo em contato com o molde. Compare a espessura da casca na saída e a posição em que as frentes de solidificação se encontram.</p>
 <p>A distância de corte é medida desde o menisco. O trecho abaixo do molde é redimensionado na tela para manter o corte visível. Um núcleo líquido na saída do molde é esperado. No corte final, ele indica solidificação incompleta. O alerta compara a idade real da seção simulada com o tempo de fechamento do núcleo. O botão de demonstração seleciona 3 m/min e 12 m, mantendo o histórico. </p><p>A escala longitudinal muda na saída do molde para ampliar a região de resfriamento primário. O coeficiente de 18 mm/√min é ilustrativo e constante até o fim do poço.</p>
 <p>Reiniciar estabelece regime permanente na velocidade selecionada e zera o relógio. A troca de faixa conserva o histórico e ajusta a velocidade ao limite mais próximo quando necessário.</p></details>
 <p class="sourceNote">Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, p. 239 — Formação da casca e extração contínua do veio.</p><a class="freeReading" href="https://repositorio.ufmg.br/bitstreams/37aaaa1d-aef9-4f87-a3c2-307053d2af84/download#page=18" target="_blank" rel="noopener noreferrer">Leitura gratuita · Lingotamento contínuo · UFMG ↗</a>
@@ -828,7 +836,7 @@ function depth(){
 function change(){
  let v=+$('range').value
  if(v!==speed){speed=v;if(hist.length>1&&hist.at(-1).t===time)hist.pop();hist.push({t:time,x:pos,v})}
- put('rate',fmt(v)+' m/min');put('example','A '+fmt(v)+' m/min, o veio avança '+fmt(v*100/60,2)+' cm a cada segundo. Uma seção que entra agora leva '+fmt(60/v)+' s para atravessar 1 m se a velocidade ficar constante.')
+ put('rate',fmt(v)+' m/min')
  $('alert').hidden=v>=1.2&&v<=1.6
  put('alert',v>1.6?'Acima da referência. Menos tempo no molde tende a reduzir a casca na saída.':'Abaixo da referência. Mais tempo no molde tende a engrossar a casca na saída.')
  drawFlow()
@@ -1099,10 +1107,10 @@ resetFlow();select(false)
 }
   const notes={
    foundry:callister+'398 — Vazamento e solidificação do metal no molde.',
-   'Extrusão':callister+'398 — Compressão do tarugo através da matriz.',
-   'Trefilação':callister+'398 — Redução da seção do fio por tração.',
-   'Forjamento':callister+'398 — Deformação por compressão entre matrizes.',
-   'Laminação':callister+'398 — Redução de espessura entre cilindros.',
+   'Extrusão':callister.replace('p. ','pp. ')+'200, 208–209, 217–218 e 398 — Escorregamento, forma dos grãos e extrusão.',
+   'Trefilação':callister.replace('p. ','pp. ')+'200, 208–209, 214–218 e 398 — Redução da seção do fio por tração.',
+   'Forjamento':callister.replace('p. ','pp. ')+'200, 208–209, 214–218 e 398 — Deformação por compressão entre matrizes.',
+   'Laminação':callister.replace('p. ','pp. ')+'200, 208–209, 214–218 e 398 — Redução de espessura entre cilindros.',
    machining:'Groover, Fundamentals of Modern Manufacturing, p. 552 — Avanço da ferramenta sobre a peça em rotação.',
    welding:callister+'401 — Regiões da junta soldada por fusão.',
    powder:callister+'400 — Compactação e sinterização de pós metálicos.',
@@ -1181,6 +1189,23 @@ resetFlow();select(false)
    }
   }
   const C=ctx,grey=['#55575c','#b8b9bd','#ededee','#a9a9ab','#67696e','#404349'],copper=['#753b22','#d58249','#ffe3ad','#b96536','#66351c'],fire=['#b8420c','#fa7914','#ffda58','#fff59e','#ffad19','#cc4509']
+  function pointerLab(label,x,y,u,v){
+   const night=document.documentElement.classList.contains('dark')
+   C.save()
+   C.font='500 11.5px "Segoe UI", sans-serif'
+   C.textAlign='center';C.textBaseline='middle'
+   const w=C.measureText(label).width/2+4
+   if(u!=null){
+    const dx=u-x,dy=v-y,t=Math.min(1,w/(Math.abs(dx)||1),9/(Math.abs(dy)||1))
+    C.beginPath();C.moveTo(x+t*dx,y+t*dy);C.lineTo(u,v)
+    C.strokeStyle=night?'#b2c8ccac':'#4a656db8';C.lineWidth=.85;C.stroke()
+    C.beginPath();C.arc(u,v,1.65,0,Math.PI*2)
+    C.fillStyle=night?'#b9d1d4':'#49686d';C.fill()
+    C.strokeStyle=night?'#1b292e':'#f6f7f4';C.lineWidth=.65;C.stroke()
+   }
+   C.fillStyle=night?'#beced1':'#455e66';C.fillText(label,x,y)
+   C.restore()
+  }
   const grad=(x,y,w,h,pal=grey)=>{const g=C.createLinearGradient(x,y,x+w,y+h);pal.forEach((v,i)=>g.addColorStop(i/(pal.length-1),v));return g}
   // Fixed fine brushing in material coordinates, independent of the animation clock.
   let brushed
@@ -1395,6 +1420,8 @@ resetFlow();select(false)
      fissure(C,x,top+(196-top)*t,(7+17*seed(i+25))*v[1]*ease((hit-.33-.22*seed(i+43))/.42),side*Math.PI/2,31+i,seed)
     }
     C.restore()
+    pointerLab('Centro',72,156,210-w-.4*bulge,(top+196)/2)
+    pointerLab('Base',339,215,210+w-.6*bulge,194)
    }else{
     const drawing=kind==='Trefilação',out=drawing?266+102*p:218+157*p,y=122,entry=roll?218-Math.sqrt(74*(h-b)-(h-b)**2):152+angle,extrude=kind==='Extrusão'
     const left=extrude?35+p*95:36
@@ -1405,7 +1432,7 @@ resetFlow();select(false)
     }
     form([[left,y-h],...face.map(([u,v])=>[u,y-v]),[out,y-b],[out,y+b],...face.reverse().map(([u,v])=>[u,y+v]),[left,y+h]],grad(0,y-h,0,2*h,roll&&rollMode===1?fire:grey))
     if(roll){
-     text(rollMode===1?'Sólido quente':'Tira a frio',41,66);text('Saída sólida',297,66);text('Bordas projetadas no perfil',118,241)
+     text(rollMode===1?'Sólido quente':'Tira a frio',41,66);text('Bordas projetadas no perfil',118,241)
      for(const side of [-1,1]){
       const cy=y+side*(b+37)
       C.save();C.translate(218,cy);C.rotate(-side*p*5)
@@ -1444,6 +1471,14 @@ resetFlow();select(false)
       fissure(C,x,y+side*b,Math.min(b*1.2,8+seed(i+74)*13)*k*v[1],side>0?Math.PI:0,332+i,seed)
      }
      text(extrude?'Êmbolo':'Garra de tração',extrude?45:Math.min(310,out-22),40)
+    }
+    if(roll){
+     pointerLab('Entrada',80,187,84,y+h)
+     if(out>262)pointerLab('Borda na saída',315,61,261,y-b)
+    }else{
+     pointerLab(drawing?'Fio':'Tarugo',101,200,drawing?96:139,y+h)
+     pointerLab(drawing?'Fieira':'Matriz',210,225,201,190)
+     if(out>(drawing?277:252))pointerLab('Saída',304,200,drawing?249:247,y+b)
     }
    }
    return [roll?(rollMode===1?'Laminação a quente • deformação no estado sólido':'Laminação a frio • encruamento'):kind,[[forge?'Altura atual':'Dimensão de saída',number(initial*ratio,1)+' mm'],[forge||roll?'Redução linear':'Redução de área',number(100*(1-(forge||roll?ratio:ratio**2)),1)+'%']],v.map((a,i)=>a*ease((p-(forge?(i?.44:0):roll?.07:.21))/.16))]
@@ -1489,7 +1524,13 @@ resetFlow();select(false)
     }
     C.restore()
    }
-   arrow(169,34,64);text('Superfície usinada',117,215)
+   arrow(169,34,64)
+   const first=87+seed(921)*4,spacing=2.4+feed*11
+   const groove=first+Math.round((122-first)/spacing)*spacing
+   if(x>groove+spacing+1){
+    for(const t of [groove,groove+spacing])line([[t,y+wav(t)+1],[t,170-cut]],'#34545a9c',1)
+    pointerLab('Sulcos de avanço',137,203,groove+spacing/2,171-cut)
+   }
    return ['Torneamento • perfil ampliado',[['Remoção aproximada',number(speed*feed*depth,1)+' cm³/min'],['Avanço por volta',number(feed,2)+' mm/volta'],['Rotação estimada',number(1000*speed/(Math.PI*arguments[1][5]))+' rpm'],['Marca ideal ≈ f²/(8r)',number(125*feed*feed/arguments[1][3],1)+' µm']],[marks*ease(p*12),vib*ease(p*12)]]
   }
   function welding(p,[current,voltage,speed],[gap,gas]){
@@ -1533,7 +1574,8 @@ resetFlow();select(false)
     circle(x,154,r,grad(x-r,154,2*r,0,fire));glow(x,154,33)
     line([[x+1,148],[x+3*Math.sin(p*310),151],[x,154]],'#40bcff',5);line([[x+1,148],[x,154]],'#fff',2)
    }
-   text('Junta • vista superior',137,237)
+   if(x>110)pointerLab('Cordão',92,236,80,155)
+   pointerLab('Poça sob o arco',300,236)
    return ['Soldagem por arco',[['Aporte estimado',number(heat,2)+' kJ/mm'],['Potência do arco',number(current*voltage/1000,2)+' kW']],[gap*ease(p*8),gas*ease(p*8)]]
   }
   function powder(p,[pressure,dwell],[por,delta]){
@@ -1582,6 +1624,7 @@ resetFlow();select(false)
    pores(118,top+5,182,height-10,press*((1-bake)*(1-z.green)+bake*(.19+.8*Math.pow(por,.19))),92)
    C.restore()
    if(release>.1){C.save();C.globalAlpha=release;text('Cobre • seção ampliada',133,67);text('Retração relativa  '+number(z.shrink*bake*100,1)+'%',132,87);C.restore()}
+   pointerLab(p<.05?'Pó':p<.5?'Compactado':'Peça',43,170,143,183)
    return [p<.5?'Compactação unilateral':p<.82?'Sinterização • fora da matriz':'Resfriamento do compactado',[['Pressão nominal',pressure+' MPa'],['Patamar',dwell+' min'],['Densidade a verde¹',number(100*z.green,1)+'%'],['Após sinterização¹',number(100*z.final,1)+'%']],[por*bake,delta*press]]
   }
   function additive(p,[height,layer,power,speed],[lack,keyhole]){
@@ -1619,7 +1662,9 @@ resetFlow();select(false)
    }
    plate(x-31,14,62,27,true);plate(x-19,41,38,18,true);plate(x-10,59,20,9,true,copper)
    if(p<1&&f<.92){line([[x,68],[x,surface]],'#f65529',arguments[1][5]/34);glow(x,surface,4+arguments[1][5]/16+power/50)}
-   text('Camadas agrupadas',141,245)
+
+   pointerLab('Fusão na ponta do feixe',209,243)
+   if(row>0)pointerLab('Camadas',332,241,277,201-step*.5)
    return ['Manufatura por fusão • corte',[['Camadas concluídas',done+' / '+count],['Altura nominal',number(Math.min(height,done*layer),2)+' mm'],['Energia linear',number(power/speed,3)+' J/mm'],['Energia volumétrica nominal',number(power/(speed*layer*arguments[1][4]),1)+' J/mm³']],[lack*ease((a-1)*2),keyhole*ease(p*18)]]
   }
   function heat(p,[peak,hold,cooling],[warp,crack]){
@@ -1675,7 +1720,7 @@ resetFlow();select(false)
     }
     line(trace,side===1?'#d2852e':'#208aaf',1.5)
    }
-   text('Núcleo',56,155);text('Superfície',176,155)
+    text('Núcleo',56,155);text('Superfície',176,155);text('Ciclo',320,155);line([[305,151],[315,151]],'#bb5029',3)
    line([[41,151],[51,151]],'#d2852e',3);line([[161,151],[171,151]],'#208aaf',3)
    line([[45,y(25)],[x(20),y(peak)],[x(20+hold),y(peak)],[375,y(25)]],'#bb5029',2.6)
    circle(x(t),y(temp),4.5,blue);text('°C',19,167);text('Tempo (min)',296,253)
@@ -1736,15 +1781,15 @@ resetFlow();select(false)
   let current, inputs = [], progress = 0, running = false, frame, start;
   const play = el('labPlay'), slider = el('labProgress'), variant = el('labVariant');
   const guides={
-   foundry:'Acompanhe o nível do metal desde o fundo do molde. Depois do enchimento, observe a reserva líquida no massalote e a frente sólida que avança das paredes para as regiões mais espessas.',
-   'Extrusão':'O êmbolo comprime o tarugo contra a matriz. Compare os diâmetros de entrada e saída e observe onde o material muda de direção.',
-   'Trefilação':'A garra traciona o fio através da matriz. A seção diminui na passagem e o comprimento aumenta.',
-   'Forjamento':'Observe a diminuição de altura a cada golpe e compare o alargamento no centro e nas faces em contato com as matrizes.',
-   'Laminação':'Compare a espessura antes e depois dos cilindros. A redução percentual usa a espessura de entrada como referência.',
-   machining:'A peça gira enquanto o gume avança a cada volta. Observe a distância entre sulcos e a espessura de material removido pelo passe.',
-   welding:'Siga a poça sob o arco e o cordão que solidifica atrás da tocha. O aporte térmico indica quanta energia chega à junta por milímetro percorrido.',
-   powder:'Compare a densidade a verde, estimada logo após a compactação no modelo, com a densidade após a sinterização. Ambas são expressas em relação à densidade teórica do cobre.',
-   additive:'Siga o ponto de fusão e a união da trilha à camada anterior. A energia por volume relaciona a potência do laser à velocidade, à espessura da camada e à distância entre trilhas.',
+   foundry:'Siga o metal pelo canal até o fundo do molde. Depois, observe se o líquido alcança o massalote e se a passagem para a peça continua aberta.',
+   'Extrusão':'Siga o tarugo empurrado pelo êmbolo. Compare o diâmetro antes da matriz com o do perfil que sai à direita.',
+   'Trefilação':'Siga o fio até a fieira. Compare a espessura na entrada com a do fio puxado pela garra à direita.',
+   'Forjamento':'Compare a largura no meio da peça com a largura junto à matriz inferior a cada golpe.',
+   'Laminação':'Compare a espessura da tira na entrada e na saída dos cilindros. Acompanhe a borda superior no trecho já laminado.',
+   machining:'Observe os sulcos à esquerda da ferramenta após o primeiro quinto do passe. Aumente o avanço por volta e compare o espaçamento entre eles.',
+   welding:'Acompanhe a poça de metal líquido sob o arco. O trecho que já solidificou atrás da tocha forma o cordão.',
+   powder:'Observe a camada de pó sob o punção. Compare a porosidade do compactado antes e depois da sinterização.',
+   additive:'Siga o ponto de fusão na superfície do leito de pó. Observe a trilha se formando sobre a camada anterior.',
    heat:'No gráfico, o tempo em minutos cresce para a direita e a temperatura em °C aumenta para cima. A linha acobreada mostra o ciclo. No resfriamento, a curva dourada representa o núcleo e a azul, a superfície. A distância vertical entre elas indica a diferença de temperatura naquele instante.'
   }
 
@@ -1808,6 +1853,88 @@ resetFlow();select(false)
 
    explain('readingLab',rows)
   }
+  const studyTopics={
+  "foundry": [
+    "Por que o molde pode ficar incompleto?",
+    "O metal perde calor enquanto percorre a cavidade. Se uma passagem estreita solidificar cedo, o líquido deixa de alcançar a extremidade da peça. Aumentar a reserva no massalote não reabre essa passagem.",
+    "Como distinguir enchimento de alimentação?",
+    "Encher é ocupar o molde. Alimentar é repor o volume que o metal perde ao solidificar. Uma peça pode ter o contorno completo e ainda apresentar um rechupe na última região a solidificar.",
+    "Selecione Rechupe e avance até o fim. Mude a largura do massalote de 20 para 100. Compare a cavidade interna. Depois selecione Enchimento incompleto e observe qual parte do contorno ficou sem metal."
+  ],
+  "Extrusão": [
+    "Como o metal se alonga ao passar pela matriz?",
+    "Dentro de cada grão, a pressão do êmbolo e a resistência da matriz geram tensões de cisalhamento. Elas movem as discordâncias, defeitos lineares da rede cristalina. À medida que cada discordância atravessa o grão, uma região do cristal desliza em relação à outra.",
+    "Por que os grãos mudam de forma?",
+    "Os grãos têm orientações diferentes e precisam se deformar em conjunto. O escorregamento em vários planos permite que o tarugo se estreite e se alongue, com pouca mudança de volume. Na extrusão a frio, os grãos tendem a ficar alongados na direção da saída. A quente, a recristalização pode formar novos grãos mais equiaxiais.",
+    "Como pode surgir uma trinca no centro sob compressão?",
+    "As camadas do tarugo mudam de direção de maneiras diferentes na entrada da matriz. Com pouca redução e semiângulo elevado, podem surgir tensões de tração no eixo, mesmo com o êmbolo empurrando a peça.",
+    "Selecione Trinca central e mantenha a redução em 10%. Compare semiângulos de 34° e 10°. Acompanhe o eixo do produto logo depois da saída da matriz."
+  ],
+  "Trefilação": [
+    "O que muda nos grãos do fio ao atravessar a fieira?",
+    "A garra traciona o fio e a fieira comprime sua superfície. Dentro dos grãos, as discordâncias se deslocam em planos cristalográficos favoráveis. Na trefilação a frio, os grãos se alongam na direção do fio e aumenta a densidade de discordâncias. A interação entre elas dificulta o próximo passe.",
+    "Por que uma falha superficial pode se abrir?",
+    "Uma marca na superfície concentra tensão. O atrito na fieira dificulta o deslizamento e a baixa ductilidade reduz a deformação que o fio suporta antes de fissurar. Compare a superfície de entrada com a de saída.",
+    "Selecione Fissuras superficiais. Mantenha a redução e a lubrificação. Compare o dano superficial inicial em 0 e 75 e observe o trecho que saiu da fieira."
+  ],
+  "Forjamento": [
+    "Por que a peça fica abaulada?",
+    "Sob compressão, os grãos se achatam e o metal escoa para os lados. Esse movimento ocorre pelo escorregamento de discordâncias nos cristais. O atrito com as matrizes restringe a expansão das faces. O centro da peça, mais livre, se alarga e dá ao perfil a forma de barril.",
+    "O abaulamento sempre indica uma fissura?",
+    "O embarrilamento é uma mudança de forma. Uma fissura aparece quando a deformação de tração na superfície ultrapassa o que o metal suporta. É possível observar o abaulamento com a superfície íntegra.",
+    "Selecione Embarrilamento e mantenha a redução de altura em 45%. Compare o atrito nas matrizes em 10 e 100. Observe a largura no meio da peça e junto às faces."
+  ],
+  "frio": [
+    "Por que a tira endurece a cada passe?",
+    "Ao passar entre os cilindros, os grãos se achatam na espessura e se alongam na direção da laminação. O movimento e a multiplicação de discordâncias permitem essa deformação. As discordâncias passam a dificultar o movimento umas das outras. Por isso, o próximo passe exige maior tensão para continuar deformando o metal.",
+    "Por que as bordas podem trincar?",
+    "A deformação varia entre o centro e as bordas da tira. Nas bordas, tensões de tração podem abrir pequenas descontinuidades. Uma tira já encruada dispõe de menos ductilidade para acomodar outro passe.",
+    "Selecione Trincas de borda. Mantenha a redução em 42% e a ductilidade em 32. Compare o encruamento prévio em 10 e 90 e observe as duas bordas na saída."
+  ],
+  "quente": [
+    "Por que a tira quente continua sólida?",
+    "A compressão entre os cilindros provoca o escorregamento de discordâncias nos grãos sólidos. Em temperatura suficientemente alta, parte das discordâncias se reorganiza ou se anula. Se houver recristalização, novos grãos com baixa densidade de discordâncias substituem os deformados.",
+    "Como a temperatura afeta as bordas?",
+    "As bordas podem esfriar mais depressa que o centro e perder ductilidade. A diferença de deformação entre essas regiões pode abrir trincas. O controle de temperatura relativa permite comparar essa tendência para a mesma redução de espessura.",
+    "Ajuste a redução para 45% e a ductilidade para 50. Compare a temperatura de conformação relativa em 25 e 90. Observe as bordas sem alterar a espessura de entrada."
+  ],
+  "machining": [
+    "Qual é a distância entre as marcas do torneamento?",
+    "A cada volta da peça, a ferramenta avança uma distância ao longo do eixo. O raio da ponta arredonda o fundo dos sulcos. Para o mesmo avanço, uma ponta de raio maior tende a deixar marcas geométricas mais baixas.",
+    "Como separar avanço e vibração?",
+    "As marcas de avanço acompanham o movimento regular da ferramenta. A vibração altera a distância entre o gume e a peça durante o corte. Compare a ondulação com a rotação crítica indicada pelo modelo.",
+    "Fixe o raio de ponta em 0,8 mm. Compare o avanço em 0,20 e 0,40 mm/volta na mesma etapa do passe. Em qual ajuste os sulcos ficam mais espaçados?"
+  ],
+  "welding": [
+    "Como a velocidade muda o calor por trecho?",
+    "Corrente e tensão determinam a potência elétrica do arco. Quanto mais rápido a tocha percorre a junta, menos tempo a fonte atua em cada milímetro. O desvio da tocha também muda onde o calor chega.",
+    "Como distinguir porosidade e falta de fusão?",
+    "Observe a interface entre o cordão e o metal de base. Trechos sem união indicam falta de fusão. Vazios arredondados no interior do cordão podem resultar de gás aprisionado quando a poça solidifica.",
+    "Mantenha 140 A e 23 V e compare as duas velocidades. Em seguida, fixe a velocidade e reduza a eficiência da proteção gasosa. Observe qual defeito aparece dentro do cordão."
+  ],
+  "powder": [
+    "O que muda entre compactação e sinterização?",
+    "A pressão rearranja e deforma partículas. A peça compactada antes do aquecimento é chamada de peça a verde. Durante a sinterização, a difusão fortalece os contatos entre partículas e pode reduzir o volume de vazios.",
+    "Por que a densidade varia com a posição?",
+    "Na compactação unilateral, parte da carga é transmitida às paredes da matriz por atrito. A pressão que chega às regiões mais afastadas do punção pode ser menor. Compare o mapa de densidade com o valor médio da peça.",
+    "Selecione Densidade desigual. Mantenha a pressão em 500 MPa e compare o atrito na parede em 10 e 95. Observe o mapa ao fim da compactação e depois da sinterização."
+  ],
+  "additive": [
+    "Como as trilhas se unem entre camadas?",
+    "O laser funde uma faixa de pó e parte do material já consolidado. A união depende da profundidade da poça e da sobreposição entre trilhas. Camadas mais espessas exigem que a fusão alcance uma profundidade maior.",
+    "Como distinguir falta de fusão e poros de keyhole?",
+    "Lacunas alongadas junto às interfaces sugerem falta de fusão. Quando o feixe concentra muita energia, a vaporização pode abrir uma depressão profunda na poça. Se ela colapsar, pode aprisionar gás e deixar um poro.",
+    "Mantenha a altura da peça, a potência do laser e a velocidade de varredura. Aumente a espessura da camada. Observe se aparecem lacunas junto à camada anterior."
+  ],
+  "heat": [
+    "Por que a superfície esfria antes do núcleo?",
+    "A superfície troca calor com o meio. O calor do centro precisa atravessar o material até chegar à superfície. A distância vertical entre as duas curvas mostra a diferença de temperatura naquele instante.",
+    "Quando a barra empena ou trinca?",
+    "Se uma face se contrai antes da outra, a barra pode se curvar. A restrição à contração pode aumentar as tensões internas. Em um aço suscetível, as transformações durante a têmpera também influenciam a formação de trincas.",
+    "Mantenha o patamar em 820 °C e a espessura fixa. Compare resfriamentos de 10 e 60 minutos. Em qual ciclo as temperaturas da superfície e do núcleo ficam mais afastadas?"
+  ]
+}
+
   function setupCases(){
    selectedParam=-1
    const kind=variant.value||moduleId
@@ -1834,8 +1961,17 @@ resetFlow();select(false)
     const p=document.createElement('p'),strong=document.createElement('b')
     strong.textContent=name+'. ';p.append(strong,desc);return p
    }))
-   const exercises={"foundry": "Selecione Rechupe e observe o fechamento da via de alimentação. Avance até o fim. Em Parâmetros, aumente a largura do massalote de 20 para 100. Compare o tamanho do rechupe na peça.", "forming": "Use a mesma redução para comparar trefilação e laminação. A primeira exibe a redução de área circular, e a segunda, a redução de espessura.", "machining": "Dobre o avanço mantendo velocidade e profundidade fixas. Compare a taxa de remoção.", "welding": "Compare 4 e 8 mm/s sem mexer na corrente ou na tensão. Observe a estimativa de aporte térmico.", "powder": "Compare dois níveis de pressão no fim da compactação e depois mantenha a pressão fixa para variar o patamar.", "additive": "Mantenha a altura em 12 mm e compare camadas de 0,04 e 0,08 mm.", "heat": "Mantenha 820 °C e compare resfriamentos de 10 e 60 minutos. Observe como muda a inclinação da curva."}
-   el("labExercise").textContent=rolling?["Compare a mesma redução com pouco e muito encruamento prévio. Observe as bordas.", "Mantenha a redução e varie a temperatura relativa e a ductilidade."][rollMode]:exercises[moduleId]
+   const [q1,p1,q2,p2,exercise]=studyTopics[rolling?(rollMode?'quente':'frio'):kind]
+   const lessonTitle=rolling?descriptions[rollMode][0]:moduleId==='forming'?kind:current.title
+   el('labTopics').replaceChildren(...[[q1,p1],[q2,p2]].map(([title,text])=>{
+    const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p')
+    summary.textContent=title
+    p.textContent=text
+    d.append(summary,p)
+    return d
+   }))
+   el('labTopics').setAttribute('aria-label',lessonTitle)
+   el('labExercise').textContent=exercise
    el('labReference').textContent=notes[kind]
    const [url,caption]=freeReading[moduleId]
    el('labFree').href=url
