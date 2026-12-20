@@ -118,6 +118,7 @@ a.processCard:hover,a.processCard:focus-visible{border-color:#0786b1;outline:2px
 #labMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 #labMetrics div{padding:8px;background:#eff4f6;border-radius:8px}
 #labMetrics strong{display:block;font-size:18px}
+#labGuide p{margin:10px 0}
 .labNotes{padding:0}
 </style>
 <section id="processLab" hidden aria-labelledby="labTitle">
@@ -151,6 +152,9 @@ body :is(#study,#processLab) a.freeReading{display:inline-block;max-width:100%;p
 </main>
 <section class="labNotes" aria-label="Roteiro de estudo">
 <h2>Para aprofundar</h2><div class="reading" id="readingLab"></div>
+<details open><summary>Como os defeitos se formam?</summary><div id="labGuide"></div>
+<p>Os desenhos ampliam os defeitos. As relações são qualitativas e os valores dos cenários são exemplos de aula. Mudar um controle compara outra peça na mesma etapa. O modelo não estima probabilidades ou limites de operação.</p></details>
+<details><summary>Teste na simulação</summary><p id="labExercise"></p></details>
 <p class="sourceNote" id="labReference"></p><a class="freeReading" id="labFree" target="_blank" rel="noopener noreferrer"></a>
 
 </section>
@@ -224,23 +228,34 @@ html{overflow-x:hidden}
 <h2>Para aprofundar</h2>
 <div id=readIng><div class="reading" id="readingI"></div>
 
+<details><summary>Como comparar os defeitos do lingote?</summary><p>A alimentação pelo topo limita o rechupe aberto. A alimentação interdendrítica limita vazios internos no eixo. Compare as duas condições no fim da solidificação. Observe os efeitos combinados no lingote.</p></details><details><summary>Como os parâmetros geram poros e rechupe?</summary>
+<p>Durante a solidificação, a solubilidade de certos gases pode diminuir. Bolhas que não escapam podem ficar presas no sólido. Aumentar a desgaseificação antes do vazamento reduz o gás disponível. O desenho enfatiza poros arredondados na região já solidificada.</p>
+<p>O índice de gás residual é o índice inicial multiplicado pela parcela que a desgaseificação não removeu. Para a ilustração, o crescimento dos poros começa acima de 10 pontos residuais em 100, após 25% da sequência. Essa escolha visual não corresponde a uma concentração real nem a um limite de solubilidade.</p>
+<p>Alimentação representa a parcela da contração compensada pelo metal líquido disponível no topo. Na simulação, a contração não compensada pode abrir um rechupe no topo após 52% da animação ou formar uma cavidade interna após 84%, se o líquido ficar isolado. Reinicie para observar outra peça. Os dois mecanismos podem coexistir. As porcentagens e as dimensões ampliadas dos vazios são didáticas. Mudar parâmetros compara outra corrida no mesmo instante, sem representar o fechamento de um poro já formado.</p></details>
 <details><summary>Do vazamento ao lingote sólido</summary>
 <p>A panela libera aço pela válvula de fundo e o jato entra pela parte superior da lingoteira. O metal perde calor ao tocar a parede e a base. Uma primeira camada sólida aparece enquanto o nível ainda sobe. O líquido remanescente fica progressivamente mais próximo do eixo.</p>
 <p>A solidificação libera calor latente. A casca já formada oferece resistência à condução de calor, e o contato com a lingoteira pode mudar conforme o metal contrai. Por isso, a frente de solidificação não avança com velocidade constante.</p>
 <p>Na estrutura bruta de solidificação podem aparecer grãos finos junto à parede, uma zona colunar e uma região equiaxial central. A extensão de cada zona depende do gradiente térmico, dos núcleos disponíveis e das condições de crescimento.</p></details>
 
+<details><summary>Por que o topo pode afundar?</summary>
+<p>Quando o aço se solidifica, a contração pode exigir alimentação adicional de líquido. Se o metal disponível não alcançar a última região a solidificar, surge um déficit de volume. Quando essa região se comunica com o topo, pode aparecer uma cavidade aberta, o rechupe.</p>
+<p><b>Experimente.</b> Leve o progresso a 90% e varie a alimentação pelo topo. Observe a depressão no topo do lingote.</p></details>
 <p class="sourceNote">Porter, Easterling e Sherif, <i>Phase Transformations in Metals and Alloys</i>, p. 239 — Solidificação do aço na lingoteira.</p><a class="freeReading" href="https://repositorio.ufmg.br/server/api/core/bitstreams/1b5c9f32-078c-4b25-b900-fd2726579f4c/content#page=18" target="_blank" rel="noopener noreferrer">Leitura gratuita · Lingotamento convencional · UFMG ↗</a>
 
 </div>
 <div id=readCC hidden><div class="reading" id="readingC"></div>
 
+<details><summary>Como comparar os defeitos do veio?</summary><p>Reduza a desgaseificação e eleve o gás para formar poros na casca. A alimentação de bolsões controla cavidades internas localizadas. A alimentação interdendrítica e a redução suave controlam a distribuição de vazios no eixo. São duas formas de representar a contração. No veio em regime não há o topo livre do lingote. Observe os efeitos combinados no corte longitudinal.</p></details><details><summary>Como se forma a descontinuidade central?</summary>
+<p>No fim da solidificação, o líquido pode ter dificuldade para atravessar os canais entre dendritas. Se faltar alimentação, a contração pode deixar vazios no eixo. Uma pequena redução controlada da espessura na região semissólida pode compensar parte dessa contração.</p>
+<p>No fim da região pastosa, a redução suave pode limitar o transporte de líquido enriquecido para o eixo e atenuar a macrossegregação central. O efeito depende da posição e não elimina todas as formas de segregação. A redução suave procura compensar a contração perto do fim do poço. Ajuste a posição das setas em relação ao menisco. Verde indica maior sobreposição com a faixa final e cobre indica menor sobreposição. A janela de atuação é esquemática, baseada na idade local do veio. O índice não é uma redução dimensional nem garante a eliminação dos vazios. A faixa de vazios finos e as cavidades maiores de rechupe podem ter origem comum. O desenho separa as escalas para estudo.</p>
+<p>As trincas superficiais partem da face do veio. As internas aparecem perto da frente de solidificação e permanecem no interior da casca. Os vazios centrais consolidados aparecem apenas após o fechamento do poço. Se o poço alcançar o corte, o aviso de núcleo líquido tem prioridade. A velocidade altera a posição do fim do poço. Ajustar a compensação recalcula a comparação para toda a peça. Não há cálculo de permeabilidade, deformação ou segregação química.</p></details>
 <details><summary>Por que o núcleo ainda está líquido?</summary>
 <p>O aço entra em um molde de cobre refrigerado e forma uma casca junto às paredes. Na saída do molde, a casca contém o líquido e recebe apoio dos rolos. Os jatos de água continuam retirando calor. O poço líquido termina onde as frentes sólidas se encontram.</p>
 <p>Se a seção atingir o corte final com líquido no centro, há risco de vazamento. O aviso compara o estado atual com a posição de corte. A previsão em regime mostra o que se espera depois que o material percorre a máquina sob a nova condição.</p>
-</details>
+<p><b>Experimente.</b> Use “Demonstrar núcleo líquido” e acompanhe a mudança da seção. Depois volte ao modo Industrial e selecione 1,2 m/min. O histórico térmico explica o intervalo até o alerta desaparecer.</p></details>
 <details><summary>O que é a velocidade de extração?</summary>
 É a distância que o veio de aço percorre por minuto ao ser puxado pelos rolos. O veio sai do molde com uma casca sólida e um centro ainda líquido. A velocidade do jato de entrada e a vazão de aço são grandezas diferentes. A alimentação acompanha a retirada para manter o nível do banho.
-<p id=example></p></details>
+<p id=example></p>Experimente mudar de 1,2 para 1,6 m/min durante a reprodução. Os rolos aceleram imediatamente. A casca na saída muda aos poucos, pois parte do percurso já foi feita à velocidade anterior. A linha pontilhada acompanha a seção que entrou na última mudança. O ritmo de reprodução altera apenas a duração na tela.</details>
 <details><summary>Equações e parâmetros</summary>
 <p>O modo Industrial usa a faixa típica de 1,2 a 1,6 m/min para o lingotamento de placas. O modo Experimental amplia para 0,4 a 3,0 m/min por escolha didática.</p>
 <p class=formula>t = L / v &nbsp; · &nbsp; δ = K √t</p><p>Para uma seção a distância L em metros, com velocidade v constante em m/min, t é a idade em minutos. A espessura δ é calculada por face. Aqui K = 18 mm/√min. O núcleo mede a espessura total menos duas vezes δ, com limite inferior zero.</p><p>Molde útil de 1 m e seção de 100 mm. Para velocidade constante, tempo em minutos = distância em metros ÷ velocidade em m/min. Em transição, somamos os deslocamentos em cada velocidade para descobrir a idade de cada seção. Casca por face = 18 × √idade em minutos, limitada a 50 mm. O poço termina quando as frentes se encontram, após 7,72 min neste exemplo.</p>
@@ -1815,6 +1830,12 @@ resetFlow();select(false)
    const observe=guides[kind]
    el('labObserve').replaceChildren(Object.assign(document.createElement('b'),{textContent:'O que observar. '}),observe)
 
+   el('labGuide').replaceChildren(...scenarios.map(([name,,desc])=>{
+    const p=document.createElement('p'),strong=document.createElement('b')
+    strong.textContent=name+'. ';p.append(strong,desc);return p
+   }))
+   const exercises={"foundry": "Selecione Rechupe e observe o fechamento da via de alimentação. Avance até o fim. Em Parâmetros, aumente a largura do massalote de 20 para 100. Compare o tamanho do rechupe na peça.", "forming": "Use a mesma redução para comparar trefilação e laminação. A primeira exibe a redução de área circular, e a segunda, a redução de espessura.", "machining": "Dobre o avanço mantendo velocidade e profundidade fixas. Compare a taxa de remoção.", "welding": "Compare 4 e 8 mm/s sem mexer na corrente ou na tensão. Observe a estimativa de aporte térmico.", "powder": "Compare dois níveis de pressão no fim da compactação e depois mantenha a pressão fixa para variar o patamar.", "additive": "Mantenha a altura em 12 mm e compare camadas de 0,04 e 0,08 mm.", "heat": "Mantenha 820 °C e compare resfriamentos de 10 e 60 minutos. Observe como muda a inclinação da curva."}
+   el("labExercise").textContent=rolling?["Compare a mesma redução com pouco e muito encruamento prévio. Observe as bordas.", "Mantenha a redução e varie a temperatura relativa e a ductilidade."][rollMode]:exercises[moduleId]
    el('labReference').textContent=notes[kind]
    const [url,caption]=freeReading[moduleId]
    el('labFree').href=url
